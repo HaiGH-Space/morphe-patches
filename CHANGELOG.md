@@ -1,3 +1,9 @@
+## [1.1.0-dev.3](https://github.com/HaiGH-Space/morphe-patches/compare/v1.1.0-dev.2...v1.1.0-dev.3) (2026-11-28)
+
+### ✨ New Features
+
+* **wps:** implement MicroG support for Google Play Services bypass and update manifest for compatibility ([06f731b](https://github.com/HaiGH-Space/morphe-patches/commit/06f731bbc81f219e6678990afd6b3bb61d5bfb34))
+
 ## [1.1.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.1.0-dev.1...v1.1.0-dev.2) (2026-11-28)
 
 ### ✨ New Features

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.1.0-dev.2",
+  "version": "1.1.0-dev.3",
   "patches": [
     {
       "name": "Hide Paywall",
@@ -36,7 +36,7 @@
     },
     {
       "name": "MicroG Auth & Play Services Bypass",
-      "description": "Bypasses Google Play Services availability checks to allow Google Sign-In via MicroG.",
+      "description": "Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In.",
       "default": true,
       "category": null,
       "compatiblePackages": [
