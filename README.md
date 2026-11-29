@@ -1,40 +1,61 @@
-# 👋🧩 Morphe Patches template
+<div align="center">
 
-Template repository for Morphe Patches.
+<img src=".github/assets/hero-banner.svg" width="100%" alt="HaiGH-Space / morphe-patches" />
 
-## ❓ About
+<br /><br />
 
-Patches for apps I like.
+[![Release](https://img.shields.io/github/v/release/HaiGH-Space/morphe-patches?include_prereleases&style=for-the-badge&logo=github&logoColor=white&labelColor=0b1120&color=2d5ba8)](https://github.com/HaiGH-Space/morphe-patches/releases)
+[![CI/CD](https://img.shields.io/github/actions/workflow/status/HaiGH-Space/morphe-patches/release.yml?branch=dev&style=for-the-badge&logo=githubactions&logoColor=white&label=CI%2FCD&labelColor=0b1120&color=4da9a9)](https://github.com/HaiGH-Space/morphe-patches/actions/workflows/release.yml)
+[![Downloads](https://img.shields.io/github/downloads/HaiGH-Space/morphe-patches/total?style=for-the-badge&logo=icloud&logoColor=white&labelColor=0b1120&color=2d5ba8)](https://github.com/HaiGH-Space/morphe-patches/releases)
+[![License: GPLv3](https://img.shields.io/badge/License-GPLv3-1e293b?style=for-the-badge&logo=gnu&logoColor=white&labelColor=0b1120)](LICENSE)
 
-<!-- TODO: Update this about section with a brief introduction/summary about this repo and what it offers. -->
-
-### How to use these patches
-
-Click the button below, or manually add this repo url to Morphe Manager: https://github.com/HaiGH-Space/morphe-patches
+<br />
 
 <a href="https://morphe.software/add-source?github=HaiGH-Space/morphe-patches">
-  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
+  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48" />
 </a>
 
-## 🩹 Patches list
+<br />
+
+<sub>Source URL: <code>https://github.com/HaiGH-Space/morphe-patches</code></sub>
+
+</div>
+
+<br />
+
+<img src=".github/assets/divider.svg" width="100%" alt="" />
+
+## Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.0.1](https://github.com/HaiGH-Space/morphe-patches/releases/tag/v1.0.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2 patches** across **1 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.1.0-dev.6](https://github.com/HaiGH-Space/morphe-patches/releases/tag/v1.1.0-dev.6)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**5 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Nova Launcher**](PATCHES.md#nova-launcher-comteslacoilswlauncher) | 2 | `9.0.1` | [`com.teslacoilsw.launcher`](https://play.google.com/store/apps/details?id=com.teslacoilsw.launcher) |
+| 1 | [**Nova Launcher**](PATCHES.md#nova-launcher-comteslacoilswlauncher) | 2 | `90100 (9.0.1)` | [`com.teslacoilsw.launcher`](https://play.google.com/store/apps/details?id=com.teslacoilsw.launcher) |
+| 2 | [**WPS Office**](PATCHES.md#wps-office-cnwpsmoffice_eng) | 3 | `26.11.2` | [`cn.wps.moffice_eng`](https://play.google.com/store/apps/details?id=cn.wps.moffice_eng) |
 <!-- PATCHES_END -->
 
-### 🛠️ Building locally
+<img src=".github/assets/divider.svg" width="100%" alt="" />
 
-- Run `./gradlew buildAndroid`
-- The built patches .mpp file is found in `patches/build/libs/patches-*.mpp`
-- Patch the mpp file using [Morphe-Desktop](https://github.com/MorpheApp/morphe-desktop)
-  like any other patch bundle.
+## Architecture
 
-See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation) for more information.
+<div align="center">
+  <img src=".github/assets/architecture-pipeline.svg" width="100%" alt="Morphe Patches Pipeline" />
+</div>
 
-## 📜 License
+<img src=".github/assets/divider.svg" width="100%" alt="" />
 
-UserXYZ Patches are licensed under the [GNU General Public License v3.0](LICENSE)
+## Build locally
+
+<div align="center">
+  <img src=".github/assets/terminal-demo.svg" alt="Build Terminal Demo" width="100%" />
+</div>
+
+<br />
+
+<img src=".github/assets/divider.svg" width="100%" alt="" />
+
+<div align="center">
+  <sub><a href="https://github.com/HaiGH-Space/morphe-patches/releases">Releases</a> · <a href="https://github.com/HaiGH-Space/morphe-patches/issues">Issues</a> · <a href="https://github.com/MorpheApp/morphe-desktop">Morphe Desktop</a> · <a href="https://github.com/MorpheApp/morphe-documentation">Documentation</a> · <a href="LICENSE">GPLv3 License</a></sub>
+</div>
