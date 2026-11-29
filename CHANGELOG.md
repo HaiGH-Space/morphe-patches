@@ -1,3 +1,9 @@
+## [1.1.0-dev.4](https://github.com/HaiGH-Space/morphe-patches/compare/v1.1.0-dev.3...v1.1.0-dev.4) (2026-11-29)
+
+### 🐛 Bug Fixes
+
+* update README license attribution ([0c5e0f9](https://github.com/HaiGH-Space/morphe-patches/commit/0c5e0f932b0aea09b16631081f35d68b0c5a8e11))
+
 ## [1.1.0-dev.3](https://github.com/HaiGH-Space/morphe-patches/compare/v1.1.0-dev.2...v1.1.0-dev.3) (2026-11-28)
 
 ### ✨ New Features
