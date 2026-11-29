@@ -1,3 +1,9 @@
+## [1.1.0-dev.6](https://github.com/HaiGH-Space/morphe-patches/compare/v1.1.0-dev.5...v1.1.0-dev.6) (2026-11-29)
+
+### ✨ New Features
+
+* add automated patch readme generator and divider asset ([fc9f885](https://github.com/HaiGH-Space/morphe-patches/commit/fc9f885ee96e8a464069279be4ea101d4142ff02))
+
 ## [1.1.0-dev.5](https://github.com/HaiGH-Space/morphe-patches/compare/v1.1.0-dev.4...v1.1.0-dev.5) (2026-11-29)
 
 ### ✨ New Features
