@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-11-29T05:15:36",
-  "description": "## [1.1.0-dev.4](https://github.com/HaiGH-Space/morphe-patches/compare/v1.1.0-dev.3...v1.1.0-dev.4) (2026-11-29)\n\n### 🐛 Bug Fixes\n\n* update README license attribution ([0c5e0f9](https://github.com/HaiGH-Space/morphe-patches/commit/0c5e0f932b0aea09b16631081f35d68b0c5a8e11))",
-  "download_url": "https://github.com/HaiGH-Space/morphe-patches/releases/download/v1.1.0-dev.4/patches-1.1.0-dev.4.mpp",
+  "created_at": "2026-11-29T05:51:48",
+  "description": "## [1.1.0-dev.5](https://github.com/HaiGH-Space/morphe-patches/compare/v1.1.0-dev.4...v1.1.0-dev.5) (2026-11-29)\n\n### ✨ New Features\n\n* add script to generate patches README and PATCHES.md from JSON data ([b2f3ea7](https://github.com/HaiGH-Space/morphe-patches/commit/b2f3ea796dcab93e3b15f6c8b3ae5727ee2c1ea3))",
+  "download_url": "https://github.com/HaiGH-Space/morphe-patches/releases/download/v1.1.0-dev.5/patches-1.1.0-dev.5.mpp",
   "signature_download_url": "",
-  "version": "1.1.0-dev.4",
+  "version": "1.1.0-dev.5",
   "public_key": "HUi0BpOmMf/Xc5rHy2EMLRHNWvqAw4p8rPl0aQJkRjw="
 }

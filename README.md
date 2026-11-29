@@ -28,6 +28,13 @@
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
+<div align="center">
+  <a href="PATCHES.md">
+    <img src=".github/assets/patches-showcase.svg" width="100%" alt="Supported Patches" />
+  </a>
+  <br />
+  <sub><a href="PATCHES.md">View full patch details &amp; Play Store links &rarr;</a></sub>
+</div>
 <!-- PATCHES_END -->
 
 <img src=".github/assets/divider.svg" width="100%" alt="" />

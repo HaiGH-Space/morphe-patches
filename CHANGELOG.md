@@ -1,3 +1,9 @@
+## [1.1.0-dev.5](https://github.com/HaiGH-Space/morphe-patches/compare/v1.1.0-dev.4...v1.1.0-dev.5) (2026-11-29)
+
+### ✨ New Features
+
+* add script to generate patches README and PATCHES.md from JSON data ([b2f3ea7](https://github.com/HaiGH-Space/morphe-patches/commit/b2f3ea796dcab93e3b15f6c8b3ae5727ee2c1ea3))
+
 ## [1.1.0-dev.4](https://github.com/HaiGH-Space/morphe-patches/compare/v1.1.0-dev.3...v1.1.0-dev.4) (2026-11-29)
 
 ### 🐛 Bug Fixes
