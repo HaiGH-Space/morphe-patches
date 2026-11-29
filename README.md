@@ -28,13 +28,14 @@
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-<div align="center">
-  <a href="PATCHES.md">
-    <img src=".github/assets/patches-showcase.svg" width="100%" alt="Supported Patches" />
-  </a>
-  <br />
-  <sub><a href="PATCHES.md">View full patch details &amp; Play Store links &rarr;</a></sub>
-</div>
+
+> **[v1.1.0-dev.4](https://github.com/HaiGH-Space/morphe-patches/releases/tag/v1.1.0-dev.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**5 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+
+| #   | App                                                                  | Patches | Version         | Package                                                                                              |
+| --- | -------------------------------------------------------------------- | ------- | --------------- | ---------------------------------------------------------------------------------------------------- |
+| 1   | [**Nova Launcher**](PATCHES.md#nova-launcher-comteslacoilswlauncher) | 2       | `90100 (9.0.1)` | [`com.teslacoilsw.launcher`](https://play.google.com/store/apps/details?id=com.teslacoilsw.launcher) |
+| 2   | [**WPS Office**](PATCHES.md#wps-office-cnwpsmoffice_eng)             | 3       | `26.11.2`       | [`cn.wps.moffice_eng`](https://play.google.com/store/apps/details?id=cn.wps.moffice_eng)             |
+
 <!-- PATCHES_END -->
 
 <img src=".github/assets/divider.svg" width="100%" alt="" />

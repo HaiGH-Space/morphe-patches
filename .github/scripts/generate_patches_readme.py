@@ -280,89 +280,34 @@ def index_row(index, app_name, package_name, count, labels):
     return f"| {index} | {app_cell} | {count} | {version_cell} | {package_cell} |"
 
 
-def build_patches_showcase_svg():
-    """Generate a dark-mode animated SVG showcase of supported apps."""
-    cards = []
-    for package_name, entry in sorted_packages:
-        patches = list(entry["patches"].values())
-        labels = version_labels(entry["targets"])
-        ver_text = ", ".join(labels) if labels else "Any version"
-        cards.append((entry["name"], package_name, len(patches), ver_text))
-
-    if universal:
-        cards.append(("Universal", "All packages", len(universal), "Any version"))
-
-    width = 880
-    pad_x = 24
-    header_h = 64
-    card_h = 84
-    gap_x = 16
-    gap_y = 14
-    cols = 2
-    card_w = (width - pad_x * 2 - gap_x) // cols
-    rows = max(1, (len(cards) + cols - 1) // cols)
-    height = header_h + rows * card_h + (rows - 1) * gap_y + 24
-
-    svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" role="img" aria-label="Supported Patches">',
-        "  <defs>",
-        '    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">',
-        '      <stop offset="0%" stop-color="#0b1120"/>',
-        '      <stop offset="100%" stop-color="#0f172a"/>',
-        "    </linearGradient>",
-        '    <linearGradient id="accent-line" x1="0" y1="0" x2="1" y2="0">',
-        '      <stop offset="0%" stop-color="#2d5ba8"/>',
-        '      <stop offset="50%" stop-color="#4da9a9"/>',
-        '      <stop offset="100%" stop-color="#2d5ba8"/>',
-        "    </linearGradient>",
-        "  </defs>",
-        f'  <rect width="{width}" height="{height}" rx="12" fill="url(#bg-grad)" stroke="#1e293b" stroke-width="1.5"/>',
-        f'  <rect x="0" y="0" width="{width}" height="2" rx="1" fill="url(#accent-line)">',
-        '    <animate attributeName="opacity" values="0.6;1;0.6" dur="3.5s" repeatCount="indefinite"/>',
-        "  </rect>",
-        # Header
-        '  <circle cx="32" cy="34" r="4" fill="#4da9a9">',
-        '    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>',
-        "  </circle>",
-        '  <text x="46" y="39" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14" font-weight="700" letter-spacing="0.06em">SUPPORTED PATCHES</text>',
-        f'  <text x="{width - 24}" y="39" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">v{escape(ver)} · {escape(branch)} · {total} patches · {len(sorted_packages)} apps</text>',
-        f'  <line x1="24" y1="54" x2="{width - 24}" y2="54" stroke="#1e293b" stroke-width="1"/>',
+def build_readme_section():
+    """Build the compact app index table for the README."""
+    lines = [
+        f"> **[v{ver}](https://github.com/{owner}/{repo}/releases/tag/v{ver})**"
+        f"&nbsp;&nbsp;&middot;&nbsp;&nbsp;`{branch}`&nbsp;&nbsp;&middot;&nbsp;&nbsp;"
+        f"**{total} patches** across **{len(sorted_packages)} apps**"
+        f"&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)",
+        "",
+        "| # | App | Patches | Version | Package |",
+        "|---|---|---|---|---|",
     ]
 
-    for idx, (app_name, pkg_name, count, ver_text) in enumerate(cards):
-        col = idx % cols
-        row = idx // cols
-        x = pad_x + col * (card_w + gap_x)
-        y = header_h + row * (card_h + gap_y)
-        patch_label = f"{count} patch" if count == 1 else f"{count} patches"
+    for index, (package_name, entry) in enumerate(sorted_packages, start=1):
+        patches = list(entry["patches"].values())
+        lines.append(
+            index_row(
+                index,
+                entry["name"],
+                package_name,
+                len(patches),
+                version_labels(entry["targets"]),
+            )
+        )
 
-        svg_parts.extend([
-            f'  <g transform="translate({x}, {y})">',
-            f'    <rect width="{card_w}" height="{card_h}" rx="10" fill="#111a2e" stroke="#1e293b" stroke-width="1"/>',
-            f'    <rect x="0" y="14" width="3" height="{card_h - 28}" rx="1.5" fill="#4da9a9"/>',
-            f'    <text x="18" y="30" fill="#f1f5f9" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="15" font-weight="600">{escape(app_name)}</text>',
-            f'    <text x="18" y="50" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">{escape(pkg_name)}</text>',
-            f'    <text x="18" y="69" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Target: {escape(ver_text)}</text>',
-            f'    <rect x="{card_w - 102}" y="18" width="86" height="24" rx="12" fill="#172554" stroke="#2d5ba8" stroke-width="1"/>',
-            f'    <text x="{card_w - 59}" y="34" text-anchor="middle" fill="#93c5fd" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" font-weight="600">{escape(patch_label)}</text>',
-            "  </g>",
-        ])
+    if universal:
+        lines.append(index_row(len(sorted_packages) + 1, "Universal", "", len(universal), []))
 
-    svg_parts.append("</svg>")
-    return "\n".join(svg_parts) + "\n"
-
-
-def build_readme_section():
-    """Build the compact SVG showcase block for the README."""
-    return "\n".join([
-        '<div align="center">',
-        '  <a href="PATCHES.md">',
-        '    <img src=".github/assets/patches-showcase.svg" width="100%" alt="Supported Patches" />',
-        '  </a>',
-        '  <br />',
-        '  <sub><a href="PATCHES.md">View full patch details &amp; Play Store links &rarr;</a></sub>',
-        '</div>',
-    ])
+    return "\n".join(lines)
 
 
 def icon_lines(package_name):
@@ -451,10 +396,6 @@ new_readme = re.sub(
     readme,
     flags=re.DOTALL,
 )
-showcase_path = readme_path.parent / ".github" / "assets" / "patches-showcase.svg"
-showcase_path.parent.mkdir(parents=True, exist_ok=True)
-showcase_path.write_text(build_patches_showcase_svg(), encoding="utf-8")
-
 readme_path.write_text(new_readme, encoding="utf-8")
 patches_path.write_text(build_patches_doc(), encoding="utf-8")
 print(
