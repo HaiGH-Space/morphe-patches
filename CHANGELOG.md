@@ -1,3 +1,9 @@
+## [1.2.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.1.0...v1.2.0-dev.1) (2026-11-29)
+
+### ✨ New Features
+
+* add comprehensive WPS Office premium and ad-free unlock options ([ee77d36](https://github.com/HaiGH-Space/morphe-patches/commit/ee77d361d418ec3cd5f12ba1966b068c14a3f510))
+
 ## [1.1.0](https://github.com/HaiGH-Space/morphe-patches/compare/v1.0.1...v1.1.0) (2026-11-29)
 
 ### ✨ New Features
