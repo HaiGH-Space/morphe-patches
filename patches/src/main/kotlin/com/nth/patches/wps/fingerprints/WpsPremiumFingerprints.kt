@@ -138,3 +138,48 @@ object WpsOwnedPrivilegeDialogFingerprint : Fingerprint(
         }
     }
 )
+
+object WpsPrivilegeCheckFingerprint : Fingerprint(
+    definingClass = "Lcn/wpsx/module/communication/vas/service/impl/PrivilegeAssembly;",
+    name = "check",
+    returnType = "V",
+    parameters = listOf(
+        "Landroid/app/Activity;",
+        "Ljava/lang/String;",
+        "Lcn/wpsx/module/communication/vas/service/IPrivilegeAssembly${'$'}Callback;"
+    )
+)
+
+object WpsPrivilegeCheckListFingerprint : Fingerprint(
+    definingClass = "Lcn/wpsx/module/communication/vas/service/impl/PrivilegeAssembly;",
+    name = "check",
+    returnType = "V",
+    parameters = listOf(
+        "Landroid/app/Activity;",
+        "[Ljava/lang/String;",
+        "Lcn/wpsx/module/communication/vas/service/IPrivilegeAssembly${'$'}ListCallback;"
+    )
+)
+
+object WpsPrivilegeCheckExFingerprint : Fingerprint(
+    definingClass = "Lcn/wpsx/module/communication/vas/service/impl/PrivilegeAssembly;",
+    name = "checkEx",
+    returnType = "V",
+    parameters = listOf(
+        "Landroid/app/Activity;",
+        "Ljava/lang/String;",
+        "Lcn/wpsx/module/communication/vas/service/IPrivilegeAssembly${'$'}CallbackEx;"
+    )
+)
+
+object WpsPrivilegeCheckListExFingerprint : Fingerprint(
+    definingClass = "Lcn/wpsx/module/communication/vas/service/impl/PrivilegeAssembly;",
+    name = "checkEx",
+    returnType = "V",
+    parameters = listOf(
+        "Landroid/app/Activity;",
+        "[Ljava/lang/String;",
+        "Lcn/wpsx/module/communication/vas/service/IPrivilegeAssembly${'$'}ListCallbackEx;"
+    )
+)
+

@@ -22,6 +22,10 @@ import com.nth.patches.wps.fingerprints.WpsMemberLevelFingerprint
 import com.nth.patches.wps.fingerprints.WpsMemberListFingerprint
 import com.nth.patches.wps.fingerprints.WpsOwnedPrivilegeDialogFingerprint
 import com.nth.patches.wps.fingerprints.WpsPremiumFingerprint
+import com.nth.patches.wps.fingerprints.WpsPrivilegeCheckExFingerprint
+import com.nth.patches.wps.fingerprints.WpsPrivilegeCheckFingerprint
+import com.nth.patches.wps.fingerprints.WpsPrivilegeCheckListExFingerprint
+import com.nth.patches.wps.fingerprints.WpsPrivilegeCheckListFingerprint
 import com.nth.patches.wps.fingerprints.WpsPrivilegeInterceptorFingerprint
 import com.nth.patches.wps.fingerprints.WpsSeniorVipFingerprint
 import com.nth.patches.wps.fingerprints.WpsSignatureUtilsFingerprint
@@ -265,6 +269,90 @@ val wpsPremiumPatch = patch(
                 label = "EnVasPrivilegeUtil.e",
                 smaliBody = staticBody,
             )
+
+            WpsPrivilegeCheckFingerprint.method.replaceWithCleanBody(
+                owner = WpsPrivilegeCheckFingerprint.classDef,
+                registerCount = 5,
+                label = "PrivilegeAssembly.check(String)",
+                smaliBody = """
+                    if-eqz p3, :done
+                    new-instance v0, Lcn/wpsx/module/communication/vas/bean/ConsumePrivilege;
+                    invoke-direct {v0}, Lcn/wpsx/module/communication/vas/bean/ConsumePrivilege;-><init>()V
+                    invoke-interface {p3, v0}, Lcn/wpsx/module/communication/vas/service/IPrivilegeAssembly${'$'}Callback;->c(Lcn/wpsx/module/communication/vas/bean/ConsumePrivilege;)V
+                    invoke-interface {p3}, Lcn/wpsx/module/communication/vas/service/IPrivilegeAssembly${'$'}Callback;->a()V
+                    :done
+                    return-void
+                """
+            )
+
+            WpsPrivilegeCheckListFingerprint.method.replaceWithCleanBody(
+                owner = WpsPrivilegeCheckListFingerprint.classDef,
+                registerCount = 9,
+                label = "PrivilegeAssembly.check(String[])",
+                smaliBody = """
+                    if-eqz p3, :done
+                    new-instance v0, Ljava/util/HashMap;
+                    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+                    if-nez p2, :skip_loop
+                    array-length v1, p2
+                    const/4 v2, 0x0
+                    :loop
+                    if-ge v2, v1, :skip_loop
+                    aget-object v3, p2, v2
+                    new-instance v4, Lcn/wpsx/module/communication/vas/bean/ConsumePrivilege;
+                    invoke-direct {v4}, Lcn/wpsx/module/communication/vas/bean/ConsumePrivilege;-><init>()V
+                    invoke-virtual {v0, v3, v4}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+                    add-int/lit8 v2, v2, 0x1
+                    goto :loop
+                    :skip_loop
+                    invoke-interface {p3, v0}, Lcn/wpsx/module/communication/vas/service/IPrivilegeAssembly${'$'}ListCallback;->b(Ljava/util/HashMap;)V
+                    invoke-interface {p3}, Lcn/wpsx/module/communication/vas/service/IPrivilegeAssembly${'$'}Callback;->a()V
+                    :done
+                    return-void
+                """
+            )
+
+            WpsPrivilegeCheckExFingerprint.method.replaceWithCleanBody(
+                owner = WpsPrivilegeCheckExFingerprint.classDef,
+                registerCount = 5,
+                label = "PrivilegeAssembly.checkEx(String)",
+                smaliBody = """
+                    if-eqz p3, :done
+                    new-instance v0, Lcn/wpsx/module/communication/vas/bean/ConsumePrivilegeEx;
+                    invoke-direct {v0}, Lcn/wpsx/module/communication/vas/bean/ConsumePrivilegeEx;-><init>()V
+                    invoke-interface {p3, v0}, Lcn/wpsx/module/communication/vas/service/IPrivilegeAssembly${'$'}CallbackEx;->c(Lcn/wpsx/module/communication/vas/bean/ConsumePrivilegeEx;)V
+                    invoke-interface {p3}, Lcn/wpsx/module/communication/vas/service/IPrivilegeAssembly${'$'}CallbackEx;->a()V
+                    :done
+                    return-void
+                """
+            )
+
+            WpsPrivilegeCheckListExFingerprint.method.replaceWithCleanBody(
+                owner = WpsPrivilegeCheckListExFingerprint.classDef,
+                registerCount = 9,
+                label = "PrivilegeAssembly.checkEx(String[])",
+                smaliBody = """
+                    if-eqz p3, :done
+                    new-instance v0, Ljava/util/HashMap;
+                    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+                    if-nez p2, :skip_loop
+                    array-length v1, p2
+                    const/4 v2, 0x0
+                    :loop
+                    if-ge v2, v1, :skip_loop
+                    aget-object v3, p2, v2
+                    new-instance v4, Lcn/wpsx/module/communication/vas/bean/ConsumePrivilegeEx;
+                    invoke-direct {v4}, Lcn/wpsx/module/communication/vas/bean/ConsumePrivilegeEx;-><init>()V
+                    invoke-virtual {v0, v3, v4}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+                    add-int/lit8 v2, v2, 0x1
+                    goto :loop
+                    :skip_loop
+                    invoke-interface {p3, v0}, Lcn/wpsx/module/communication/vas/service/IPrivilegeAssembly${'$'}ListCallbackEx;->b(Ljava/util/HashMap;)V
+                    invoke-interface {p3}, Lcn/wpsx/module/communication/vas/service/IPrivilegeAssembly${'$'}CallbackEx;->a()V
+                    :done
+                    return-void
+                """
+            )
         }
 
         // 4. Ads modification
@@ -287,10 +375,10 @@ val wpsPremiumPatch = patch(
                 registerCount = 3,
                 label = "UpgradeOrExpandTipsBarProcessor.e",
                 smaliBody = """
-                    const/4 v0, 0{0}
+                    const/4 v0, 0x0
                     invoke-interface {p2, v0}, Lcn/wps/moffice/common/tooltip/CheckShowCallback;->onResult(Z)V
                     return-void
-                """.replace("{0}", "0x0")
+                """
             )
         }
 
