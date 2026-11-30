@@ -21,6 +21,19 @@ import com.nth.patches.wps.fingerprints.WpsKEnVasProFingerprint
 import com.nth.patches.wps.fingerprints.WpsMemberLevelFingerprint
 import com.nth.patches.wps.fingerprints.WpsMemberListFingerprint
 import com.nth.patches.wps.fingerprints.WpsOwnedPrivilegeDialogFingerprint
+import com.nth.patches.wps.fingerprints.WpsPromotionRuleFingerprint
+import com.nth.patches.wps.fingerprints.WpsCloudServiceBannerMgrFingerprint
+import com.nth.patches.wps.fingerprints.WpsPopupBannerFingerprint
+import com.nth.patches.wps.fingerprints.WpsRomPopupBannerFingerprint
+import com.nth.patches.wps.fingerprints.WpsBottomBannerMgrFingerprint
+import com.nth.patches.wps.fingerprints.WpsCountdownPromotion1Fingerprint
+import com.nth.patches.wps.fingerprints.WpsCountdownPromotion2Fingerprint
+import com.nth.patches.wps.fingerprints.WpsCloudSpaceOperateBannerFingerprint
+import com.nth.patches.wps.fingerprints.WpsFuncPromotionStepFingerprint
+import com.nth.patches.wps.fingerprints.WpsPromotionControlProviderFingerprint
+import com.nth.patches.wps.fingerprints.WpsUserPromotionConfigFingerprint
+import com.nth.patches.wps.fingerprints.WpsUserPromotionDataFingerprint
+import com.nth.patches.wps.fingerprints.WpsCardPromotionConfigFingerprint
 import com.nth.patches.wps.fingerprints.WpsPremiumFingerprint
 import com.nth.patches.wps.fingerprints.WpsPrivilegeCheckExFingerprint
 import com.nth.patches.wps.fingerprints.WpsPrivilegeCheckFingerprint
@@ -74,6 +87,7 @@ internal val removeAdsOption = booleanOption(
     title = "Remove ads",
     description = "Tells the app you are ad-free, so banner and full-screen ads are never requested."
 )
+
 
 internal val hideOwnedPrivilegeDialogOption = booleanOption(
     key = "hideOwnedPrivilegeDialog",
@@ -355,7 +369,7 @@ val wpsPremiumPatch = patch(
             )
         }
 
-        // 4. Ads modification
+        // 4. Ads modification & Promotional/Event Banners
         if (removeAds == true) {
             WpsAdPrivilegeFingerprint.method.replaceWithCleanBody(
                 owner = WpsAdPrivilegeFingerprint.classDef,
@@ -366,6 +380,183 @@ val wpsPremiumPatch = patch(
                     return v0
                 """
             )
+
+            val promoMethod = WpsPromotionRuleFingerprint.methodOrNull
+            if (promoMethod != null) {
+                val registers = promoMethod.safeRegisterCount()
+                promoMethod.replaceWithCleanBody(
+                    owner = WpsPromotionRuleFingerprint.classDef,
+                    registerCount = maxOf(registers, 1),
+                    label = "PromotionRuleEngine.suppress",
+                    smaliBody = """
+                        const/4 v0, 0x0
+                        return v0
+                    """
+                )
+            }
+
+            val bannerMgrMethod = WpsCloudServiceBannerMgrFingerprint.methodOrNull
+            if (bannerMgrMethod != null) {
+                val registers = bannerMgrMethod.safeRegisterCount()
+                bannerMgrMethod.replaceWithCleanBody(
+                    owner = WpsCloudServiceBannerMgrFingerprint.classDef,
+                    registerCount = maxOf(registers, 1),
+                    label = "CloudServiceBannerMgr.suppress",
+                    smaliBody = """
+                        return-void
+                    """
+                )
+            }
+
+            val popupMethod = WpsPopupBannerFingerprint.methodOrNull
+            if (popupMethod != null) {
+                val registers = popupMethod.safeRegisterCount()
+                popupMethod.replaceWithCleanBody(
+                    owner = WpsPopupBannerFingerprint.classDef,
+                    registerCount = maxOf(registers, 1),
+                    label = "PopupBanner.show.suppress",
+                    smaliBody = """
+                        return-void
+                    """
+                )
+            }
+
+            val romPopupMethod = WpsRomPopupBannerFingerprint.methodOrNull
+            if (romPopupMethod != null) {
+                val registers = romPopupMethod.safeRegisterCount()
+                romPopupMethod.replaceWithCleanBody(
+                    owner = WpsRomPopupBannerFingerprint.classDef,
+                    registerCount = maxOf(registers, 1),
+                    label = "RomPopupBanner.show.suppress",
+                    smaliBody = """
+                        return-void
+                    """
+                )
+            }
+
+            val bottomBannerMethod = WpsBottomBannerMgrFingerprint.methodOrNull
+            if (bottomBannerMethod != null) {
+                val registers = bottomBannerMethod.safeRegisterCount()
+                bottomBannerMethod.replaceWithCleanBody(
+                    owner = WpsBottomBannerMgrFingerprint.classDef,
+                    registerCount = maxOf(registers, 1),
+                    label = "BottomBannerManager.suppress",
+                    smaliBody = """
+                        const/4 v0, 0x0
+                        return v0
+                    """
+                )
+            }
+
+            val countdown1 = WpsCountdownPromotion1Fingerprint.methodOrNull
+            if (countdown1 != null) {
+                val registers = countdown1.safeRegisterCount()
+                countdown1.replaceWithCleanBody(
+                    owner = WpsCountdownPromotion1Fingerprint.classDef,
+                    registerCount = maxOf(registers, 1),
+                    label = "CountdownPromotionHelper.e.suppress",
+                    smaliBody = """
+                        return-void
+                    """
+                )
+            }
+
+            val countdown2 = WpsCountdownPromotion2Fingerprint.methodOrNull
+            if (countdown2 != null) {
+                val registers = countdown2.safeRegisterCount()
+                countdown2.replaceWithCleanBody(
+                    owner = WpsCountdownPromotion2Fingerprint.classDef,
+                    registerCount = maxOf(registers, 1),
+                    label = "CountdownPromotionHelper.f.suppress",
+                    smaliBody = """
+                        return-void
+                    """
+                )
+            }
+
+            val cloudSpaceBanner = WpsCloudSpaceOperateBannerFingerprint.methodOrNull
+            if (cloudSpaceBanner != null) {
+                val registers = cloudSpaceBanner.safeRegisterCount()
+                cloudSpaceBanner.replaceWithCleanBody(
+                    owner = WpsCloudSpaceOperateBannerFingerprint.classDef,
+                    registerCount = maxOf(registers, 1),
+                    label = "CloudSpaceOperateBanner.suppress",
+                    smaliBody = """
+                        const/4 v0, 0x0
+                        return v0
+                    """
+                )
+            }
+
+            val funcPromoStep = WpsFuncPromotionStepFingerprint.methodOrNull
+            if (funcPromoStep != null) {
+                val registers = funcPromoStep.safeRegisterCount()
+                funcPromoStep.replaceWithCleanBody(
+                    owner = WpsFuncPromotionStepFingerprint.classDef,
+                    registerCount = maxOf(registers, 1),
+                    label = "FuncPromotionChainStep.suppress",
+                    smaliBody = """
+                        const/4 v0, 0x0
+                        return v0
+                    """
+                )
+            }
+
+            val promoProvider = WpsPromotionControlProviderFingerprint.methodOrNull
+            if (promoProvider != null) {
+                val registers = promoProvider.safeRegisterCount()
+                promoProvider.replaceWithCleanBody(
+                    owner = WpsPromotionControlProviderFingerprint.classDef,
+                    registerCount = maxOf(registers, 1),
+                    label = "PromotionControlProvider.suppress",
+                    smaliBody = """
+                        const/4 v0, 0x0
+                        return v0
+                    """
+                )
+            }
+
+            val userPromoConfig = WpsUserPromotionConfigFingerprint.methodOrNull
+            if (userPromoConfig != null) {
+                val registers = userPromoConfig.safeRegisterCount()
+                userPromoConfig.replaceWithCleanBody(
+                    owner = WpsUserPromotionConfigFingerprint.classDef,
+                    registerCount = maxOf(registers, 1),
+                    label = "UserPromotionTianCeConfig.getIsEnabled.suppress",
+                    smaliBody = """
+                        const/4 v0, 0x0
+                        return-object v0
+                    """
+                )
+            }
+
+            val userPromoData = WpsUserPromotionDataFingerprint.methodOrNull
+            if (userPromoData != null) {
+                val registers = userPromoData.safeRegisterCount()
+                userPromoData.replaceWithCleanBody(
+                    owner = WpsUserPromotionDataFingerprint.classDef,
+                    registerCount = maxOf(registers, 1),
+                    label = "UserPromotionData.getContainerVisible.suppress",
+                    smaliBody = """
+                        const/4 v0, 0x0
+                        return v0
+                    """
+                )
+            }
+
+            val cardPromoConfig = WpsCardPromotionConfigFingerprint.methodOrNull
+            if (cardPromoConfig != null) {
+                val registers = cardPromoConfig.safeRegisterCount()
+                cardPromoConfig.replaceWithCleanBody(
+                    owner = WpsCardPromotionConfigFingerprint.classDef,
+                    registerCount = maxOf(registers, 1),
+                    label = "CardPromotionTianCeConfig.getShowType.suppress",
+                    smaliBody = """
+                        const/4 v0, 0x0
+                        return v0
+                    """
+                )
+            }
         }
 
         // 5. Tool-page upsell banner
