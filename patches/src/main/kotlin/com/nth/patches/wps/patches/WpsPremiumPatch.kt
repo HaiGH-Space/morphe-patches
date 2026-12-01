@@ -12,6 +12,9 @@ import com.nth.patches.wps.fingerprints.WpsAdOnlineGateFingerprint
 import com.nth.patches.wps.fingerprints.WpsAdPrivilegeFingerprint
 import com.nth.patches.wps.fingerprints.WpsBasicVipFingerprint
 import com.nth.patches.wps.fingerprints.WpsCheckFromCacheFingerprint
+import com.nth.patches.wps.fingerprints.WpsCheckUpdateUtilFingerprint
+import com.nth.patches.wps.fingerprints.WpsEnOldUserUpgradeDialogFingerprint
+import com.nth.patches.wps.fingerprints.WpsEnPremiumUpgradeDialogFingerprint
 import com.nth.patches.wps.fingerprints.WpsEnVasPackFingerprint
 import com.nth.patches.wps.fingerprints.WpsEnVasPremiumFingerprint
 import com.nth.patches.wps.fingerprints.WpsEnVasProFingerprint
@@ -669,6 +672,24 @@ val wpsPremiumPatch = patch(
                 label = "ADUtil.l",
                 smaliBody = """
                     const/4 v0, 0x1
+                    return v0
+                """
+            )
+        }
+
+        // 10. Home upgrade dialogs & app version update check
+        listOf(
+            "EnOldUserUpgradeDialog.d" to WpsEnOldUserUpgradeDialogFingerprint,
+            "EnPremiumUpgradeDialog.d" to WpsEnPremiumUpgradeDialogFingerprint,
+            "CheckUpdateUtil.a" to WpsCheckUpdateUtilFingerprint,
+        ).forEach { (label, fingerprint) ->
+            val method = fingerprint.method
+            method.replaceWithCleanBody(
+                owner = fingerprint.classDef,
+                registerCount = method.safeRegisterCount(),
+                label = label,
+                smaliBody = """
+                    const/4 v0, 0x0
                     return v0
                 """
             )
