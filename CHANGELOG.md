@@ -1,3 +1,13 @@
+## [1.2.0-dev.3](https://github.com/HaiGH-Space/morphe-patches/compare/v1.2.0-dev.2...v1.2.0-dev.3) (2026-12-01)
+
+### ✨ New Features
+
+* **WPS:** Remove promotion and update popup ([59953fb](https://github.com/HaiGH-Space/morphe-patches/commit/59953fb65b29d20ea2f7c7592fbf29793bd33b3a))
+
+### 🐛 Bug Fixes
+
+* **WPS:** Fix WPS Office premium fingerprints and patch implementation ([9a255ed](https://github.com/HaiGH-Space/morphe-patches/commit/9a255ed6e69ec0a8473a944a9ebd8594bd878f8c))
+
 ## [1.2.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.2.0-dev.1...v1.2.0-dev.2) (2026-11-30)
 
 ### 🐛 Bug Fixes
