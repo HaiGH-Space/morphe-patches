@@ -16,8 +16,12 @@ import com.nth.patches.wps.fingerprints.WpsEnVasPackFingerprint
 import com.nth.patches.wps.fingerprints.WpsEnVasPremiumFingerprint
 import com.nth.patches.wps.fingerprints.WpsEnVasProFingerprint
 import com.nth.patches.wps.fingerprints.WpsKEnVasHasPremiumFingerprint
+import com.nth.patches.wps.fingerprints.WpsKEnVasHasPrivilegePackFingerprint
+import com.nth.patches.wps.fingerprints.WpsKEnVasHasProOrPremiumFingerprint
 import com.nth.patches.wps.fingerprints.WpsKEnVasPremiumFingerprint
 import com.nth.patches.wps.fingerprints.WpsKEnVasProFingerprint
+import com.nth.patches.wps.fingerprints.WpsMofficeDelegateIsPremiumFingerprint
+import com.nth.patches.wps.fingerprints.WpsMofficeDelegateIsProOrPremiumFingerprint
 import com.nth.patches.wps.fingerprints.WpsMemberLevelFingerprint
 import com.nth.patches.wps.fingerprints.WpsMemberListFingerprint
 import com.nth.patches.wps.fingerprints.WpsOwnedPrivilegeDialogFingerprint
@@ -34,6 +38,8 @@ import com.nth.patches.wps.fingerprints.WpsPromotionControlProviderFingerprint
 import com.nth.patches.wps.fingerprints.WpsUserPromotionConfigFingerprint
 import com.nth.patches.wps.fingerprints.WpsUserPromotionDataFingerprint
 import com.nth.patches.wps.fingerprints.WpsCardPromotionConfigFingerprint
+import com.nth.patches.wps.fingerprints.WpsPremiumAFingerprint
+import com.nth.patches.wps.fingerprints.WpsPremiumBFingerprint
 import com.nth.patches.wps.fingerprints.WpsPremiumFingerprint
 import com.nth.patches.wps.fingerprints.WpsPrivilegeCheckExFingerprint
 import com.nth.patches.wps.fingerprints.WpsPrivilegeCheckFingerprint
@@ -144,7 +150,7 @@ val wpsPremiumPatch = patch(
     val passSignatureCheck by passSignatureCheckOption()
 
     execute {
-        // 0. Base PremiumUtil.e() bypass
+        // 0. Base PremiumUtil bypass
         WpsPremiumFingerprint.method.addInstructions(
             0,
             """
@@ -152,6 +158,21 @@ val wpsPremiumPatch = patch(
                 return v0
             """
         )
+
+        listOf(
+            "PremiumUtil.a" to WpsPremiumAFingerprint,
+            "PremiumUtil.b" to WpsPremiumBFingerprint,
+        ).forEach { (label, fingerprint) ->
+            fingerprint.method.replaceWithCleanBody(
+                owner = fingerprint.classDef,
+                registerCount = 2,
+                label = label,
+                smaliBody = """
+                    const/4 v0, 0x1
+                    return v0
+                """
+            )
+        }
 
         // 1. Premium identity
         if (unlockPremiumIdentity == true) {
@@ -161,6 +182,9 @@ val wpsPremiumPatch = patch(
                 "KEnVasAssembly.isPremiumVipMember" to WpsKEnVasPremiumFingerprint,
                 "KEnVasAssembly.isProVipMember" to WpsKEnVasProFingerprint,
                 "KEnVasAssembly.hasPremiumVipPrivilege" to WpsKEnVasHasPremiumFingerprint,
+                "KEnVasAssembly.hasProOrPremiumVipPrivilege" to WpsKEnVasHasProOrPremiumFingerprint,
+                "MofficeDelegateImpl.isPremiumVipMember" to WpsMofficeDelegateIsPremiumFingerprint,
+                "MofficeDelegateImpl.isProOrPremiumVipMember" to WpsMofficeDelegateIsProOrPremiumFingerprint,
             ).forEach { (label, fingerprint) ->
                 fingerprint.method.replaceWithCleanBody(
                     owner = fingerprint.classDef,
@@ -282,6 +306,13 @@ val wpsPremiumPatch = patch(
                 registerCount = 4,
                 label = "EnVasPrivilegeUtil.e",
                 smaliBody = staticBody,
+            )
+
+            WpsKEnVasHasPrivilegePackFingerprint.method.replaceWithCleanBody(
+                owner = WpsKEnVasHasPrivilegePackFingerprint.classDef,
+                registerCount = 4,
+                label = "KEnVasAssembly.hasPrivilegePack",
+                smaliBody = instanceBody,
             )
 
             WpsPrivilegeCheckFingerprint.method.replaceWithCleanBody(

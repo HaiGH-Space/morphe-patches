@@ -15,6 +15,20 @@ object WpsPremiumFingerprint : Fingerprint(
     parameters = emptyList()
 )
 
+object WpsPremiumAFingerprint : Fingerprint(
+    definingClass = "Lcn/wps/moffice/common/premium/PremiumUtil;",
+    name = "a",
+    returnType = "Z",
+    parameters = emptyList()
+)
+
+object WpsPremiumBFingerprint : Fingerprint(
+    definingClass = "Lcn/wps/moffice/common/premium/PremiumUtil;",
+    name = "b",
+    returnType = "I",
+    parameters = emptyList()
+)
+
 object WpsEnVasPremiumFingerprint : Fingerprint(
     definingClass = "Lcn/wps/moffice/privilege/EnVasPrivilegeUtil;",
     name = "d",
@@ -53,6 +67,34 @@ object WpsKEnVasProFingerprint : Fingerprint(
 object WpsKEnVasHasPremiumFingerprint : Fingerprint(
     definingClass = "Lcn/wps/moffice/KEnVasAssembly;",
     name = "hasPremiumVipPrivilege",
+    returnType = "Z",
+    parameters = emptyList()
+)
+
+object WpsKEnVasHasProOrPremiumFingerprint : Fingerprint(
+    definingClass = "Lcn/wps/moffice/KEnVasAssembly;",
+    name = "hasProOrPremiumVipPrivilege",
+    returnType = "Z",
+    parameters = emptyList()
+)
+
+object WpsKEnVasHasPrivilegePackFingerprint : Fingerprint(
+    definingClass = "Lcn/wps/moffice/KEnVasAssembly;",
+    name = "hasPrivilegePack",
+    returnType = "Z",
+    parameters = listOf("Ljava/lang/String;")
+)
+
+object WpsMofficeDelegateIsPremiumFingerprint : Fingerprint(
+    definingClass = "Lcn/wps/moffice/MofficeDelegateImpl;",
+    name = "isPremiumVipMember",
+    returnType = "Z",
+    parameters = emptyList()
+)
+
+object WpsMofficeDelegateIsProOrPremiumFingerprint : Fingerprint(
+    definingClass = "Lcn/wps/moffice/MofficeDelegateImpl;",
+    name = "isProOrPremiumVipMember",
     returnType = "Z",
     parameters = emptyList()
 )
