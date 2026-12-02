@@ -1,6 +1,16 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.2.0-dev.3** (`dev`) · **5 patches** across **2 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.2.0-dev.4** (`dev`) · **6 patches** across **3 apps** · back to [README](README.md)
+
+---
+
+## Duolingo (com.duolingo)
+
+**Supported versions:** `6.107.4`
+
+| Patch | Details |
+|---|---|
+| **Unlock Duolingo Super / Max** | Unlocks Super or Max premium subscription status and keeps energy full. |
 
 ---
 

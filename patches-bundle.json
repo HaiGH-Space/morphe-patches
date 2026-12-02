@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-01T12:41:48",
-  "description": "## [1.2.0-dev.3](https://github.com/HaiGH-Space/morphe-patches/compare/v1.2.0-dev.2...v1.2.0-dev.3) (2026-12-01)\n\n### ✨ New Features\n\n* **WPS:** Remove promotion and update popup ([59953fb](https://github.com/HaiGH-Space/morphe-patches/commit/59953fb65b29d20ea2f7c7592fbf29793bd33b3a))\n\n### 🐛 Bug Fixes\n\n* **WPS:** Fix WPS Office premium fingerprints and patch implementation ([9a255ed](https://github.com/HaiGH-Space/morphe-patches/commit/9a255ed6e69ec0a8473a944a9ebd8594bd878f8c))",
-  "download_url": "https://github.com/HaiGH-Space/morphe-patches/releases/download/v1.2.0-dev.3/patches-1.2.0-dev.3.mpp",
+  "created_at": "2026-12-02T04:08:56",
+  "description": "## [1.2.0-dev.4](https://github.com/HaiGH-Space/morphe-patches/compare/v1.2.0-dev.3...v1.2.0-dev.4) (2026-12-02)\n\n### ✨ New Features\n\n* **Duolingo:** Add Super / Max premium unlock patch and fingerprints ([3e5e6b0](https://github.com/HaiGH-Space/morphe-patches/commit/3e5e6b0fd5fa60a65ac86bcbe0dfc5793ee81e3a))",
+  "download_url": "https://github.com/HaiGH-Space/morphe-patches/releases/download/v1.2.0-dev.4/patches-1.2.0-dev.4.mpp",
   "signature_download_url": "",
-  "version": "1.2.0-dev.3",
+  "version": "1.2.0-dev.4",
   "public_key": "HUi0BpOmMf/Xc5rHy2EMLRHNWvqAw4p8rPl0aQJkRjw="
 }

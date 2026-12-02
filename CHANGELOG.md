@@ -1,3 +1,9 @@
+## [1.2.0-dev.4](https://github.com/HaiGH-Space/morphe-patches/compare/v1.2.0-dev.3...v1.2.0-dev.4) (2026-12-02)
+
+### ✨ New Features
+
+* **Duolingo:** Add Super / Max premium unlock patch and fingerprints ([3e5e6b0](https://github.com/HaiGH-Space/morphe-patches/commit/3e5e6b0fd5fa60a65ac86bcbe0dfc5793ee81e3a))
+
 ## [1.2.0-dev.3](https://github.com/HaiGH-Space/morphe-patches/compare/v1.2.0-dev.2...v1.2.0-dev.3) (2026-12-01)
 
 ### ✨ New Features
