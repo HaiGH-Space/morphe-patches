@@ -15,7 +15,6 @@ Instructions and repository conventions for AI coding agents working in `HaiGH-S
 
   ```bash
   ./gradlew buildAndroid
-
   ```
 
 * **Output artifact:** `patches/build/libs/patches-*.mpp`
@@ -25,7 +24,6 @@ Instructions and repository conventions for AI coding agents working in `HaiGH-S
 
   ```bash
   ./gradlew generateSigningKey
-
   ```
 
 - Commit `morphe-signing.pub`.
@@ -62,11 +60,16 @@ Instructions and repository conventions for AI coding agents working in `HaiGH-S
 ## Git & Release Workflow
 
 1. **Branching:** Make all development commits on the `dev` branch. Do not commit directly to `main`.
-2. **Commit Convention:** Use Semantic Commits restricted to these 3 prefixes:
-
-- `feat: <summary>` — New patch or user-facing feature (triggers a pre-release on `dev`).
-- `fix: <summary>` — Bug or fingerprint fix (triggers a pre-release on `dev`).
-- `chore: <summary>` — Internal maintenance/tooling changes (does **not** trigger a pre-release or changelog entry).
+2. **Commit Convention:** Use Semantic Commits synchronized with `@semantic-release/commit-analyzer`.
+   - **Formatting Rule:** Always use the **full app name** (TitleCase/PascalCase, not abbreviated) as the scope, and **capitalize the first letter** of the summary (e.g., `feat(Duolingo): Add abc`, **not** `feat(duo): add abc`).
+   - **Supported Types & Release Rules:**
+     - `feat(<AppName>): <Summary>` — New patch or user-facing feature (`minor` release).
+     - `fix(<AppName>): <Summary>` — Bug or fingerprint fix (`patch` release).
+     - `bump(<AppName>): <Summary>` — Version/target bump (`patch` release).
+     - `perf(<AppName>): <Summary>` — Performance improvement (`patch` release).
+     - `build(Needs bump): <Summary>` — Build change requiring a bump (`patch` release).
+     - `BREAKING CHANGE` / `!` — Breaking change (`major` release).
+     - `chore` / `refactor` / `docs` — Maintenance, refactoring, or docs (no release).
 
 3. **Stable Releases:** Promote `dev` to `main` by **creating a Pull Request (PR) from `dev` to `main`** and merging it using a standard **merge commit only**. **Never** merge locally and push directly to `main`, and **never squash-merge** `dev` into `main`, as `semantic-release` depends on individual commit history.
 
