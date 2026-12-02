@@ -1,6 +1,7 @@
 package com.nth.patches.nova.patches
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import com.nth.patches.nova.fingerprints.NovaPrimeUnlockFingerprint
 import com.nth.patches.nova.shared.NovaConstants.COMPATIBILITY_NOVA
@@ -16,8 +17,10 @@ val novaPrimeUnlockPatch = patch(
     execute {
         val targetClass = NovaPrimeUnlockFingerprint.classDef
         val classType = targetClass.type
-        val packageField = targetClass.staticFields.first { it.type == "Ljava/lang/String;" }.name
-        val primeField = targetClass.instanceFields.first { it.type == "Z" }.name
+        val packageField = targetClass.staticFields.firstOrNull { it.type == "Ljava/lang/String;" }?.name
+            ?: throw PatchException("Failed to resolve package string field in Nova Prime")
+        val primeField = targetClass.instanceFields.firstOrNull { it.type == "Z" }?.name
+            ?: throw PatchException("Failed to resolve boolean prime status field in Nova Prime")
 
         // Inject Smali instructions at method entry:
         // 1. Synchronously commit Prime license key "1" = 1 to SharedPreferences

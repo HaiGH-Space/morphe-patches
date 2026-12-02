@@ -56,6 +56,11 @@ Instructions and repository conventions for AI coding agents working in `HaiGH-S
    - Patches reside in `<appName>/patches/` (e.g., `NovaPrimeUnlockPatch.kt`) and import their corresponding fingerprints from `<appName>.fingerprints.*`.
 4. **Constants & Compatibility**:
    - App compatibility definitions reside in `<appName>/shared/` (e.g., `NovaConstants.kt`).
+5. **Anti-Hardcoding Guardrail (Fingerprints & Reflection)**:
+   - **No Hardcoded Obfuscated Symbols**: Never hardcode obfuscated class names (`a.b.c`), method names, or field names in patches, fingerprints, or extensions.
+   - **Dynamic Fingerprints**: Match target bytecode dynamically using `dex_descriptor`, string constants, access flags, and opcode position filters (`MatchBeforeWithin`, `MatchAfterLast`).
+   - **Dynamic Patch References**: Use `fingerprint.result?.classDef` and `fingerprint.result?.method` inside `patch { ... }` blocks to resolve target classes and methods dynamically.
+   - **Reflection in Extensions**: When Extension code in `extensions/` invokes obfuscated target app methods, accesses fields, or instantiates target classes, use Java/Kotlin Reflection (`Class.forName`, `getDeclaredMethod`, `getDeclaredField`) or dynamic parameter passing from patch hooks to withstand app updates.
 
 ## Git & Release Workflow
 
