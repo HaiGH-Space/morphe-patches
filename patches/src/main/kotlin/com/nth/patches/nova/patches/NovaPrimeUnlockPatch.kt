@@ -14,10 +14,15 @@ val novaPrimeUnlockPatch = patch(
     compatibleWith(COMPATIBILITY_NOVA)
 
     execute {
+        val targetClass = NovaPrimeUnlockFingerprint.classDef
+        val classType = targetClass.type
+        val packageField = targetClass.staticFields.first { it.type == "Ljava/lang/String;" }.name
+        val primeField = targetClass.instanceFields.first { it.type == "Z" }.name
+
         // Inject Smali instructions at method entry:
         // 1. Synchronously commit Prime license key "1" = 1 to SharedPreferences
         // 2. Set the static package identifier string to force Prime recognition
-        // 3. Set the instance field 'h' (f80355h) to true (1) to activate Prime status permanently
+        // 3. Set the instance boolean field to true (1) to activate Prime status permanently
         NovaPrimeUnlockFingerprint.method.addInstructions(
             0,
             """
@@ -30,10 +35,10 @@ val novaPrimeUnlockPatch = patch(
                 invoke-interface {v0}, Landroid/content/SharedPreferences${'$'}Editor;->commit()Z
 
                 const-string v0, "com.teslacoilsw.launcher"
-                sput-object v0, Lp00/i2;->p:Ljava/lang/String;
+                sput-object v0, $classType->$packageField:Ljava/lang/String;
 
                 const/4 v0, 0x1
-                iput-boolean v0, p0, Lp00/i2;->h:Z
+                iput-boolean v0, p0, $classType->$primeField:Z
             """
         )
     }
