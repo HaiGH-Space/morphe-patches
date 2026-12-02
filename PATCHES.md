@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.2.0** (`main`) · **6 patches** across **3 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.2.1-dev.1** (`dev`) · **6 patches** across **3 apps** · back to [README](README.md)
 
 ---
 
@@ -16,7 +16,7 @@
 
 ## Nova Launcher (com.teslacoilsw.launcher)
 
-**Supported versions:** `90100 (9.0.1)`
+**Supported versions:** `90100 (9.0.1)` `90200 (9.0.2)` `90301 (9.0.3)`
 
 | Patch | Details |
 |---|---|

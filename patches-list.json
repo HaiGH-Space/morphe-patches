@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.2.0",
+  "version": "1.2.1-dev.1",
   "patches": [
     {
       "name": "Hide Paywall",
@@ -24,6 +24,30 @@
                 "ARMEABI_V7A": 90100,
                 "X86_64": 90100,
                 "X86": 90100
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "90200 (9.0.2)",
+              "versionCodes": {
+                "ARM64_V8A": 90200,
+                "ARMEABI_V7A": 90200,
+                "X86_64": 90200,
+                "X86": 90200
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "90301 (9.0.3)",
+              "versionCodes": {
+                "ARM64_V8A": 90301,
+                "ARMEABI_V7A": 90301,
+                "X86_64": 90301,
+                "X86": 90301
               },
               "isExperimental": false,
               "minSdk": null,
@@ -152,6 +176,30 @@
                 "ARMEABI_V7A": 90100,
                 "X86_64": 90100,
                 "X86": 90100
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "90200 (9.0.2)",
+              "versionCodes": {
+                "ARM64_V8A": 90200,
+                "ARMEABI_V7A": 90200,
+                "X86_64": 90200,
+                "X86": 90200
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "90301 (9.0.3)",
+              "versionCodes": {
+                "ARM64_V8A": 90301,
+                "ARMEABI_V7A": 90301,
+                "X86_64": 90301,
+                "X86": 90301
               },
               "isExperimental": false,
               "minSdk": null,

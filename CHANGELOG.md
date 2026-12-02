@@ -1,3 +1,13 @@
+## [1.2.1-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.2.0...v1.2.1-dev.1) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+* **nova:** Resolve Prime unlock fields dynamically ([9cd741a](https://github.com/HaiGH-Space/morphe-patches/commit/9cd741aa6797fa135db2fefd56ebf81c875aa10c))
+
+### 🚀 Updated App Support
+
+* **nova:** Add target version 9.0.1 - 9.0.3 ([8c52fc5](https://github.com/HaiGH-Space/morphe-patches/commit/8c52fc549ddfb6b5b4b45c08ca15b09a9a4b2e87))
+
 ## [1.2.0](https://github.com/HaiGH-Space/morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-02)
 
 ### ✨ New Features
