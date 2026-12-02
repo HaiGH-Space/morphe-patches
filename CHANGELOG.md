@@ -1,3 +1,9 @@
+## [1.3.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.2.1-dev.1...v1.3.0-dev.1) (2026-12-02)
+
+### ✨ New Features
+
+* **Duolingo:** Add unlimited RampUp time patch ([9cd05ca](https://github.com/HaiGH-Space/morphe-patches/commit/9cd05ca897919c01873178f929d387d264860b36))
+
 ## [1.2.1-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.2.0...v1.2.1-dev.1) (2026-12-02)
 
 ### 🐛 Bug Fixes
