@@ -22,6 +22,10 @@ object NovaConstants {
             AppTarget(
                 version = "90301 (9.0.3)",
                 versionCode = 90301
+            ),
+            AppTarget(
+                version = "90400 (9.0.4)",
+                versionCode = 90400
             )
         )
     )
