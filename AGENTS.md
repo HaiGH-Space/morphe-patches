@@ -33,7 +33,7 @@ Instructions and repository conventions for AI coding agents working in `HaiGH-S
 
 - `patches/build.gradle.kts` — Project `group` (line 1) and bundle `About` metadata (lines 6–11).
 - `patches/src/main/kotlin/com/nth/patches/` — Source code for patches and fingerprints, structured by Feature (App-first Clean Architecture):
-  - `<appName>/fingerprints/` — Target fingerprints matching DEX methods/classes. **Always keep fingerprints in separate files inside this package.** Never declare them inside patch files.
+  - `<appName>/fingerprints/` — Target fingerprints matching DEX methods/classes, grouped into shared feature files by feature (e.g., `WpsPremiumFingerprints.kt`). **Never declare fingerprints inside patch files.**
   - `<appName>/patches/` — Morphe patch definitions (`patch { ... }`) executing bytecode changes.
   - `<appName>/shared/` — App-specific constants (`Compatibility`, target versions, metadata).
   - `common/` — Cross-app utilities or shared compatibility constants (if applicable).
@@ -49,8 +49,8 @@ Instructions and repository conventions for AI coding agents working in `HaiGH-S
 1. **Clean Architecture (App-First)**:
    - Root package: `com.nth.patches.<appName>`.
    - Never use `template` package names.
-2. **Strict Fingerprint Separation**:
-   - Every `Fingerprint` must be defined as its own `object` in its own file under `<appName>/fingerprints/` (e.g., `NovaPrimeUnlockFingerprint.kt`).
+2. **Strict Fingerprint Isolation & Feature Grouping**:
+   - Always keep `Fingerprint` objects in dedicated files inside `<appName>/fingerprints/`. **Group related `Fingerprint` objects by feature into shared feature files** (e.g., `AdGuardVpnPremiumFingerprints.kt`, `WpsPremiumFingerprints.kt`), rather than creating a separate file for every single `Fingerprint` object.
    - Do **NOT** declare `Fingerprint` instances in the same file as `val *Patch = patch(...)`.
 3. **Patch Execution Isolation**:
    - Patches reside in `<appName>/patches/` (e.g., `NovaPrimeUnlockPatch.kt`) and import their corresponding fingerprints from `<appName>.fingerprints.*`.
