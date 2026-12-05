@@ -8,6 +8,7 @@ import urllib.request
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from curl_cffi import requests
+import sys
 
 API_URL = "https://morphe-patches.software/api/requests"
 REPORT_CSV = "report.csv"
@@ -113,11 +114,25 @@ def check_bytes_in_ram(file_bytes):
             scan_apk_zip(outer_zip, result)
             for inner_name in outer_zip.namelist():
                 if inner_name.lower().endswith(".apk"):
-                    inner_bytes = outer_zip.read(inner_name)
-                    with zipfile.ZipFile(io.BytesIO(inner_bytes), "r") as inner_zip:
-                        scan_apk_zip(inner_zip, result)
-    except zipfile.BadZipFile:
+                    try:
+                        inner_bytes = outer_zip.read(inner_name)
+                        with zipfile.ZipFile(io.BytesIO(inner_bytes), "r") as inner_zip:
+                            scan_apk_zip(inner_zip, result)
+                    except (zipfile.BadZipFile, NotImplementedError):
+                        # Nếu file split APK dùng thuật toán nén đặc biệt (Deflate64/Zstd)
+                        # Quét trực tiếp trên dữ liệu thô của outer_zip nếu có thể
+                        pass
+    except (zipfile.BadZipFile, NotImplementedError):
         return None
+
+    # Quét bổ sung trực tiếp trên raw bytes của toàn bộ gói (bắt dính tên file/chuỗi chưa nén)
+    if b"libpairipcore.so" in file_bytes or b"com/pairip/VMRunner" in file_bytes:
+        result["pairip_high"] = True
+    elif b"pairip" in file_bytes and not result["pairip_high"]:
+        result["pairip_low"] = True
+
+    if b"libflutter.so" in file_bytes or b"libapp.so" in file_bytes:
+        result["is_flutter"] = True
 
     if result["pairip_high"]:
         result["pairip_level"] = "HIGH"
@@ -126,14 +141,27 @@ def check_bytes_in_ram(file_bytes):
     else:
         result["pairip_level"] = "NONE"
 
-    # Chỉ né nếu dính Flutter HOẶC PairIP mức HIGH (VMRunner / libpairipcore)
     result["should_skip"] = result["is_flutter"] or result["pairip_high"]
     return result
 
 def fetch_apk_bytes(package_name):
     session = requests.Session(impersonate="chrome")
-    
-    # 1. Aptoide API
+
+    # 1. Ưu tiên APKPure CDN trước để lấy đúng bản mới nhất (giống bản tải tay)
+    for fmt in ["XAPK", "APK"]:
+        direct_url = f"https://d.apkpure.net/b/{fmt}/{package_name}?version=latest"
+        try:
+            file_resp = session.get(direct_url, timeout=60)
+            if (
+                file_resp.status_code == 200
+                and len(file_resp.content) > 50000  # Tránh trang lỗi HTML nhỏ
+                and "text/html" not in file_resp.headers.get("Content-Type", "")
+            ):
+                return file_resp.content, f"APKPure_{fmt}"
+        except Exception:
+            pass
+
+    # 2. Dự phòng: Aptoide API (nếu APKPure không có)
     try:
         resp = session.get(f"https://ws75.aptoide.com/api/7/app/getMeta?package_name={package_name}", timeout=15)
         if resp.status_code == 200:
@@ -146,16 +174,6 @@ def fetch_apk_bytes(package_name):
                         return file_resp.content, "Aptoide"
     except Exception:
         pass
-
-    # 2. APKPure CDN
-    for fmt in ["XAPK", "APK"]:
-        direct_url = f"https://d.apkpure.net/b/{fmt}/{package_name}?version=latest"
-        try:
-            file_resp = session.get(direct_url, timeout=60)
-            if file_resp.status_code == 200 and "text/html" not in file_resp.headers.get("Content-Type", ""):
-                return file_resp.content, f"APKPure_{fmt}"
-        except Exception:
-            pass
 
     return None, "NOT_FOUND"
 
@@ -321,7 +339,43 @@ def generate_markdown_reports():
     
     print(f"[*] Updated {README_FILE} ({len(pure_clean_apps)} pure clean, {len(pairip_low_apps)} pairip low) & {NOT_FOUND_FILE}!", flush=True)
 
+def test_specific_packages(pkg_list):
+    """Chạy test nhanh danh sách package truyền từ dòng lệnh, không ghi đè report.csv"""
+    print(f"=== TEST MODE: Scanning {len(pkg_list)} package(s) ===", flush=True)
+    for pkg in pkg_list:
+        pkg = pkg.strip()
+        if not pkg:
+            continue
+        print(f"\n[*] Testing: {pkg}", flush=True)
+        
+        if "flutter" in pkg.lower():
+            print("    -> Result: SKIPPED (PkgName_Flutter)")
+            continue
+
+        file_bytes, source = fetch_apk_bytes(pkg)
+        if not file_bytes:
+            print(f"    -> Result: NOT_FOUND ({source})")
+            continue
+
+        print(f"    -> Downloaded from: {source} ({len(file_bytes) / (1024*1024):.2f} MB)")
+        res = check_bytes_in_ram(file_bytes)
+        del file_bytes
+
+        if not res:
+            print("    -> Result: CORRUPT_ZIP")
+            continue
+
+        print(f"    -> Is Flutter:   {res['is_flutter']}")
+        print(f"    -> PairIP Level: {res['pairip_level']} (High={res['pairip_high']}, Low={res['pairip_low']})")
+        print(f"    -> Final Action: {'SKIP (NÉ)' if res['should_skip'] else 'KEEP (SẠCH)'}")
+
 def main():
+    # Nếu có truyền package name sau lệnh python (VD: python scan_ram_only.py com.abc.xyz)
+    if len(sys.argv) > 1:
+        test_specific_packages(sys.argv[1:])
+        return
+
+    # Chạy bình thường toàn bộ pipeline khi không truyền tham số
     valid_requests = fetch_requests_from_api()
     if valid_requests:
         valid_requests.sort(key=lambda x: x.get("votes", 0), reverse=True)
