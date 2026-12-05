@@ -1,3 +1,10 @@
+## [1.3.0-dev.3](https://github.com/HaiGH-Space/morphe-patches/compare/v1.3.0-dev.2...v1.3.0-dev.3) (2026-12-05)
+
+### ✨ New Features
+
+* **pairip:** Add patch and fingerprints to remove PairIP protection ([af5865c](https://github.com/HaiGH-Space/morphe-patches/commit/af5865ce728b0282eee07df6adcfe640c2ec7a4b))
+* **Snap Translate:** Unlock premium ([b1fcd3a](https://github.com/HaiGH-Space/morphe-patches/commit/b1fcd3a20321cbb7a9e2de4d1d9e033475f2a3f6))
+
 ## [1.3.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.3.0-dev.1...v1.3.0-dev.2) (2026-12-02)
 
 ### ✨ New Features
