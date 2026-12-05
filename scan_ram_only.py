@@ -14,7 +14,7 @@ REPORT_CSV = "report.csv"
 README_FILE = "README.md"
 NOT_FOUND_FILE = "NotFoundApp.md"
 MAX_WORKERS = 10
-MAX_ITEMS_PER_RUN = 100
+MAX_ITEMS_PER_RUN = 500
 
 csv_lock = threading.Lock()
 
@@ -47,7 +47,7 @@ def load_processed_packages():
 
 def log_to_csv(data):
     file_exists = os.path.exists(REPORT_CSV)
-    fieldnames = ["id", "pkg", "name", "votes", "status", "is_flutter", "has_pairip", "source"]
+    fieldnames = ["id", "pkg", "name", "votes", "status", "is_flutter", "pairip_level", "source"]
     with csv_lock:
         with open(REPORT_CSV, mode="a", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=fieldnames)
@@ -56,28 +56,78 @@ def log_to_csv(data):
             writer.writerow(data)
 
 def scan_apk_zip(zip_obj, result):
+    """Phân loại Flutter và phân cấp PairIP (HIGH: VMRunner/libpairipcore | LOW: LicenseCheck)"""
     for file_path in zip_obj.namelist():
-        if file_path.endswith("libflutter.so") or file_path.endswith("libapp.so"):
+        lower_path = file_path.lower()
+
+        # 1. Dấu hiệu Flutter
+        if (
+            lower_path.endswith("libflutter.so")
+            or lower_path.endswith("libapp.so")
+            or "flutter_assets/" in lower_path
+        ):
             result["is_flutter"] = True
-        if "libpairipcore.so" in file_path or "pairip" in file_path.lower():
-            result["has_pairip"] = True
-        if file_path.startswith("classes") and file_path.endswith(".dex") and not result["has_pairip"]:
+
+        # 2. PairIP MỨC CAO (libpairipcore.so trong split config.<arch>.apk)
+        if "libpairipcore.so" in lower_path:
+            result["pairip_high"] = True
+        elif "pairip" in lower_path:
+            result["pairip_low"] = True
+
+        # 3. PairIP trong AndroidManifest.xml (thường là LicenseCheck -> mức thấp)
+        if file_path == "AndroidManifest.xml":
+            manifest_bytes = zip_obj.read(file_path)
+            if b"pairip" in manifest_bytes or "pairip".encode("utf-16le") in manifest_bytes:
+                result["pairip_low"] = True
+
+        # 4. Quét classes*.dex để phân biệt VMRunner (HIGH) vs LicenseCheck (LOW)
+        if file_path.startswith("classes") and file_path.endswith(".dex"):
             dex_bytes = zip_obj.read(file_path)
-            if b"pairip" in dex_bytes or b"VMRunner" in dex_bytes:
-                result["has_pairip"] = True
+            
+            # Chỉ sợ com.pairip.VMRunner hoặc libpairipcore
+            if (
+                b"com/pairip/VMRunner" in dex_bytes
+                or b"Lcom/pairip/VMRunner;" in dex_bytes
+                or b"pairipcore" in dex_bytes
+            ):
+                result["pairip_high"] = True
+            elif (
+                b"com/pairip/" in dex_bytes
+                or b"Lcom/pairip/" in dex_bytes
+            ):
+                result["pairip_low"] = True
+
+            if not result["is_flutter"] and b"io/flutter/embedding/" in dex_bytes:
+                result["is_flutter"] = True
 
 def check_bytes_in_ram(file_bytes):
-    result = {"is_flutter": False, "has_pairip": False, "should_skip": False}
+    result = {
+        "is_flutter": False,
+        "pairip_high": False,
+        "pairip_low": False,
+        "pairip_level": "NONE",
+        "should_skip": False,
+    }
     try:
-        with zipfile.ZipFile(io.BytesIO(file_bytes), 'r') as outer_zip:
+        with zipfile.ZipFile(io.BytesIO(file_bytes), "r") as outer_zip:
             scan_apk_zip(outer_zip, result)
             for inner_name in outer_zip.namelist():
-                if inner_name.endswith(".apk"):
-                    with zipfile.ZipFile(io.BytesIO(outer_zip.read(inner_name)), 'r') as inner_zip:
+                if inner_name.lower().endswith(".apk"):
+                    inner_bytes = outer_zip.read(inner_name)
+                    with zipfile.ZipFile(io.BytesIO(inner_bytes), "r") as inner_zip:
                         scan_apk_zip(inner_zip, result)
     except zipfile.BadZipFile:
         return None
-    result["should_skip"] = result["is_flutter"] or result["has_pairip"]
+
+    if result["pairip_high"]:
+        result["pairip_level"] = "HIGH"
+    elif result["pairip_low"]:
+        result["pairip_level"] = "LOW"
+    else:
+        result["pairip_level"] = "NONE"
+
+    # Chỉ né nếu dính Flutter HOẶC PairIP mức HIGH (VMRunner / libpairipcore)
+    result["should_skip"] = result["is_flutter"] or result["pairip_high"]
     return result
 
 def fetch_apk_bytes(package_name):
@@ -115,10 +165,10 @@ def process_single_item(item):
     req_id = item.get("id", "")
     votes = item.get("votes", 0)
 
-    row_data = {"id": req_id, "pkg": pkg, "name": name, "votes": votes, "status": "", "is_flutter": "", "has_pairip": "", "source": ""}
+    row_data = {"id": req_id, "pkg": pkg, "name": name, "votes": votes, "status": "", "is_flutter": "", "pairip_level": "", "source": ""}
 
     if "flutter" in pkg.lower():
-        row_data.update({"is_flutter": True, "has_pairip": False, "status": "SKIPPED (PkgName_Flutter)", "source": "Filter"})
+        row_data.update({"is_flutter": True, "pairip_level": "NONE", "status": "SKIPPED (PkgName_Flutter)", "source": "Filter"})
         print(f"[X] FAST SKIP (PkgName): {pkg}", flush=True)
         log_to_csv(row_data)
         return
@@ -139,21 +189,29 @@ def process_single_item(item):
         return
 
     row_data["is_flutter"] = scan_result["is_flutter"]
-    row_data["has_pairip"] = scan_result["has_pairip"]
+    row_data["pairip_level"] = scan_result["pairip_level"]
     row_data["source"] = source
 
     if scan_result["should_skip"]:
-        reasons = [r for r, flag in [("Flutter", scan_result["is_flutter"]), ("PairIP", scan_result["has_pairip"])] if flag]
+        reasons = []
+        if scan_result["is_flutter"]:
+            reasons.append("Flutter")
+        if scan_result["pairip_high"]:
+            reasons.append("PairIP_VMRunner")
         row_data["status"] = f"SKIPPED ({'+'.join(reasons)})"
-        print(f"[X] DETECTED ({'+'.join(reasons)}): {pkg}", flush=True)
+        print(f"[X] SKIPPED ({'+'.join(reasons)}): {pkg}", flush=True)
     else:
-        row_data["status"] = "CLEAN"
-        print(f"[V] CLEAN: {pkg} ({source})", flush=True)
+        if scan_result["pairip_level"] == "LOW":
+            row_data["status"] = "CLEAN_PAIRIP_LOW"
+            print(f"[V] CLEAN (PairIP Low): {pkg} ({source})", flush=True)
+        else:
+            row_data["status"] = "CLEAN"
+            print(f"[V] CLEAN: {pkg} ({source})", flush=True)
 
     log_to_csv(row_data)
 
 def generate_markdown_reports():
-    """Read report.csv and generate both README.md and NotFoundApp.md"""
+    """Read report.csv and generate README.md (with PairIP Low section) and NotFoundApp.md"""
     if not os.path.exists(REPORT_CSV):
         return
 
@@ -163,14 +221,15 @@ def generate_markdown_reports():
             rows.append(row)
 
     total = len(rows)
-    clean_apps = [r for r in rows if r.get("status") == "CLEAN"]
+    pure_clean_apps = [r for r in rows if r.get("status") == "CLEAN"]
+    pairip_low_apps = [r for r in rows if r.get("status") == "CLEAN_PAIRIP_LOW"]
     flutter_apps = [r for r in rows if r.get("is_flutter") == "True"]
-    pairip_apps = [r for r in rows if r.get("has_pairip") == "True"]
+    pairip_high_apps = [r for r in rows if r.get("pairip_level") == "HIGH"]
     not_found_apps = [r for r in rows if r.get("status") == "NOT_FOUND"]
 
-    # Sort both lists by votes descending
-    clean_apps.sort(key=lambda x: int(x["votes"]) if str(x.get("votes", "")).isdigit() else 0, reverse=True)
-    not_found_apps.sort(key=lambda x: int(x["votes"]) if str(x.get("votes", "")).isdigit() else 0, reverse=True)
+    # Sort all lists by votes descending
+    for lst in (pure_clean_apps, pairip_low_apps, not_found_apps):
+        lst.sort(key=lambda x: int(x["votes"]) if str(x.get("votes", "")).isdigit() else 0, reverse=True)
 
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
@@ -180,7 +239,7 @@ def generate_markdown_reports():
         "",
         f"> **Last Updated:** `{now_str}` | **Back to Main Report:** [`README.md`](./README.md)",
         "",
-        f"These **{len(not_found_apps)}** apps were not available via automated Aptoide or APKPure CDN endpoints (may be paid apps, region-locked, or removed from Play Store).",
+        f"These **{len(not_found_apps)}** apps were not available via automated Aptoide or APKPure CDN endpoints.",
         "",
         "| # | Votes | App Name | Package Name | Manual Lookup Links |",
         "| :---: | :---: | :--- | :--- | :---: |",
@@ -193,7 +252,6 @@ def generate_markdown_reports():
         play_link = f"https://play.google.com/store/apps/details?id={pkg}"
         apkmirror_link = f"https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s={pkg}"
         apkpure_search = f"https://apkpure.com/search?q={pkg}"
-        
         nf_lines.append(
             f"| {idx} | **{votes}** | {name} | `{pkg}` | [Play Store]({play_link}) • [APKMirror]({apkmirror_link}) • [APKPure]({apkpure_search}) |"
         )
@@ -201,7 +259,7 @@ def generate_markdown_reports():
     with open(NOT_FOUND_FILE, mode="w", encoding="utf-8") as f:
         f.write("\n".join(nf_lines) + "\n")
 
-    # 2. Generate README.md (with reference to NotFoundApp.md)
+    # 2. Generate README.md
     md_lines = [
         "# 📱 APK Flutter & PairIP Scanner Report",
         "",
@@ -213,25 +271,47 @@ def generate_markdown_reports():
         "| Status | Count | Notes |",
         "| :--- | :---: | :--- |",
         f"| **Total Scanned Apps** | **{total}** | Filtered by `doneAt == null` & `category == null` |",
-        f"| ✅ **Clean (CLEAN)** | **{len(clean_apps)}** | Free of Flutter & PairIP |",
-        f"| 🐦 **Flutter Detected** | **{len(flutter_apps)}** | Contains `libflutter.so` / `libapp.so` |",
-        f"| 🛡️ **PairIP Detected** | **{len(pairip_apps)}** | Contains `libpairipcore.so` / `VMRunner` |",
+        f"| ✅ **Pure Clean (No PairIP)** | **{len(pure_clean_apps)}** | Free of Flutter & PairIP |",
+        f"| 🟡 **Clean (PairIP Low)** | **{len(pairip_low_apps)}** | No `VMRunner` / `libpairipcore.so` (LicenseCheck only) |",
+        f"| 🐦 **Skipped (Flutter)** | **{len(flutter_apps)}** | Contains `libflutter.so` / `flutter_assets` |",
+        f"| 🛡️ **Skipped (PairIP High)** | **{len(pairip_high_apps)}** | Contains `com.pairip.VMRunner` / `libpairipcore.so` |",
         f"| ❓ **Not Found** | **{len(not_found_apps)}** | See full list in [`NotFoundApp.md`](./NotFoundApp.md) |",
         "",
-        f"## ✅ Clean Apps List ({len(clean_apps)} apps - Sorted by Votes)",
+        f"## ✅ Pure Clean Apps ({len(pure_clean_apps)} apps - Sorted by Votes)",
         "",
         "| # | Votes | App Name | Package Name | Source | Quick Links |",
         "| :---: | :---: | :--- | :--- | :---: | :---: |",
     ]
 
-    for idx, app in enumerate(clean_apps, 1):
+    for idx, app in enumerate(pure_clean_apps, 1):
         pkg = app.get("pkg", "").strip()
         name = app.get("name", "").replace("|", "-").strip()
         votes = app.get("votes", 0)
-        source = app.get("source") or app.get("file_path") or "Unknown"
+        source = app.get("source") or "Unknown"
         play_link = f"https://play.google.com/store/apps/details?id={pkg}"
         apkpure_link = f"https://d.apkpure.net/b/XAPK/{pkg}?version=latest"
-        
+        md_lines.append(
+            f"| {idx} | **{votes}** | {name} | `{pkg}` | {source} | [Play Store]({play_link}) • [Download XAPK]({apkpure_link}) |"
+        )
+
+    # Mục riêng cho PairIP Low
+    md_lines.extend([
+        "",
+        f"## 🟡 Clean Apps with PairIP Low ({len(pairip_low_apps)} apps - No VMRunner)",
+        "",
+        "> These apps contain basic `com.pairip` references (e.g. `LicenseClient`) without `com.pairip.VMRunner` or `libpairipcore.so`.",
+        "",
+        "| # | Votes | App Name | Package Name | Source | Quick Links |",
+        "| :---: | :---: | :--- | :--- | :---: | :---: |",
+    ])
+
+    for idx, app in enumerate(pairip_low_apps, 1):
+        pkg = app.get("pkg", "").strip()
+        name = app.get("name", "").replace("|", "-").strip()
+        votes = app.get("votes", 0)
+        source = app.get("source") or "Unknown"
+        play_link = f"https://play.google.com/store/apps/details?id={pkg}"
+        apkpure_link = f"https://d.apkpure.net/b/XAPK/{pkg}?version=latest"
         md_lines.append(
             f"| {idx} | **{votes}** | {name} | `{pkg}` | {source} | [Play Store]({play_link}) • [Download XAPK]({apkpure_link}) |"
         )
@@ -239,7 +319,7 @@ def generate_markdown_reports():
     with open(README_FILE, mode="w", encoding="utf-8") as f:
         f.write("\n".join(md_lines) + "\n")
     
-    print(f"[*] Updated {README_FILE} ({len(clean_apps)} clean) & {NOT_FOUND_FILE} ({len(not_found_apps)} not found)!", flush=True)
+    print(f"[*] Updated {README_FILE} ({len(pure_clean_apps)} pure clean, {len(pairip_low_apps)} pairip low) & {NOT_FOUND_FILE}!", flush=True)
 
 def main():
     valid_requests = fetch_requests_from_api()
