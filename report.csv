@@ -1,0 +1,101 @@
+id,pkg,name,votes,status,is_flutter,has_pairip,source
+983,com.mediafire.android,MediaFire,185,CLEAN,False,False,Aptoide
+315,com.playstack.balatro.android,Balatro,245,NOT_FOUND,,,NOT_FOUND
+320,com.imageline.FLM,FL Studio Mobile,225,NOT_FOUND,,,NOT_FOUND
+2000,md.obsidian,Obsidian,274,CLEAN,False,False,APKPure_XAPK
+369,com.robtopx.geometryjump,Geometry Dash,207,CLEAN,False,False,Aptoide
+565,com.applisto.appcloner.premium,App Cloner Premium & Add-ons,172,CLEAN,False,False,Aptoide
+1812,com.google.android.apps.docs,Google Drive,171,CLEAN,False,False,Aptoide
+463,org.kustom.widget.pro,KWGT Kustom Widget Pro Key,160,NOT_FOUND,,,NOT_FOUND
+579,com.miniclip.eightballpool,8 Ball Pool,265,CLEAN,False,False,APKPure_XAPK
+1811,com.deepseek.chat.nov,DSeek - Your AI Assistant,158,SKIPPED (PairIP),False,True,APKPure_XAPK
+891,io.simplelogin.android,SimpleLogin | Anti-spam,154,CLEAN,False,False,Aptoide
+813,com.grammarly.android.keyboard,Grammarly-AI Writing Assistant,144,NOT_FOUND,,,NOT_FOUND
+236,com.mahmoudzadah.glassifywidgets,Glassify: Widgets & Themes,178,SKIPPED (PairIP),False,True,APKPure_XAPK
+1004,com.deepl.mobiletranslator,DeepL Translate,229,CLEAN,False,False,APKPure_XAPK
+48,com.adguard.vpn,AdGuard VPN — private proxy,403,CLEAN,False,False,Aptoide
+745,net.thunderbird.android,Thunderbird: Free Your Inbox,140,CLEAN,False,False,Aptoide
+1835,org.localsend.localsend_app,LocalSend: Transfer Files,160,SKIPPED (Flutter),True,False,Aptoide
+1866,com.google.ar.lens,Google Lens,129,CLEAN,False,False,Aptoide
+1278,com.tempmail,Temp Mail - Temporary Email,141,SKIPPED (PairIP),False,True,Aptoide
+131,com.grofers.customerapp,Blinkit: Groceries & more,127,NOT_FOUND,,,NOT_FOUND
+1624,com.niksoftware.snapseed,Snapseed,121,CLEAN,False,False,Aptoide
+339,com.yoyo.snake.rush,VPhoneOS: Android Emulator,234,CLEAN,False,False,APKPure_XAPK
+1070,org.thoughtcrime.securesms,Signal Private Messenger,164,CLEAN,False,False,Aptoide
+306,com.einnovation.temu,Temu: Shop Like a Billionaire,112,NOT_FOUND,,,NOT_FOUND
+274,com.grindrapp.android,Grindr - Gay Dating & Chat,126,SKIPPED (PairIP),False,True,APKPure_XAPK
+182,com.tplink.iot,TP-Link Tapo,160,CLEAN,False,False,Aptoide
+506,com.candywriter.bitlife,BitLife - Life Simulator,130,SKIPPED (PairIP),False,True,APKPure_XAPK
+1210,com.google.android.apps.nbu.files,Files by Google,103,CLEAN,False,False,Aptoide
+201,com.adguard.email,AdGuard Mail & Temp Mail,105,SKIPPED (Flutter+PairIP),True,True,APKPure_XAPK
+130,in.swiggy.android,Swiggy: Food Instamart Dineout,116,CLEAN,False,False,Aptoide
+766,com.playdigious.deadcells.mobile,Dead Cells,95,NOT_FOUND,,,NOT_FOUND
+1773,notion.id,Notion: AI Workspace,93,NOT_FOUND,,,NOT_FOUND
+1256,com.microsoft.office.officehubrow,Microsoft Copilot,121,CLEAN,False,False,Aptoide
+554,com.ChillyRoom.DungeonShooter,Soul Knight,132,CLEAN,False,False,APKPure_XAPK
+1892,com.google.android.apps.googleassistant,Google Assistant,86,CLEAN,False,False,Aptoide
+932,com.sybogames.subway.surfers.game,Subway Surfers City,106,CLEAN,False,False,APKPure_XAPK
+485,com.microsoft.office.powerpoint,Microsoft PowerPoint,97,CLEAN,False,False,Aptoide
+1884,com.google.android.apps.paidtasks,Google Opinion Rewards,86,CLEAN,False,False,Aptoide
+899,com.bilingify.readest,Readest: EPUB & PDF Reader,81,SKIPPED (PairIP),False,True,APKPure_XAPK
+975,com.google.android.apps.youtube.creator,YouTube Studio,99,CLEAN,False,False,Aptoide
+553,com.extreamsd.usbaudioplayerpro,USB Audio Player PRO,81,NOT_FOUND,,,NOT_FOUND
+586,com.mkarpenko.worldbox,WorldBox - Sandbox God Sim,79,NOT_FOUND,,,NOT_FOUND
+1996,io.wallpaperengine.weclient,Wallpaper Engine,80,CLEAN,False,False,APKPure_XAPK
+685,tunein.player,TuneIn Radio: Music & Sports,78,CLEAN,False,False,Aptoide
+1977,com.clone.android.dual.space,Virtual Master - Android Clone,85,CLEAN,False,False,Aptoide
+516,ai.character.app,"Character AI: Chat, Talk, Text",93,SKIPPED (PairIP),False,True,APKPure_XAPK
+303,io.elevenlabs.readerapp,ElevenReader: Read Books Aloud,77,NOT_FOUND,,,NOT_FOUND
+1786,com.valvesoftware.android.steam.community,Steam,186,CLEAN,False,False,Aptoide
+746,com.anydesk.anydeskandroid,AnyDesk Remote Desktop,104,CLEAN,False,False,Aptoide
+2019,com.udemy.android,Udemy - Online Courses,77,CLEAN,False,False,Aptoide
+146,com.lemurbrowser.exts,Lemur Browser: Web Extensions,85,CLEAN,False,False,Aptoide
+1814,com.google.android.keep,Google Keep - Notes and lists,76,CLEAN,False,False,Aptoide
+134,com.application.zomato,Zomato: Food Delivery & Dining,75,CLEAN,False,False,Aptoide
+1391,com.google.android.apps.translate,Google Translate,148,CLEAN,False,False,Aptoide
+301,com.kok_emm.mobile,Macrorify - Image Auto Clicker,72,CLEAN,False,False,APKPure_XAPK
+874,com.google.android.apps.wallpaper,Wallpapers,70,CLEAN,False,False,Aptoide
+818,com.supercell.brawlstars,Brawl Stars,70,CLEAN,False,False,Aptoide
+391,com.pdlup.app,PDLUP - Padel Matchmaker,73,SKIPPED (PairIP),False,True,APKPure_XAPK
+1861,com.google.android.apps.docs.editors.docs,Google Docs,70,CLEAN,False,False,Aptoide
+210,com.jio.media.jiobeats,JioSaavn - Music & Podcasts,67,CLEAN,False,False,Aptoide
+242,com.yahoo.mobile.client.android.mail,Yahoo Mail: Your Email & Inbox,70,CLEAN,False,False,Aptoide
+275,com.mindtwisted.kanjistudy,Japanese Kanji Study - 漢字学習,70,CLEAN,False,False,APKPure_XAPK
+406,com.photoroom.app,Photoroom: AI Photo & Video,66,CLEAN,False,False,Aptoide
+1318,com.ubercab,"Uber: Rides, eats, hotels",66,CLEAN,False,False,APKPure_XAPK
+1535,com.instantbits.cast.webvideo,Web Video Cast | Browser to TV,60,SKIPPED (PairIP),False,True,APKPure_XAPK
+248,com.google.android.apps.tachyon,Google Meet,63,CLEAN,False,False,Aptoide
+342,com.activision.callofduty.shooter,Call of Duty®: Mobile,138,CLEAN,False,False,APKPure_XAPK
+1476,host.stjin.anonaddy,addy.io,59,CLEAN,False,False,APKPure_XAPK
+289,com.tdm.manager,TDM: Files Download Manager,58,CLEAN,False,False,APKPure_XAPK
+1073,com.ludo.king,Ludo King®,67,CLEAN,False,False,APKPure_XAPK
+204,com.shopee.my,Shopee MY: No Shipping Fee,58,CLEAN,False,False,Aptoide
+413,com.yygg.note.app,"Notewise - AI Notes, PDF, Docs",59,SKIPPED (PairIP),False,True,APKPure_XAPK
+1098,com.fillobotto.mp3tagger,Automatic Tag Editor,57,CLEAN,False,False,APKPure_XAPK
+1870,com.google.earth,Google Earth,54,CLEAN,False,False,Aptoide
+1061,com.xiaomi.smarthome,Xiaomi Home,54,CLEAN,False,False,Aptoide
+541,com.vscodroid,VSCodroid: Code Editor & IDE,78,SKIPPED (PairIP),False,True,APKPure_XAPK
+1162,com.kitkagames.fallbuddies,Stumble Guys,57,CLEAN,False,False,APKPure_XAPK
+1890,com.google.android.apps.photosgo,Gallery,53,CLEAN,False,False,Aptoide
+954,com.bilibili.app.in,bilibili - Anime · Video HD,91,CLEAN,False,False,Aptoide
+132,com.zeptoconsumerapp,Zepto: Groceries in minutes,54,CLEAN,False,False,Aptoide
+1478,com.kagi.search,Kagi,53,SKIPPED (Flutter),True,False,APKPure_XAPK
+263,com.wildpluto.efbase,eFootBase: DB & Community,55,SKIPPED (Flutter+PairIP),True,True,APKPure_XAPK
+114,app.source.getcontact,Getcontact,60,CLEAN,False,False,Aptoide
+770,xyz.penpencil.physicswala,PW - India's Learning Platform,50,NOT_FOUND,,,NOT_FOUND
+1531,com.weflowoficial.weflowapp,"Bike Indoor, Corrida, Pilates",77,SKIPPED (Flutter),True,False,APKPure_XAPK
+1780,com.google.android.apps.chromecast.app,Google Home,51,CLEAN,False,False,Aptoide
+279,com.mobolist,Mobolist: Phone Prices & Specs,53,CLEAN,False,False,Aptoide
+1785,com.valvesoftware.steamlink,Steam Link,48,CLEAN,False,False,APKPure_XAPK
+264,com.quillbot.mobile,Quillbot: AI Writing Assistant,49,SKIPPED (Flutter+PairIP),True,True,APKPure_XAPK
+2008,org.coursera.android,Coursera: Grow your career,52,CLEAN,False,False,Aptoide
+815,fr.vinted,Vinted: Shop & sell pre-loved,48,CLEAN,False,False,Aptoide
+583,us.nobarriers.elsa,ELSA Speak: English Learning,59,SKIPPED (Flutter),True,False,Aptoide
+239,com.prequel.app,"PREQUEL: Photo Editor, Filters",57,CLEAN,False,False,Aptoide
+1931,com.bumblebff.app,Bumble For Friends: Meet IRL,48,CLEAN,False,False,APKPure_XAPK
+1782,com.valvesoftware.android.steam.friendsui,Steam Chat,48,CLEAN,False,False,Aptoide
+473,com.devolverdigital.ballxpit,BALL x PIT,50,SKIPPED (PairIP),False,True,APKPure_XAPK
+522,com.mobisystems.msdict.embedded.wireless.oxford.dictionaryofenglish,Oxford Dictionary & Thesaurus,48,CLEAN,False,False,Aptoide
+184,com.aloha.browser,Aloha Browser - Private VPN,71,NOT_FOUND,,,NOT_FOUND
+261,com.devolverdigital.enterthegungeon,Enter the Gungeon DEMO,54,NOT_FOUND,,,NOT_FOUND
+504,com.kooapps.pianotiles2gp,Piano Tiles 2™ - Piano Game,53,NOT_FOUND,,,NOT_FOUND
