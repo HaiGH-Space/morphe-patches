@@ -14,7 +14,7 @@ REPORT_CSV = "report.csv"
 README_FILE = "README.md"
 NOT_FOUND_FILE = "NotFoundApp.md"
 MAX_WORKERS = 10
-MAX_ITEMS_PER_RUN = 10
+MAX_ITEMS_PER_RUN = 100
 
 csv_lock = threading.Lock()
 
