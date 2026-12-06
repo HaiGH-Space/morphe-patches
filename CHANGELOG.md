@@ -4,6 +4,12 @@
 
 * **Chineseskill:** Unlock premium ([a000685](https://github.com/HaiGH-Space/morphe-patches/commit/a000685d614f8ebbeba064ab8ffa53b24398a3e0))
 
+## [1.4.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.3.1...v1.4.0-dev.1) (2026-12-06)
+
+### ✨ New Features
+
+* **Chineseskill:** Unlock premium ([a000685](https://github.com/HaiGH-Space/morphe-patches/commit/a000685d614f8ebbeba064ab8ffa53b24398a3e0))
+
 ## [1.3.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.3.0...v1.3.1) (2026-12-05)
 
 ### 🐛 Bug Fixes
