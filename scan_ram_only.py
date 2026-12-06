@@ -369,28 +369,76 @@ def test_specific_packages(pkg_list):
         print(f"    -> PairIP Level: {res['pairip_level']} (High={res['pairip_high']}, Low={res['pairip_low']})")
         print(f"    -> Final Action: {'SKIP (NÉ)' if res['should_skip'] else 'KEEP (SẠCH)'}")
 
+def load_existing_cache():
+    """Đọc toàn bộ report.csv cũ vào dict {pkg: row_data} để làm cache"""
+    cache = {}
+    if os.path.exists(REPORT_CSV):
+        with open(REPORT_CSV, mode="r", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                pkg = row.get("pkg", "").strip()
+                if pkg:
+                    cache[pkg] = row
+    return cache
+
+def rewrite_synced_csv(synced_rows):
+    """Ghi đè lại toàn bộ report.csv chỉ giữ các app còn open và cập nhật votes mới nhất"""
+    fieldnames = ["id", "pkg", "name", "votes", "status", "is_flutter", "pairip_level", "source"]
+    with csv_lock:
+        with open(REPORT_CSV, mode="w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(synced_rows)
+
 def main():
-    # Nếu có truyền package name sau lệnh python (VD: python scan_ram_only.py com.abc.xyz)
     if len(sys.argv) > 1:
         test_specific_packages(sys.argv[1:])
         return
 
-    # Chạy bình thường toàn bộ pipeline khi không truyền tham số
+    # 1. Lấy danh sách các app CHƯA XONG (not doneAt & category is None) mới nhất từ API
     valid_requests = fetch_requests_from_api()
-    if valid_requests:
-        valid_requests.sort(key=lambda x: x.get("votes", 0), reverse=True)
-        processed_pkgs = load_processed_packages()
-        pending_requests = [r for r in valid_requests if r.get("pkg").strip() not in processed_pkgs][:MAX_ITEMS_PER_RUN]
+    if not valid_requests:
+        print("[-] API returned empty or failed. Keeping existing reports intact.", flush=True)
+        return
 
-        print(f"[*] Previously scanned: {len(processed_pkgs)} | Queued for this run: {len(pending_requests)}", flush=True)
+    # Tạo map các pkg đang open hôm nay
+    active_map = {r.get("pkg").strip(): r for r in valid_requests}
 
-        with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-            futures = [executor.submit(process_single_item, item) for item in pending_requests]
-            for future in as_completed(futures):
-                future.result()
+    # 2. Đọc cache từ report.csv cũ & loại bỏ ngay những app đã có doneAt (không còn trong active_map)
+    old_cache = load_existing_cache()
+    synced_rows = []
+    removed_count = 0
 
+    for pkg, old_row in old_cache.items():
+        if pkg in active_map:
+            # App vẫn còn open -> giữ nguyên kết quả quét cũ, nhưng cập nhật votes & name mới nhất!
+            fresh_item = active_map[pkg]
+            old_row["votes"] = fresh_item.get("votes", old_row.get("votes", 0))
+            old_row["name"] = fresh_item.get("name", old_row.get("name", ""))
+            synced_rows.append(old_row)
+        else:
+            # App đã có doneAt hoặc đã được phân loại category -> loại bỏ!
+            removed_count += 1
+
+    # Ghi đè lại report.csv sạch sẽ trước khi quét đợt mới
+    rewrite_synced_csv(synced_rows)
+    print(f"[*] Synced with API: Kept {len(synced_rows)} cached apps | Removed {removed_count} completed (doneAt) apps.", flush=True)
+
+    # 3. Lọc ra các app hoàn toàn mới chưa từng quét
+    cached_pkgs = set(r["pkg"].strip() for r in synced_rows)
+    pending_requests = [r for r in valid_requests if r.get("pkg").strip() not in cached_pkgs]
+    pending_requests.sort(key=lambda x: x.get("votes", 0), reverse=True)
+    pending_requests = pending_requests[:MAX_ITEMS_PER_RUN]
+
+    print(f"[*] Queued for scanning this run: {len(pending_requests)}", flush=True)
+
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        futures = [executor.submit(process_single_item, item) for item in pending_requests]
+        for future in as_completed(futures):
+            future.result()
+
+    # 4. Xuất lại README.md và NotFoundApp.md từ dữ liệu đã đồng bộ
     generate_markdown_reports()
-    print("=== SCAN BATCH COMPLETED ===", flush=True)
+    print("=== SCAN & SYNC COMPLETED ===", flush=True)
 
 if __name__ == "__main__":
     main()
