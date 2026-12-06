@@ -1,3 +1,7 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
 package com.nth.patches.shared.misc.pairip
 
 import app.morphe.patcher.patch.Patch
@@ -11,7 +15,6 @@ import com.nth.patches.snaptranslate.shared.SnapTranslateConstants.COMPATIBILITY
 val removePairipProtectionPatch: Patch = patch(
     name = "Remove PairIP Protection",
     description = "Removes Google PairIP license verification checks and prevents startup paywall/error triggers.",
-    default = true
 ) {
     compatibleWith(
         COMPATIBILITY_CHINESE_SKILL,
