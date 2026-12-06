@@ -1,6 +1,17 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.3.1** (`main`) · **9 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.4.0-dev.1** (`dev`) · **11 patches** across **5 apps** · back to [README](README.md)
+
+---
+
+## ChineseSkill (com.chineseskill)
+
+**Supported versions:** `6.6.84`
+
+| Patch | Details |
+|---|---|
+| **Remove PairIP Protection** | Removes Google PairIP license verification checks and prevents startup paywall/error triggers. |
+| **Unlock Premium** | Unlocks Premium / VIP features in ChineseSkill. |
 
 ---
 
