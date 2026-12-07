@@ -32,6 +32,6 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add report.csv README.md
-          git diff --quiet && git diff --staged --quiet || git commit -m "chore: update scan report and README ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          git add report.csv *.md
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: update scan report and markdown reports ($(date -u +'%Y-%m-%d %H:%M UTC'))"
           git push
