@@ -27,7 +27,7 @@ import com.nth.patches.shared.misc.pairip.removePairipProtectionPatch
 @Suppress("unused")
 val chineseSkillPremiumPatch = patch(
     name = "Unlock Premium",
-    description = "Unlocks Premium / VIP features in ChineseSkill.",
+    description = "Unlocks Premium features in ChineseSkill (Some features may not work )",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_CHINESE_SKILL)
