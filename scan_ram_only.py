@@ -1,5 +1,6 @@
 import os
 import io
+import re
 import json
 import csv
 import zipfile
@@ -48,7 +49,7 @@ def load_processed_packages():
 
 def log_to_csv(data):
     file_exists = os.path.exists(REPORT_CSV)
-    fieldnames = ["id", "pkg", "name", "votes", "status", "is_flutter", "pairip_level", "source"]
+    fieldnames = ["id", "pkg", "name", "icon", "votes", "status", "is_flutter", "pairip_level", "source"]
     with csv_lock:
         with open(REPORT_CSV, mode="a", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=fieldnames)
@@ -177,13 +178,29 @@ def fetch_apk_bytes(package_name):
 
     return None, "NOT_FOUND"
 
+def fetch_play_store_icon(pkg):
+    """Fallback lấy icon URL từ trang Play Store (og:image) nếu API không có."""
+    url = f"https://play.google.com/store/apps/details?id={pkg}"
+    try:
+        resp = requests.get(url, impersonate="chrome110", timeout=10)
+        if resp.status_code == 200:
+            m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', resp.text)
+            if m:
+                return m.group(1).strip()
+    except Exception:
+        pass
+    return ""
+
 def process_single_item(item):
     pkg = item.get("pkg", "").strip()
     name = item.get("name", "")
+    icon = (item.get("icon") or "").strip()
+    if not icon:
+        icon = fetch_play_store_icon(pkg)
     req_id = item.get("id", "")
     votes = item.get("votes", 0)
 
-    row_data = {"id": req_id, "pkg": pkg, "name": name, "votes": votes, "status": "", "is_flutter": "", "pairip_level": "", "source": ""}
+    row_data = {"id": req_id, "pkg": pkg, "name": name, "icon": icon, "votes": votes, "status": "", "is_flutter": "", "pairip_level": "", "source": ""}
 
     if "flutter" in pkg.lower():
         row_data.update({"is_flutter": True, "pairip_level": "NONE", "status": "SKIPPED (PkgName_Flutter)", "source": "Filter"})
@@ -259,20 +276,28 @@ def generate_markdown_reports():
         "",
         f"These **{len(not_found_apps)}** apps were not available via automated Aptoide or APKPure CDN endpoints.",
         "",
-        "| # | Votes | App Name | Package Name | Manual Lookup Links |",
-        "| :---: | :---: | :--- | :--- | :---: |",
+        "<details open>",
+        f"<summary><strong>❓ Not Found Apps ({len(not_found_apps)} apps)</strong></summary>",
+        "",
+        "| # | Icon | Votes | App Name | Package Name | Manual Lookup Links |",
+        "| :---: | :---: | :---: | :--- | :--- | :---: |",
     ]
 
     for idx, app in enumerate(not_found_apps, 1):
         pkg = app.get("pkg", "").strip()
+        pkg_display = pkg.replace(".", ".\u200b")
         name = app.get("name", "").replace("|", "-").strip()
+        icon = (app.get("icon") or "").strip()
+        icon_cell = f'<img src="{icon}" width="32" height="32" alt="">' if icon else "-"
         votes = app.get("votes", 0)
         play_link = f"https://play.google.com/store/apps/details?id={pkg}"
         apkmirror_link = f"https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s={pkg}"
         apkpure_search = f"https://apkpure.com/search?q={pkg}"
         nf_lines.append(
-            f"| {idx} | **{votes}** | {name} | `{pkg}` | [Play Store]({play_link}) • [APKMirror]({apkmirror_link}) • [APKPure]({apkpure_search}) |"
+            f"| {idx} | {icon_cell} | **{votes}** | {name} | `{pkg_display}` | [Play Store]({play_link}) • [APKMirror]({apkmirror_link}) • [APKPure]({apkpure_search}) |"
         )
+
+    nf_lines.extend(["", "</details>"])
 
     with open(NOT_FOUND_FILE, mode="w", encoding="utf-8") as f:
         f.write("\n".join(nf_lines) + "\n")
@@ -295,44 +320,56 @@ def generate_markdown_reports():
         f"| 🛡️ **Skipped (PairIP High)** | **{len(pairip_high_apps)}** | Contains `com.pairip.VMRunner` / `libpairipcore.so` |",
         f"| ❓ **Not Found** | **{len(not_found_apps)}** | See full list in [`NotFoundApp.md`](./NotFoundApp.md) |",
         "",
-        f"## ✅ Pure Clean Apps ({len(pure_clean_apps)} apps - Sorted by Votes)",
+        "<details open>",
+        f"<summary><h2>✅ Pure Clean Apps ({len(pure_clean_apps)} apps - Sorted by Votes)</h2></summary>",
         "",
-        "| # | Votes | App Name | Package Name | Source | Quick Links |",
-        "| :---: | :---: | :--- | :--- | :---: | :---: |",
+        "| # | Icon | Votes | App Name | Package Name | Source | Quick Links |",
+        "| :---: | :---: | :---: | :--- | :--- | :---: | :---: |",
     ]
 
     for idx, app in enumerate(pure_clean_apps, 1):
         pkg = app.get("pkg", "").strip()
+        pkg_display = pkg.replace(".", ".\u200b")
         name = app.get("name", "").replace("|", "-").strip()
+        icon = (app.get("icon") or "").strip()
+        icon_cell = f'<img src="{icon}" width="32" height="32" alt="">' if icon else "-"
         votes = app.get("votes", 0)
         source = app.get("source") or "Unknown"
         play_link = f"https://play.google.com/store/apps/details?id={pkg}"
         apkpure_link = f"https://d.apkpure.net/b/XAPK/{pkg}?version=latest"
         md_lines.append(
-            f"| {idx} | **{votes}** | {name} | `{pkg}` | {source} | [Play Store]({play_link}) • [Download XAPK]({apkpure_link}) |"
+            f"| {idx} | {icon_cell} | **{votes}** | {name} | `{pkg_display}` | {source} | [Play Store]({play_link}) • [Download XAPK]({apkpure_link}) |"
         )
 
     # Mục riêng cho PairIP Low
     md_lines.extend([
         "",
-        f"## 🟡 Clean Apps with PairIP Low ({len(pairip_low_apps)} apps - No VMRunner)",
+        "</details>",
+        "",
+        "<details open>",
+        f"<summary><h2>🟡 Clean Apps with PairIP Low ({len(pairip_low_apps)} apps - No VMRunner)</h2></summary>",
         "",
         "> These apps contain basic `com.pairip` references (e.g. `LicenseClient`) without `com.pairip.VMRunner` or `libpairipcore.so`.",
         "",
-        "| # | Votes | App Name | Package Name | Source | Quick Links |",
-        "| :---: | :---: | :--- | :--- | :---: | :---: |",
+        "| # | Icon | Votes | App Name | Package Name | Source | Quick Links |",
+        "| :---: | :---: | :---: | :--- | :--- | :---: | :---: |",
     ])
 
     for idx, app in enumerate(pairip_low_apps, 1):
         pkg = app.get("pkg", "").strip()
+        pkg_display = pkg.replace(".", ".\u200b")
         name = app.get("name", "").replace("|", "-").strip()
+        icon = (app.get("icon") or "").strip()
+        icon_cell = f'<img src="{icon}" width="32" height="32" alt="">' if icon else "-"
         votes = app.get("votes", 0)
         source = app.get("source") or "Unknown"
         play_link = f"https://play.google.com/store/apps/details?id={pkg}"
         apkpure_link = f"https://d.apkpure.net/b/XAPK/{pkg}?version=latest"
         md_lines.append(
-            f"| {idx} | **{votes}** | {name} | `{pkg}` | {source} | [Play Store]({play_link}) • [Download XAPK]({apkpure_link}) |"
+            f"| {idx} | {icon_cell} | **{votes}** | {name} | `{pkg_display}` | {source} | [Play Store]({play_link}) • [Download XAPK]({apkpure_link}) |"
         )
+
+    md_lines.extend(["", "</details>"])
 
     with open(README_FILE, mode="w", encoding="utf-8") as f:
         f.write("\n".join(md_lines) + "\n")
@@ -382,7 +419,7 @@ def load_existing_cache():
 
 def rewrite_synced_csv(synced_rows):
     """Ghi đè lại toàn bộ report.csv chỉ giữ các app còn open và cập nhật votes mới nhất"""
-    fieldnames = ["id", "pkg", "name", "votes", "status", "is_flutter", "pairip_level", "source"]
+    fieldnames = ["id", "pkg", "name", "icon", "votes", "status", "is_flutter", "pairip_level", "source"]
     with csv_lock:
         with open(REPORT_CSV, mode="w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=fieldnames)
@@ -414,6 +451,7 @@ def main():
             fresh_item = active_map[pkg]
             old_row["votes"] = fresh_item.get("votes", old_row.get("votes", 0))
             old_row["name"] = fresh_item.get("name", old_row.get("name", ""))
+            old_row["icon"] = (fresh_item.get("icon") or old_row.get("icon") or "").strip()
             synced_rows.append(old_row)
         else:
             # App đã có doneAt hoặc đã được phân loại category -> loại bỏ!
