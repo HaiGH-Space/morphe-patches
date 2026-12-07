@@ -12,7 +12,7 @@ id,pkg,name,icon,votes,status,is_flutter,is_react_native,pairip_level,source
 813,com.grammarly.android.keyboard,Grammarly-AI Writing Assistant,https://play-lh.googleusercontent.com/HEXOyemb8fZ1MKGaqKLtrVEsX3fx2We5HeLyY1X2WG37LEiI6EgXNaik6lJ8qi1AoIuXB4QBUtPE5SvQ4u_q=s128-rw,155,NOT_FOUND,,,,NOT_FOUND
 1391,com.google.android.apps.translate,Google Translate,https://play-lh.googleusercontent.com/muIZuJn9awFB9XWa4g0aiqFxHbgAFVVfHVQrEmos46v29NfyZX5z1n1ZYBjH3Zvg80Dm90TI2ZdQZMr2cLMcCg=s128-rw,167,CLEAN,False,,NONE,APKPure_XAPK
 1811,com.deepseek.chat.nov,DSeek - Your AI Assistant,https://play-lh.googleusercontent.com/0B6-IvaGnCeRg5XmB2BVQh3h577Y9yB2c3hlKRi75W1woymgaC781bu0Of-XE71cH6HHB2uAl3DvCUt3MUAvVg=s128-rw,187,CLEAN_PAIRIP_LOW,False,,LOW,APKPure_XAPK
-48,com.adguard.vpn,AdGuard VPN — private proxy,https://play-lh.googleusercontent.com/wWlSsCm9F5C-C8NIMEr0puZLgG-G45pDlXEPofRdAAsZO_fekJERSO9lZEwyRwVAqCz8xXnlWmRXT72k7EKa=s128-rw,445,CLEAN,False,,NONE,Aptoide
+48,com.adguard.vpn,AdGuard VPN — private proxy,https://play-lh.googleusercontent.com/wWlSsCm9F5C-C8NIMEr0puZLgG-G45pDlXEPofRdAAsZO_fekJERSO9lZEwyRwVAqCz8xXnlWmRXT72k7EKa=s128-rw,447,CLEAN,False,,NONE,Aptoide
 1835,org.localsend.localsend_app,LocalSend: Transfer Files,https://play-lh.googleusercontent.com/M33xh7ahqjZnunTUOX1-p13D8z3ZX9R8Y41ooCm5SENNxtN_1htUR0t2M7RKjTL4UxuJ9GAsfBQVleL3g5mLMg=s128-rw,180,SKIPPED (Flutter),True,,NONE,APKPure_XAPK
 1866,com.google.ar.lens,Google Lens,https://play-lh.googleusercontent.com/kK7kVusKbtUcQJdL2EybMDDZWN0IVd4inFKi8nOaaNM6c_7oU-mKoHTbQReQ4ToH4_g3e_RIKt48I_DMq7kpfQ=s128-rw,143,CLEAN,False,,NONE,APKPure_XAPK
 131,com.grofers.customerapp,Blinkit: Groceries & more,https://play-lh.googleusercontent.com/dY1ryTjOaVsnslxvNamNvSBulmDUkvW5f5FJ_HDApMfecSOIxjCafpNAv4LTG8TJVyp0XR9tAAaRI4K77Eiqfg=s128-rw,128,NOT_FOUND,,,,NOT_FOUND
@@ -59,7 +59,7 @@ id,pkg,name,icon,votes,status,is_flutter,is_react_native,pairip_level,source
 1318,com.ubercab,"Uber: Rides, eats, hotels",https://play-lh.googleusercontent.com/OXQnDlRtPa5ha6KCnKPqVmxHYBP7tjrAa7PXGNRqcwDC_J03HVeuEKcKrkcIqnfOqsF5uy3uwWxIXR067QHsNQ=s128-rw,70,CLEAN,False,,NONE,APKPure_XAPK
 1535,com.instantbits.cast.webvideo,Web Video Cast | Browser to TV,https://play-lh.googleusercontent.com/WJ8t0dcoBL8_6BonyM6196e1MI7xZ0t6iE61HOqRdWmEoVWaOsgzP3eFfjLfH3MUJ4muEt2kDI7IbyGC8aCsVQ=s128-rw,66,SKIPPED (Flutter+PairIP_VMRunner),True,,HIGH,APKPure_XAPK
 248,com.google.android.apps.tachyon,Google Meet,https://play-lh.googleusercontent.com/G7KKIhzS9ZKa5iCVAkt1P8vXvVWPbaV9JjkMsgb4BcEjqov0TysngtuJ4jE17DYhi4wblu4UXJDWjr7SYgnZ6A=s128-rw,66,CLEAN,False,,NONE,APKPure_XAPK
-114,app.source.getcontact,Getcontact,https://play-lh.googleusercontent.com/jBFbuUNAErBnt6Zfma8_MlcZNcARpNyXE06WoavbspXscOaQesCZSuwI0tUf8-rU2krf4u5kA5S1lQ6BrlsT=s128-rw,65,CLEAN,False,,NONE,APKPure_XAPK
+114,app.source.getcontact,Getcontact,https://play-lh.googleusercontent.com/jBFbuUNAErBnt6Zfma8_MlcZNcARpNyXE06WoavbspXscOaQesCZSuwI0tUf8-rU2krf4u5kA5S1lQ6BrlsT=s128-rw,66,CLEAN,False,,NONE,APKPure_XAPK
 204,com.shopee.my,Shopee MY: No Shipping Fee,https://play-lh.googleusercontent.com/eSReZMJe7JWuMSZwu9ULfK2IbCbTm5S08nAj5wYJmuroOMKlHHWbUFC3bWumKY2QC7tuY_AE14FB5lqLhndk=s128-rw,61,CLEAN,False,,NONE,APKPure_XAPK
 583,us.nobarriers.elsa,ELSA Speak: English Learning,https://play-lh.googleusercontent.com/FeJdCUKfEw7ABZCxecfOj8f44JMBjfwCgcF4vflsD3-UB5pyPkmw7Q4sKCsc4MlLOm3tNAuJ04waLoW__VL4Hio=s128-rw,65,SKIPPED (Flutter),True,,NONE,APKPure_XAPK
 406,com.photoroom.app,Photoroom: AI Photo & Video,https://play-lh.googleusercontent.com/oVnT6rDrRJKToWHtyjzoJcuR48XQjbA54QkGwNZQw995TrlY25GLkGJgnwBb9W_ve0cCMukIKnQZ3r84-omSPA=s128-rw,75,CLEAN,False,,NONE,APKPure_XAPK
@@ -149,9 +149,9 @@ id,pkg,name,icon,votes,status,is_flutter,is_react_native,pairip_level,source
 1295,com.mapswithme.maps.pro,MAPS.ME: Offline maps GPS Nav,https://play-lh.googleusercontent.com/5hxv4Qjfr3i_vZW3Ex9Slvv56U7IgksXjnMFnprTMAJ_BFu_zCUKzUUPlsMuRqRsVItqXlye9Kt1K1QG1Rhmvw=s128-rw,31,CLEAN,False,,NONE,APKPure_XAPK
 663,it.rainet,RaiPlay,https://play-lh.googleusercontent.com/Lb_FBks2dK6PrdoeWLqfUiJ6TAP3yKf-eGz0STTWS3nctEYTgKV4ixBVAyCigZMCE-QJveHGFuE69-HBJ0Cyig=s128-rw,35,CLEAN,False,,NONE,APKPure_XAPK
 205,co.windyapp.android,Windy.app - Enhanced forecast,https://play-lh.googleusercontent.com/HQBjNjRdqgC6Q1rMuJk4at4u1gV3_r_zYDwMKuFbG8nbBi9VGWsoBhgyD0O8-A-LQ4zjO296VxiPf1fgzdRbJA=s128-rw,31,SKIPPED (PairIP_VMRunner),False,,HIGH,APKPure_XAPK
-1294,com.grabtaxi.passenger,Grab - Taxi & Food Delivery,https://play-lh.googleusercontent.com/aJZQVKfrmo-Kl7G3m-_8CrnqEQAsiojdE5yKcUTa8uKUZtcNWagCJJIFrTe1Vl64FvIcAJSZY4ynLsbJG4wa5xg=s128-rw,30,CLEAN,False,,NONE,APKPure_XAPK
+1294,com.grabtaxi.passenger,Grab - Taxi & Food Delivery,https://play-lh.googleusercontent.com/aJZQVKfrmo-Kl7G3m-_8CrnqEQAsiojdE5yKcUTa8uKUZtcNWagCJJIFrTe1Vl64FvIcAJSZY4ynLsbJG4wa5xg=s128-rw,31,CLEAN,False,,NONE,APKPure_XAPK
 3798,com.ss.android.ugc.aweme.mobile,抖音 Douyin,https://play-lh.googleusercontent.com/xW1nlC0QupvPYxO5FyiByXzLWA5_iPZYdO-paouDeC709J2dpArD0XQjcPXdh4COgiwPSZKNq9N8fYDrIEJbN-s=s128-rw,34,CLEAN,False,,NONE,APKPure_XAPK
-2011,com.joytunes.simplypiano,Simply Piano: Learn Piano Fast,https://play-lh.googleusercontent.com/rfs0SbXy-yC2IfkSOxpFS-rxP5_8_2zQpFq5WSE8rv37L3Xv2GFZ18BlTFJjy6xXJfKhBg92Z-rQm1ETNZC5tuk=s128-rw,30,CLEAN,False,,NONE,APKPure_XAPK
+2011,com.joytunes.simplypiano,Simply Piano: Learn Piano Fast,https://play-lh.googleusercontent.com/rfs0SbXy-yC2IfkSOxpFS-rxP5_8_2zQpFq5WSE8rv37L3Xv2GFZ18BlTFJjy6xXJfKhBg92Z-rQm1ETNZC5tuk=s128-rw,31,CLEAN,False,,NONE,APKPure_XAPK
 1119,info.flowersoft.theotown.theotown,TheoTown: City Builder,https://play-lh.googleusercontent.com/xLCN4S3WJujOSGArYJ7dCcKlDeHhXk8EtRwZn_rtSBGmTEKSpufvCz1VX1UZ68epVe0CgZ5R6KBZg5G1t99X=s128-rw,30,CLEAN,False,,NONE,APKPure_XAPK
 1887,com.google.android.apps.youtube.producer,YouTube Create: Video editor,https://play-lh.googleusercontent.com/jNQsll8Ip4vGFJHgUtWvllVgAlgbQu9c1GTXjzPOj_G0J4CUlfodepwjbRQVF1al_z8uRZ_REXCmV9YM1AOs7k8=s128-rw,28,SKIPPED (Flutter),True,,NONE,APKPure_XAPK
 550,com.tophatch.concepts,"Concepts: Sketch, Note, Draw",https://play-lh.googleusercontent.com/N040rmpKIeM49dsl3Ac02dT4XBemfi7BL_1w9-Ci7SYS1Kr3vOqeZ7dgCaLQkwHaPnpMlElI7p-qvINn5vqJIg=s128-rw,33,CLEAN,False,,NONE,APKPure_XAPK
@@ -262,7 +262,7 @@ id,pkg,name,icon,votes,status,is_flutter,is_react_native,pairip_level,source
 587,com.stimuler,Stimuler AI: English Fluency,https://play-lh.googleusercontent.com/iddvYfnXgP4_tkEaLduf9drCYnijJwTZFzo2FtIV61fg-54Mgmpm_O-cxsY8A_Ol0N6bEhc7JEARer6cInxQYQ=s128-rw,16,NOT_FOUND,,,,NOT_FOUND
 1416,com.gameloft.android.ANMP.GloftA9HM,Asphalt Legends - Racing Game,https://play-lh.googleusercontent.com/53ngsanoIl6vcppIwZD2LGMcjT9j5beVN_GakLncwrIr7WjTXYs6lnaSef-zlKmWr2NaaoSmMs1qQjtyXgLnSiw=s128-rw,31,NOT_FOUND,,,,NOT_FOUND
 768,com.endel.endel,"Endel: Focus, Relax & Sleep",https://play-lh.googleusercontent.com/75g-tfFZB38Iv-arPOXgst76_hxzgiuPrjHg4jyRkLiG55CjQYwX4jjmtNhq89zJsAtUz7UAiIFjXb8Prvt3=s128-rw,20,SKIPPED (PairIP_VMRunner),False,,HIGH,APKPure_XAPK
-3618,com.samsung.knox.securefolder,Samsung Secure Folder,,18,CLEAN,False,,NONE,APKPure_XAPK
+3618,com.samsung.knox.securefolder,Samsung Secure Folder,,19,CLEAN,False,,NONE,APKPure_XAPK
 3125,com.phoenix.read.oversea.gp,红果短剧 - 好内容多品类随心看,https://play-lh.googleusercontent.com/UphmwyKwTYqVb7Lv43nvMMTR_Z7DNKl0hPWuLmx3AtT2LUQ2TeHa5XTMnoYqkKxWBGvAi1uAwHm3dBCguPXTRA=s128-rw,16,CLEAN,False,,NONE,APKPure_XAPK
 2067,com.explusalpha.Snes9xPlus,Snes9x EX+,https://play-lh.googleusercontent.com/p9iRgQZHMBYFw8o0ic71K0jmPImpyLK2jatm4YV6ZMAhsch7oUxlRTHbXXcMd_aVV5uchHGj5LogpINIgKovkg=s128-rw,15,CLEAN,False,,NONE,APKPure_XAPK
 961,com.redsoft.appkiller,AppKiller: close apps,https://play-lh.googleusercontent.com/6YNIU74iYk1aEjoAkU7hXo71WgYUpV_VnX8jW7JExQ6986eA03WTHVWmFhv07KvLwfB71tVgPwcMaPl6sCx44A=s128-rw,15,CLEAN_PAIRIP_LOW,False,,LOW,APKPure_XAPK
@@ -326,7 +326,7 @@ id,pkg,name,icon,votes,status,is_flutter,is_react_native,pairip_level,source
 1393,io.anonchat,Anonymous Chat / AnonChat,https://play-lh.googleusercontent.com/pPjZz--W5ODSC81O8C_9FEsr3foPj3of-l1SzkHTaopU90k62t7xq4774i0rhoo7o5Q163v7TdShAel0atWx0g=s128-rw,12,CLEAN,False,,NONE,APKPure_XAPK
 3671,it.Ettore.raspcontroller,RaspController,https://play-lh.googleusercontent.com/SXPFsP30ZW1uRs9BIFoOhwnGivh8jHa_iFE5WUNRkrQSy8RDmfWTVBi7979t7vfxDywq4B5KhrWkHPs0QWxk=s128-rw,33,NOT_FOUND,,,,NOT_FOUND
 3640,com.samsung.android.forest,Samsung Digital Wellbeing &amp; Parental Controls,,12,CLEAN,False,,NONE,Aptoide
-3590,com.samsung.android.wellbeing,Digital Wellbeing,,13,NOT_FOUND,,,,NOT_FOUND
+3590,com.samsung.android.wellbeing,Digital Wellbeing,,14,NOT_FOUND,,,,NOT_FOUND
 3577,com.androxus.touchthenotch,Action Notch: Touch The Notch,https://play-lh.googleusercontent.com/WY343VRffxv-RjDKft4MeqGraZUQrkiYBsM3SGwJTL5nT-l3h851nlaYae8imAP6RyAe49jqezOcqFkhsOlFHA=s128-rw,14,CLEAN_PAIRIP_LOW,False,,LOW,APKPure_XAPK
 1959,com.elasthink.lyricstraining,Learn Languages with Music,https://play-lh.googleusercontent.com/bmgHp185cnYansom74KtwMaaLr3llZ69A-58h34IkeMqFvjC6x3gGN-PUfNOK5Ht0Wa0C0SJlUfhaVrHsf5YBQ=s128-rw,12,CLEAN_PAIRIP_LOW,False,,LOW,APKPure_XAPK
 491,com.telkomsel.telkomselcm,MyTelkomsel – Buy Internet,https://play-lh.googleusercontent.com/urOYiexeraZb6Eht8TLA4zqCV7WT7sOPOztH5M_LvFvFQ0cMcrAxFW9YlS0L-fZyBF_oTJ1KTYU_PSP2A_fp_Q=s128-rw,12,CLEAN,False,,NONE,APKPure_XAPK
@@ -335,7 +335,7 @@ id,pkg,name,icon,votes,status,is_flutter,is_react_native,pairip_level,source
 1905,com.samsung.accessory,Samsung Accessory Service,https://play-lh.googleusercontent.com/8IrAGP9gjhLq0IPaa0OArVhjjth5sN8y1_7GyZHMhoI7wsAEnb1zrV1YYW1EHknahyTR_hM4SFxZIvia0MPnNKE=s128-rw,11,CLEAN,False,,NONE,APKPure_XAPK
 1775,it.ettoregallina.calcolifotovoltaici,Photovoltaic Calculations,https://play-lh.googleusercontent.com/AOWaiW5PTKgHWJdDilegbz-RgugQ7MkV6z2t3vEeMJTb_MfRnplg55wRgg9rrgje1wyKmOstUT1YiaRjTxd3MA=s128-rw,32,NOT_FOUND,,,,NOT_FOUND
 1830,com.kickstarter.kickstarter,Kickstarter,https://play-lh.googleusercontent.com/Kzvi7ry4nlFwrKshyRJ2DhGjzt7FgUV-que5NH9NS9RRILZO0X1m5rflrhgzT9c6Hx0aS-ChCxaspRC70DI70GA=s128-rw,11,CLEAN,False,,NONE,APKPure_XAPK
-3591,com.samsung.android.scloud,Samsung Cloud,,12,CLEAN,False,,NONE,APKPure_XAPK
+3591,com.samsung.android.scloud,Samsung Cloud,,13,CLEAN,False,,NONE,APKPure_XAPK
 1908,com.sec.android.av.samsungsound,Samsung Sound,https://play-lh.googleusercontent.com/GLeRoySWdFqzKBVZueD5U5bf1sp0doQe8fgftsmj00XjOpxYwZAhv0l8m18Csnpxu9v8jHqamOYpo9BJjNe-Mg=s128-rw,13,SKIPPED (Flutter),True,,NONE,APKPure_XAPK
 1943,com.polyhistor.remoteme,Any Command: PC Remote Control,https://play-lh.googleusercontent.com/yU8biwicQNvxA6ZlY7rPbBXNsP0CcUHTZaVRJJM7zOJsVIcY-18ToRFJb9mx6U3ibKaPDTfCG74XpcGqidJNJA=s128-rw,11,SKIPPED (Flutter),True,,LOW,APKPure_XAPK
 1568,com.autonavi.minimap,AMap Global,https://play-lh.googleusercontent.com/qikNJ3JNtoE7VkFmLvyDBYCZ3ATHPSUuKdhpcIfrbL2c7kC7elzdFR8XoXf-tijeedIoA-uK6SqCtENMvUvgxWw=s128-rw,12,CLEAN,False,,NONE,APKPure_XAPK
@@ -352,7 +352,7 @@ id,pkg,name,icon,votes,status,is_flutter,is_react_native,pairip_level,source
 404,br.com.cittabus,Cittamobi: Ônibus e Trilhos,https://play-lh.googleusercontent.com/91ciOzS1C0wg-QL3qyVNhDLG9nSG5-tiTQBU_JiP5qKbTdpRggSwLcQf8GwIcPcbuwC2BzB7_OdDT8UaRy9rEg=s128-rw,11,SKIPPED (Flutter+PairIP_VMRunner),True,,HIGH,APKPure_XAPK
 3669,it.Ettore.calcoliilluminotecnici,Lighting Calculations,https://play-lh.googleusercontent.com/cLZH9NRyNiby5S8q1W77N-YCdGdCek2cRO99T9Fq9_45wqjnaRRxqzX9C3PILPEUMZWus2pUAqB4K6kSW20XsA=s128-rw,32,CLEAN,False,,NONE,Aptoide
 3625,com.samsung.systemui.notilus,Samsung NotiStar,,12,NOT_FOUND,,,,NOT_FOUND
-3589,com.samsung.android.keyscafe,Samsung Keys Cafe,,12,SKIPPED (Flutter),True,,NONE,APKPure_XAPK
+3589,com.samsung.android.keyscafe,Samsung Keys Cafe,,13,SKIPPED (Flutter),True,,NONE,APKPure_XAPK
 23,com.vigloo,Vigloo - Premier Short Dramas,https://play-lh.googleusercontent.com/2yuOK7JnKxx8st7vNK_hx-1egk_ppu6CV3H_PR7pdiTsEQkJziVIOxdOenjLNOfuT5Jhf1xa0cI1WxIWF56NNw=s128-rw,11,SKIPPED (Flutter+PairIP_VMRunner),True,,HIGH,APKPure_XAPK
 3620,com.samsung.android.app.goodcatch,Nice Catch,,13,CLEAN,False,,NONE,Aptoide
 2003,com.playstation.remoteplay.tv,PS Remote Play for TV,https://play-lh.googleusercontent.com/KZ_GCUYW0ZauYbysfnZo1MbwRwAdb-djMmX3tJuX_lpRiXYzW4FRfhJWcQc3CYs2lk4uHPaAodTXX6J4VONV29E=s128-rw,10,NOT_FOUND,,,,NOT_FOUND
@@ -378,7 +378,7 @@ id,pkg,name,icon,votes,status,is_flutter,is_react_native,pairip_level,source
 3627,com.samsung.android.app.routineplus,Samsung Routines +,,10,NOT_FOUND,,,,NOT_FOUND
 119,com.wAstroscience_14514232,GD Vashist - AstroScience,https://play-lh.googleusercontent.com/2_xvLMnTYj63_V2VPzDNY5FTtZADe6DGr26AQhLURYkpCMZhHmqvYiIOyJlvCtwldh9Ul-Ig62ctpulR1Ba43A=s128-rw,13,CLEAN,False,,NONE,APKPure_XAPK
 3626,com.samsung.android.displayassistant,Display Assistant,,11,NOT_FOUND,,,,NOT_FOUND
-3624,com.samsung.android.app.cameraassistant,Camera Assistant,,10,CLEAN,False,,NONE,APKPure_XAPK
+3624,com.samsung.android.app.cameraassistant,Camera Assistant,,11,CLEAN,False,,NONE,APKPure_XAPK
 3621,com.samsung.android.app.edgetouch,Samsung EdgeTouch,,11,NOT_FOUND,,,,NOT_FOUND
 313,com.computerlunch.evolution,Cell to Singularity: Evolution,https://play-lh.googleusercontent.com/Kbw7ltnqTS3mIIsyyiSAJUnn4rrTY9Lbdztejh6emSz1Z8zEJgjeEKcOTEEv5iCQ10Job4_7Vcy3LQypF-0=s128-rw,10,SKIPPED (Flutter),True,,LOW,APKPure_XAPK
 1524,com.vtcreator.android360,Panorama 360 Camera,https://play-lh.googleusercontent.com/C-jpUl23FyTilo-MPe6ZrpHA9xLp5ZSFjs0lezTfnSVwq3F-9CwL1gJp5Qmd1VFkgO8gkZ3KiQZX6ylEOXmqTw=s128-rw,10,CLEAN,False,,NONE,APKPure_XAPK
@@ -404,7 +404,7 @@ id,pkg,name,icon,votes,status,is_flutter,is_react_native,pairip_level,source
 1526,com.happyscribe.mobile,HappyScribe: AI Notetaker,https://play-lh.googleusercontent.com/KvGzi9urDjog8Lzk9Z8g2VwIZvyrtJ0pBgI6M3q_B3b2XUT4yfHKSxiPgtW_dazyhzPo-QfQllR9sTKw34CTzA=s128-rw,9,CLEAN_PAIRIP_LOW,False,,LOW,APKPure_XAPK
 1247,de.tutao.tutanota,Tuta Mail: Secure Email,https://play-lh.googleusercontent.com/vjJiDrtMT6A8Fc8qWNcD8MPAdWxHBE41flj-OkComsAL8WWOqk44yXaFsHCtHPCuEs7edVJSWekZObOnkDkN=s128-rw,12,CLEAN,False,,NONE,APKPure_XAPK
 1456,com.askmedia.meb,Meb : หนังสือดี นิยายดัง,https://play-lh.googleusercontent.com/mEY6gYAAVIIsyVZadabeXJ5Fi3gxZNE2T9yEI8_SY2tOK0ZpUkAjugYSzWnoDRJXcGk4QSnUrH5DHpQGd3Q_7w=s128-rw,9,CLEAN,False,,NONE,APKPure_XAPK
-1229,com.hunteralex.fivegonly,5G Only Network Mode,https://play-lh.googleusercontent.com/cxReaVNEGpKlFyZnCznykbna9y5iM8adUSNMIjdJ7R5yCftNUH_ZFM1c_DpJFH97iG7NKCv61wogKi_wydOp1w=s128-rw,11,CLEAN,False,,NONE,APKPure_XAPK
+1229,com.hunteralex.fivegonly,5G Only Network Mode,https://play-lh.googleusercontent.com/cxReaVNEGpKlFyZnCznykbna9y5iM8adUSNMIjdJ7R5yCftNUH_ZFM1c_DpJFH97iG7NKCv61wogKi_wydOp1w=s128-rw,12,CLEAN,False,,NONE,APKPure_XAPK
 1011,com.grandgames.catblockjam,Block Out! - Color Sort Puzzle,https://play-lh.googleusercontent.com/JgD4PuYhmjs0poBoJ-qZrIKKKgIvLqLZ5ouOYjJHZa2cePVlPtA9xUA02hj8v-nAVJGuOEUwHYL4uARhsryxPv4=s128-rw,11,SKIPPED (Flutter),True,,NONE,APKPure_XAPK
 978,com.kayenworks.mcpeaddons,Addons for Minecraft,https://play-lh.googleusercontent.com/mx97BkFl8cCN_bBrAF5vNulqgkvo5Ru9OTmyb-9r6InkyAhWKbce43TKkbtAMFdCv9Nepp0rqKFdmFJyZg5C=s128-rw,11,SKIPPED (Flutter+PairIP_VMRunner),True,,HIGH,APKPure_XAPK
 924,com.tpcstld.twozerogame,2048,https://play-lh.googleusercontent.com/ocmYEEOgHktOvBRroaq75BPhXV8BeTiF0klse-dTorYHTDu9R8pSDihaGWmfy4r1k7uOSG58Ot3EZzQUdIiNEw=s128-rw,9,CLEAN,False,,NONE,APKPure_XAPK
@@ -422,7 +422,7 @@ id,pkg,name,icon,votes,status,is_flutter,is_react_native,pairip_level,source
 300,com.tapmad.tapmadtv,tapmad: Live Sports,https://play-lh.googleusercontent.com/ooAXiOSeHq4ljlN6y6ft2fPceB3YXgmEP73IoUmJGAAYESAtr8kxdzsi-41y352gy50ltLZiwHWK8DvZ1E1ygQ=s128-rw,9,CLEAN,False,,NONE,APKPure_XAPK
 158,com.audioaddict.di,DI.FM: Electronic Music Radio,https://play-lh.googleusercontent.com/KJTSIgrYZTVCxCV4YEHycW2qMRpE-b0uHHAFjlHNi5ScRMsFuwBckgSyeJQUtCggKzzOXBswO1AweMvqW26kG9c=s128-rw,10,CLEAN,False,,NONE,APKPure_XAPK
 3728,org.fdroid.basic,F-Droid Basic,,17,CLEAN,False,,NONE,Aptoide
-609,com.pelmorex.WeatherEyeAndroid,The Weather Network,https://play-lh.googleusercontent.com/QPtJVThtppQJUqvjfhCvQfhxydq87jgLFyQz-hEHNL8BAezv5WXTQKqoi_HmNAn8-koQcNVeQw94Q4HCoNtVFg=s128-rw,10,SKIPPED (PairIP_VMRunner),False,,HIGH,APKPure_XAPK
+609,com.pelmorex.WeatherEyeAndroid,The Weather Network,https://play-lh.googleusercontent.com/QPtJVThtppQJUqvjfhCvQfhxydq87jgLFyQz-hEHNL8BAezv5WXTQKqoi_HmNAn8-koQcNVeQw94Q4HCoNtVFg=s128-rw,11,SKIPPED (PairIP_VMRunner),False,,HIGH,APKPure_XAPK
 3674,it.kseniasecurity.lares4,lares 4.0,https://play-lh.googleusercontent.com/gUPX-e_MKW_9J7kXis-Vo__TgbAxUUkPukcHl_veSqqCeY9mNdsZLOGfSx-pqW70zjc2AcsnkWQb74cfXY2ddA=s128-rw,29,CLEAN,False,,NONE,APKPure_XAPK
 3701,com.samsung.android.app.spage,Samsung News,,10,CLEAN,False,,NONE,APKPure_XAPK
 3614,com.samsung.samsungband,Audio Remote,https://play-lh.googleusercontent.com/k14Id1i-7mdoRf4XGRXe1c_4KaOVmgv_ZiYukPlgnjoeVIiD_vEWOar9EK1G1_fLdWmyU3zQUiOcgJ8v3fzMlA=s128-rw,8,CLEAN,False,,NONE,APKPure_XAPK
@@ -455,8 +455,8 @@ id,pkg,name,icon,votes,status,is_flutter,is_react_native,pairip_level,source
 202,net.imaios.vetanatomy,IMAIOS vet-Anatomy,https://play-lh.googleusercontent.com/cOpU4pZShxOFasPKGLni0q56bRI4Zx8oTMLR9qa6sxcte7IivlfaYOYc8rre4mRdqeMavFa771QebKs8d6lvmA=s128-rw,8,NOT_FOUND,,,,NOT_FOUND
 336,com.depop,Depop - Buy & Sell Clothes,https://play-lh.googleusercontent.com/HYpeXeDKSG0RDTvrjalnl7u10iGq6HssOpKtTaAKcJ_k3VXvVTgouVBvusUBzXWHDyiEXVoGNx3adVROGXjC8MU=s128-rw,9,CLEAN,False,,NONE,APKPure_XAPK
 185,com.downdogapp,Yoga | Down Dog,https://play-lh.googleusercontent.com/8sxZDnqM2EQ2wgzBozVyxOg_RldkHmGc8IWW2LEjiUbd8DvBotfVoNR7yr752zEMmTZYRkmJFvtS3_CrfdvGqg=s128-rw,9,CLEAN,False,,NONE,APKPure_XAPK
-3615,com.samsung.android.app.tips,Samsung Tips,,8,CLEAN,False,,NONE,APKPure_XAPK
-3587,com.samsung.android.pentastic,Pentastic,,9,CLEAN,False,,NONE,APKPure_XAPK
+3615,com.samsung.android.app.tips,Samsung Tips,,9,CLEAN,False,,NONE,APKPure_XAPK
+3587,com.samsung.android.pentastic,Pentastic,,10,CLEAN,False,,NONE,APKPure_XAPK
 3564,com.dsemu.drastic,DraStic,,7,CLEAN,False,,NONE,APKPure_XAPK
 3499,com.tully.ohledcontrol,OLED Control: LG TV Remote,https://play-lh.googleusercontent.com/juM7ofd6emWEbgWYFuNjsBtRBk0eEv3y7Fw_IUrEQchappaH9kaXLh3yO6S9v9TTjgAG_s1cvWqmQLYgIkumEw=s128-rw,7,CLEAN_PAIRIP_LOW,False,,LOW,APKPure_XAPK
 2940,com.gamovation.tileclub,Tile Club - Match Puzzle Games,https://play-lh.googleusercontent.com/1usfjsEcGLj5t00kTHmqUuLtrVtDVbuBIECR-1kbjhJyv_n_1omuFYnzH7EkdKJh6Pv4IvCQX4J1MWKYbXn0BlU=s128-rw,7,CLEAN,False,,NONE,APKPure_XAPK
@@ -548,7 +548,7 @@ id,pkg,name,icon,votes,status,is_flutter,is_react_native,pairip_level,source
 917,com.handmark.sportcaster,CBS Sports: Live Scores & News,https://play-lh.googleusercontent.com/-57oREiusIeXZLl5Z2WbtFKWBTuFPTQkorDFgFS7G2arXy9b1iu5IdA4_pezDgqdkax9zP-WDz_SQHKqphFk=s128-rw,5,CLEAN,False,,NONE,APKPure_XAPK
 1958,com.ihadis.dua,Dua & Ruqyah (Hisnul Muslim),https://play-lh.googleusercontent.com/OiboSlN03QDln_kSQa4NO-JFJkSedN5aUdr3EuQHwsqBnoZ_rOHIvT26-UaRliRdszMzPe7WxtmdKX2-ZB0Pog=s128-rw,5,SKIPPED (Flutter),True,,NONE,APKPure_XAPK
 1925,com.blackiconpack.zwart,Zwart - Black Icon Pack,https://play-lh.googleusercontent.com/ku8eEvwfoVicM2iMFA1cOJPYFNKxoPgpdgvW4CgNs0w0GljsiIgItUJyqFkVKWSpGkNSPbHcSJxUd48Np0Kbxg=s128-rw,5,CLEAN,False,,NONE,APKPure_XAPK
-542,m.formuler.mol.plus,MYTVOnline+ IPTV Player,https://play-lh.googleusercontent.com/uu6cWf0AnMhIIydBSDWgmpH3DXgRmkwfsSKqbKqmhll3wywh9fHqb5Rjn7pd0XUxpnOa1QrSfzc_v6vkh9_7=s128-rw,5,NOT_FOUND,,,,NOT_FOUND
+542,m.formuler.mol.plus,MYTVOnline+ IPTV Player,https://play-lh.googleusercontent.com/uu6cWf0AnMhIIydBSDWgmpH3DXgRmkwfsSKqbKqmhll3wywh9fHqb5Rjn7pd0XUxpnOa1QrSfzc_v6vkh9_7=s128-rw,6,NOT_FOUND,,,,NOT_FOUND
 379,com.franco.kernel,Franco Kernel Manager,https://play-lh.googleusercontent.com/7lauKBoTeNmpBcQrZwJwCLaMKjLFHr5GKUwQ5jAZKpygWSmmfbFDDM0NLCL-GOOGVvLBXbjjeloRqEY6UUl79Uc=s128-rw,5,NOT_FOUND,,,,NOT_FOUND
 4227,com.at.studio,AT Theme Studio,https://play-lh.googleusercontent.com/dXdbmWL0k5iH9WIL-Cv1u4Qqheni4Nc-2nC7Mv7VZOBf_XExB77ZpdoCL8BUZKs4NPFTmdZAfhFh8QOKElPKeg=s128-rw,4,NOT_FOUND,,,,NOT_FOUND
 748,app.ellipse.vrplayer,VR Player – 3D 360 & SBS Video,https://play-lh.googleusercontent.com/-YgAEZyNCeV-fQwVMB2nZMey8X9zPiqNcfd_fTmMFPkHXw_CPkT08PEE1HMYyPzAFH3rq2KFM5fBSDJjeWuvlw=s128-rw,5,CLEAN_PAIRIP_LOW,False,,LOW,APKPure_XAPK
@@ -722,7 +722,7 @@ id,pkg,name,icon,votes,status,is_flutter,is_react_native,pairip_level,source
 4161,com.dabpumps.h2d,H2D DAB,https://play-lh.googleusercontent.com/L0jwnSy71i_O7lR7qReMPDHo2c5f7QmtADbuHbq0OcMz91crkEs2njUjFoej9g6_XQYmmks8MVCkSrR0QPs0Gw=s128-rw,2,CLEAN,False,,NONE,APKPure_XAPK
 308,com.prism.refract,Refract: TV & Movie Tracker,https://play-lh.googleusercontent.com/qOw-YGTLmEin1BCganhzRLJo62bjQB1-caAkK1evTXpjUuJR7ULcEvbDUukTw7f8Ieruje8rAX9qwpNjLO1Asg=s128-rw,3,CLEAN,False,,NONE,APKPure_XAPK
 4099,com.sensibo.app,Sensibo,https://play-lh.googleusercontent.com/jl3g72DV_xJSCwHffdJGZd9IYFfFd1LzrvAR_m157tDv5r8MY7do7szg4CGc4uN2nfq6dv38gfuDSImN0P8XHA=s128-rw,2,SKIPPED (Flutter),True,,NONE,APKPure_XAPK
-4026,com.automan.albumwallpaper,MusWall: Music Album Wallpaper,https://play-lh.googleusercontent.com/zINXPp-KdM-mBABlcJbqqmG0NuDC2DSIKrtMSmSur25t6Q5rQTURtHQCJayu_oWYmDt1OGsOhsYhKYNpJ1dpVgU=s128-rw,7,CLEAN_PAIRIP_LOW,False,,LOW,APKPure_XAPK
+4026,com.automan.albumwallpaper,MusWall: Music Album Wallpaper,https://play-lh.googleusercontent.com/zINXPp-KdM-mBABlcJbqqmG0NuDC2DSIKrtMSmSur25t6Q5rQTURtHQCJayu_oWYmDt1OGsOhsYhKYNpJ1dpVgU=s128-rw,8,CLEAN_PAIRIP_LOW,False,,LOW,APKPure_XAPK
 4462,com.nu.production,Nu: Everyday mobile banking,https://play-lh.googleusercontent.com/FP6PILGwB6hrdvwg_mE8H1MKi2AcRDbHJcdg7WMfjiHbs4-ZZhYSMtgibkpeakstu1UeNHL4TGCo1l0mV2qkQa4=s128-rw,2,SKIPPED (Flutter),True,,NONE,APKPure_XAPK
 3930,com.vpn.lat,VPN.lat: Unlimited VPN Proxy,https://play-lh.googleusercontent.com/0Dz2MhWQWTJ-NLghs4BxGD-C_5PBtPhkUovA16sOaIKHuJRhMwvfJIsevnxAC74zZFGdzN3ZkVJ-N_fsIU633A=s128-rw,2,SKIPPED (Flutter+PairIP_VMRunner),True,,HIGH,APKPure_XAPK
 4162,com.deskangel.daremote,DaRemote: SSH & Server Monitor,https://play-lh.googleusercontent.com/F8BxJcgNm7jTBJE-Qbot0LeICYeVrH_cLlX2fVUtz967CbiOq-nk8787kb1eJHLZZR6PhXrAFUpq6Ni90lxI9J0=s128-rw,2,SKIPPED (Flutter),True,,NONE,APKPure_XAPK
@@ -773,7 +773,7 @@ id,pkg,name,icon,votes,status,is_flutter,is_react_native,pairip_level,source
 2959,com.heytap.health.international,OHealth,https://play-lh.googleusercontent.com/bgXcR5Dl1aLSq2Ohdq-M6gyRumgshvYP0J_vO1D31jFUGZ7M_Dm-GV0o7-SmvL9A8VatyGK98GDA9TuRuPmv=s128-rw,2,CLEAN,False,,NONE,APKPure_XAPK
 3642,com.brainfm.app,Music for Focus by Brain.fm,https://play-lh.googleusercontent.com/rG0jjIYe-tIzhSk27_TtJhCOTZeSnzr3yR6XyoPA-evjqiKpAAsEVLMfoGvzvDZgAIQNE9PY1tKAAqI-wp3E=s128-rw,2,CLEAN,False,,NONE,APKPure_XAPK
 2989,com.xiaoxu.spqsy,MarkClear - Watermark Remover,https://play-lh.googleusercontent.com/v8u7CaFuyAgQK6rZnT-od4--URcNscnM_6F9pMCI0TA_tQJskDaK9fibBfUpJfz15REtkceawrBv2BOlWUOZWGQ=s128-rw,2,CLEAN_PAIRIP_LOW,False,,LOW,APKPure_XAPK
-3033,com.lemon.ccpadpro,CapCut Pad,https://play-lh.googleusercontent.com/0kx9CObOfRdqWgLTT9oqEF5f_RLf3Q97mDBDNwIW3EdSsNre276Z1c8BUiF2L7ZeQRt-Jn-jEWns0-C1VOk2c0Y=s128-rw,2,CLEAN,False,,NONE,APKPure_XAPK
+3033,com.lemon.ccpadpro,CapCut Pad,https://play-lh.googleusercontent.com/0kx9CObOfRdqWgLTT9oqEF5f_RLf3Q97mDBDNwIW3EdSsNre276Z1c8BUiF2L7ZeQRt-Jn-jEWns0-C1VOk2c0Y=s128-rw,3,CLEAN,False,,NONE,APKPure_XAPK
 2916,co.tarly.voaaf,SciAstra,https://play-lh.googleusercontent.com/MYD1CoDKsRvItdLSSgrg58hh0KT6gxpoHqA3bnurlx-Wdx5CqJaU6fDR_Yag1oEAd48V6kwwZZ5lLUBa-l8ZDfM=s128-rw,2,NOT_FOUND,,,,NOT_FOUND
 3192,air.com.musclemotion.anatomy,Muscle & Motion: Anatomy,https://play-lh.googleusercontent.com/-ev7tnOoxWu8-aFzA0ZRh57XZbW-d6hate8PMkXi0EZoy10rjlezFT_se9T-w7snms6_lNVuMgX8CdxpxY4UqQ=s128-rw,2,CLEAN,False,,NONE,APKPure_XAPK
 3157,sa.app.iStoria,Learn English Easily - iStoria,https://play-lh.googleusercontent.com/tfPXCKo-mdKF8H2KxfOaRrtDOEhTMNmVhZ0XYr6ZfZJxMOGCXdQfTeN381CarwbR46t39ICGvVm_QuJSS-CUHL0=s128-rw,2,SKIPPED (Flutter),True,,NONE,APKPure_XAPK
@@ -801,7 +801,7 @@ id,pkg,name,icon,votes,status,is_flutter,is_react_native,pairip_level,source
 2632,com.indianexpress.android,Indian Express Latest News App,https://play-lh.googleusercontent.com/gt9N_K6Fo7N40NH6Kbg74kGIUBj7ROB1BufSSBuXecE5IZLu5JkUh35bDplNCBExKwMhA0OIYIrzPEZTgJSh1iw=s128-rw,2,CLEAN,False,,NONE,Aptoide
 3464,com.playrix.township,Township,https://play-lh.googleusercontent.com/bVg7mo4Mdc1bq882a-q3SxgiWKIiRLsW1MdYcwXvtLEDlXrKorLm3p8kHB2MUJhWL5tjVk6_-_I2DOAIwmR2EA=s128-rw,2,CLEAN,False,,NONE,APKPure_APK
 2550,com.yocto.wenote,WeNote: Notes Notepad Notebook,https://play-lh.googleusercontent.com/4Z6qhrsx5c8kzHQhLZQRygekcq2iPmWPQY9bDma6SVuRceyZroTFSbv6qizMRAwOFLzn-nAqXxBDPV1u6LsK=s128-rw,2,CLEAN,False,,NONE,APKPure_XAPK
-2531,com.smsBlocker,Block political text - Mezo AI,https://play-lh.googleusercontent.com/2rEpOC4Ey7GNOyfHnjcq-DnI6N5fMPTupvEwShx81IWOAjjU08prypXwqi9e0esFpDOzwtt1wK4D_dkDle_x1g=s128-rw,2,CLEAN_PAIRIP_LOW,False,,LOW,APKPure_XAPK
+2531,com.smsBlocker,Block political text - Mezo AI,https://play-lh.googleusercontent.com/2rEpOC4Ey7GNOyfHnjcq-DnI6N5fMPTupvEwShx81IWOAjjU08prypXwqi9e0esFpDOzwtt1wK4D_dkDle_x1g=s128-rw,3,CLEAN_PAIRIP_LOW,False,,LOW,APKPure_XAPK
 2796,au.com.weatherzone.android.weatherzonefreeapp,Weatherzone: Weather Forecasts,https://play-lh.googleusercontent.com/-yOX6q74UbEfeYyZFCDdr7dHa7rXuhGd8rbNDDgywzchReeflxNZHDbM5QXIdLSOp2rggY50ERA7ENXLf6ek5Q=s128-rw,2,CLEAN,False,,NONE,APKPure_XAPK
 2493,com.jamworks.disablenotificationpopups,Disable Notification Popups,https://play-lh.googleusercontent.com/sanKKXEIvp2c8XnY1fLSzpulppiDb-rcp7cxxzS7WL9fkKJr-LmwKwqdV9tCI9xBSAnwdTdu4gmTyzXi7eGH=s128-rw,2,SKIPPED (PairIP_VMRunner),False,,HIGH,APKPure_XAPK
 2469,com.vuclip.viu,"Viu: Dramas, TV Shows & Movies",https://play-lh.googleusercontent.com/wotpb2Xcgmg2dcKDcDHxZpS-XxefHr7Q5CIUU9B6GXw_u6nP0H2ydsZy3Rxr1Z1pSIt9L_Qaa0sSvEMkC5fUfQ=s128-rw,2,CLEAN,False,,NONE,APKPure_XAPK
@@ -1108,7 +1108,6 @@ id,pkg,name,icon,votes,status,is_flutter,is_react_native,pairip_level,source
 4613,com.codebrewgames.pocketcity2,Pocket City 2,https://play-lh.googleusercontent.com/qpDm4Rl0pAiw6LhJEh1W72_fsgb25NcK1R8WnmOwIg2z04dvghRVKp7D-BjXbTq0W2UM72fFm_ebERIB_txlaQ=s128-rw,2,NOT_FOUND,,,,NOT_FOUND
 4611,biz.cloudex.android.key_mapper_pro,Key Mapper Pro - Remap Buttons,https://play-lh.googleusercontent.com/mYwbVgVeQVD312HnI4u4t69gaxmdmzE0QZQHyRoj5v-IHWyxDaYX8AFrauv8oW3LWx9pBdMnx8NybJXA5eue=s128-rw,1,CLEAN_PAIRIP_LOW,False,,LOW,APKPure_XAPK
 4615,com.playdigious.shapez,Shapez - Factory Game,https://play-lh.googleusercontent.com/SJgYEjsGSpprzEt0ZrCspUk7LywEOSHFeKMNFKLTzYt-2a7k69Gbbwk9ZxvvB949gZLor66qPHuzW6blKgIw=s128-rw,2,SKIPPED (PairIP_VMRunner),False,,HIGH,APKPure_XAPK
-4610,com.gc.teammanager,GameChanger,https://play-lh.googleusercontent.com/1FK0TLjmEtlaIxmh1JlY5hqbDQIh_VRKjbqX7XdQg49RP2XTRKZdJqTqGjUugT1j3u2f3CZiVmO444t2bzMvvg=s128-rw,1,CLEAN,False,,NONE,APKPure_XAPK
 4617,se.comviq.android,Comviq,https://play-lh.googleusercontent.com/-9tlFY6zIMh4mSeG1YoYFA9R4VWO0hmr1JhXfZ7A7GanjMYSkxUd-VXz5lS-gUs9l3VqDvuUaayeo9fu8b4A1g=s128-rw,1,CLEAN_PAIRIP_LOW,False,,LOW,APKPure_XAPK
 4709,droidhang.twgame.restaurant,Animal Restaurant,https://play-lh.googleusercontent.com/Pob7rJ0qPYI_8LIwqenTbZrbFGILvqOUVtnS4QQrAH3bANZO8sw2soDrhfRMGnKxU1OyB2zYl6UcNtPJ25g7jw=s128-rw,1,SKIPPED (Flutter),True,,NONE,APKPure_APK
 4608,com.sharpregion.tapet,Tapet: Random Wallpapers 4K,https://play-lh.googleusercontent.com/Gpv-NXAVSucE6wVowGvDP2pwr-5AfGw5WeKWjDmzMSgno9UNFQeM_mZQSJW2f2su8bO6KRlLijqMGjpzi2f4=s128-rw,1,CLEAN_PAIRIP_LOW,False,,LOW,APKPure_XAPK
@@ -1488,7 +1487,7 @@ id,pkg,name,icon,votes,status,is_flutter,is_react_native,pairip_level,source
 4740,com.white.light.popkon,Popkon - Trending Short Dramas,https://play-lh.googleusercontent.com/VdnV2gfzfqALwGYuadKD_nN93wW5d643-IOAfEXykF_j6GpikvsFwzdL4zdiJ0q5kycDQev9YjgRukeP4mPWmSU=s128-rw,1,SKIPPED (Flutter),True,,NONE,APKPure_XAPK
 4739,com.zw.freeshortplay,ReelyGo - Stream Short Dramas,https://play-lh.googleusercontent.com/2RYGMcg5w7T76d2EAFSwSHEhKuKiN8l1RigMUN0nL4mi5ac-owMQjVI44OHC0tBtLwodBHsvXSe3cKJJXaoj=s128-rw,1,SKIPPED (Flutter),True,,LOW,APKPure_XAPK
 4764,com.hyperbeard.adorablehome,Adorable Home,https://play-lh.googleusercontent.com/S7KQXenh3Mf2byxbbs2CKVspwBKfDDsvFZrK3nMxojQWDTx3fXa7IwlwTsVQqwdl7JzCco8IBuC05Or_Mv4R9Q=s128-rw,1,SKIPPED (Flutter+PairIP_VMRunner),True,,HIGH,APKPure_XAPK
-4768,com.ss.android.ugc.trill,TikTok,https://play-lh.googleusercontent.com/U07AzIaLq2iMqMCMtnM5iiSrzy7__SmOkD5qeH1vWy745-0rCv6LbSRuyjlDN-4s8EDW1UkHJPrrpd5jYNNkgA=s128-rw,1,CLEAN,False,,NONE,APKPure_XAPK
+4768,com.ss.android.ugc.trill,TikTok,https://play-lh.googleusercontent.com/U07AzIaLq2iMqMCMtnM5iiSrzy7__SmOkD5qeH1vWy745-0rCv6LbSRuyjlDN-4s8EDW1UkHJPrrpd5jYNNkgA=s128-rw,2,CLEAN,False,,NONE,APKPure_XAPK
 4741,com.iqiyi.i18n,"iQIYI - Drama, Anime, Show",https://play-lh.googleusercontent.com/iUZn6wsW_uxDpk26zrXFepfjJRdRdPNo35xhRB91DK9LW0o9OrGGW8Vxjw_omXU0YFM81r2khmpchsNb-lX2jfE=s128-rw,1,SKIPPED (Flutter),True,,NONE,APKPure_XAPK
 3945,com.chuangmi.imihome,Imilab Home,https://play-lh.googleusercontent.com/t_TecASa3mypkA8JKn9TO7mAuopYCiGYIPhRbs-4oVsDvD2l1zuW-gu6tG_Sh3kDSlzOB3r6TWEWDkiLwy9A7Nk=s128-rw,1,CLEAN,False,,NONE,APKPure_XAPK
 3937,xyz.openmarket.app,OpenMarket: Charts & Markets,https://play-lh.googleusercontent.com/mUhztCB79wVXPcs3_b1N77ZJULkgFjRBkr8lMMbxSwXhmqRUlm7Kpr7IrcIGLR3nUsxFU1_Ves213EajcmyjGA=s128-rw,1,NOT_FOUND,,,,NOT_FOUND
@@ -1572,7 +1571,7 @@ id,pkg,name,icon,votes,status,is_flutter,is_react_native,pairip_level,source
 3793,com.a4akhilsudha.bibliyafilipino,Ang Biblia : Tagalog Bible,https://play-lh.googleusercontent.com/5lnEvaZ585YeL03IVsgc4NfizgPdrrkbgpSDmtq8cYEsFbZ4JdTirVOUCejy0i8ldJgo83EO0W2d3AAf7Nd8uQ=s128-rw,1,CLEAN,False,,NONE,APKPure_XAPK
 3787,com.mathyeckerdt.wallrod,WallRod Wallpapers,https://play-lh.googleusercontent.com/lY0xsRfhtOtIZmPosYx0cMcYp0i9TAtIceN5jHkRtznuP4HVSa1Em8ER8tQ_hj4gPNN6VX1Lbr3yTRvJ16DoSQ=s128-rw,1,NOT_FOUND,,,,NOT_FOUND
 3785,com.lunar.wallpapers,Lunar Wallpapers,https://play-lh.googleusercontent.com/XuqIv-kxWSRV1nzivWcWDfBsd2TPmzfLm378mxHEUausv7WfBRZ39hTB1pvVsKe14WLGN3ObbhlgjSBXpjHsNA=s128-rw,1,NOT_FOUND,,,,NOT_FOUND
-3812,com.project.aimotech.printmaster,Print Master,https://play-lh.googleusercontent.com/vI1yWbAqUEe6ZCfI1lGAnjSYLYtSnP-CQsTiQ97wYK3HvYDg8H2RxwxR6cdfYXsp5tAEnwI_tGUsKzA7h0yyQwI=s128-rw,1,CLEAN,False,,NONE,APKPure_XAPK
+3812,com.project.aimotech.printmaster,Print Master,https://play-lh.googleusercontent.com/vI1yWbAqUEe6ZCfI1lGAnjSYLYtSnP-CQsTiQ97wYK3HvYDg8H2RxwxR6cdfYXsp5tAEnwI_tGUsKzA7h0yyQwI=s128-rw,2,CLEAN,False,,NONE,APKPure_XAPK
 3789,it.mirko.transcriber,Transcriber for WhatsApp,https://play-lh.googleusercontent.com/4ox5oTc4SRyc1vTOaCyYYrKk7rbTWcBkzz0NsnKmQ10VJjxz4gUVzH6Y1NTIZjd6Hwk8GiHTcmhk7ybTBgAZeQ=s128-rw,1,CLEAN_PAIRIP_LOW,False,,LOW,APKPure_XAPK
 3784,com.audio.editor.music.edit.sound.ringtone.free,Custom Ringtone Maker: MP3 Cut,https://play-lh.googleusercontent.com/i5VnnF1iavKxGrdThgyxw2PAliUYtyGRjwZvQFAwO-kMbFUPPsBnoZwCwaWdZyOOUu0CqINZRk-CspwlDoT4=s128-rw,1,CLEAN,False,,NONE,APKPure_XAPK
 3786,co.happybits.marcopolo,Marco Polo - Video Messenger,https://play-lh.googleusercontent.com/D4-kTXz0dJCoiQ-kPfEJc00T5Y3knswV2nbUhqU4d6mgVLS__PgUuKBCtLwXuGLGqRKdvgXo3T4NmjQOVxwGRX0=s128-rw,1,CLEAN,False,,NONE,APKPure_XAPK
@@ -2872,3 +2871,5 @@ id,pkg,name,icon,votes,status,is_flutter,is_react_native,pairip_level,source
 5041,com.new4english.learnenglish,4English - Learn English Daily,https://play-lh.googleusercontent.com/m0b7bz-GyR7G091kZSMbZS5BNZ2XIpVXCPYYU6uxRQqvCXsbX0Mh9sdnizNtZHSw66sJT-eQUIUURCSHaU-W84o=s128-rw,1,SKIPPED (Flutter),True,True,LOW,APKPure_XAPK
 5042,com.getiago.iago,iago - Learn Japanese,https://play-lh.googleusercontent.com/Zb7A7age8bSVDI8W8YyAn_lFZ8r_ZO6LY2syJz11AXEsprUEsxotz-upqH-uyHQFFKgKGD8RlQfIK_mu-ysdDw=s128-rw,1,CLEAN_PAIRIP_LOW,False,True,LOW,APKPure_XAPK
 5031,com.miniaa.launcher.pro,Mini AA: Car Launcher & GPS,https://play-lh.googleusercontent.com/G2CHzTmw7gExvDK8JqdOxjgDMOhZlnSq-6CildYOa4ILqBrMulWYoWAKpqpp5B9sk-2365MIdrxwiEVI2Rd3WOA=s128-rw,1,CLEAN_PAIRIP_LOW,False,False,LOW,APKPure_XAPK
+5050,com.pavostudio.live2dviewerex,Live2DViewerEX,https://play-lh.googleusercontent.com/D9Qy7zpzADISMFHLyMmPidDstDGbSQw64hrC-pN9z18-imwLwPni1A5Qnx65sS2sL-yOL2mSDUks3ItqdQ4=s128-rw,1,CLEAN,False,False,NONE,APKPure_XAPK
+5053,com.colnect.identify.stamp,Stamp Identifier,https://play-lh.googleusercontent.com/9bZ6DbI2hg2F3O2WZr0Hj9v0h9V6fZeGmuIzoel4NwA0Eg47pLnzM2aJI5FzG73TCytRb-Iki1OT-h2DTjSiEQ=s128-rw,1,SKIPPED (Flutter),True,False,NONE,APKPure_XAPK
