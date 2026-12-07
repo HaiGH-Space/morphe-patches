@@ -6,6 +6,18 @@
 * **Chineseskill:** Unlock premium ([a000685](https://github.com/HaiGH-Space/morphe-patches/commit/a000685d614f8ebbeba064ab8ffa53b24398a3e0))
 * **Locus Map:** Unlock gold tier ([d2dc580](https://github.com/HaiGH-Space/morphe-patches/commit/d2dc58009f835a3629773235aa08b1350a7991f5))
 
+### 🐛 Bug Fixes
+
+* trigger v1.4.0-dev.2 release ([8125072](https://github.com/HaiGH-Space/morphe-patches/commit/8125072d686dd2f879471508b5d06a91aee13839))
+
+## [1.4.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.3.1...v1.4.0-dev.1) (2026-12-07)
+
+### ✨ New Features
+
+* **Chineseskill:** Add MicroG support for login Google ([01fd29e](https://github.com/HaiGH-Space/morphe-patches/commit/01fd29e36cb0408f90140124c8cc7f6c7b9d2945))
+* **Chineseskill:** Unlock premium ([a000685](https://github.com/HaiGH-Space/morphe-patches/commit/a000685d614f8ebbeba064ab8ffa53b24398a3e0))
+* **Locus Map:** Unlock gold tier ([d2dc580](https://github.com/HaiGH-Space/morphe-patches/commit/d2dc58009f835a3629773235aa08b1350a7991f5))
+
 ## [1.4.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.3.1...v1.4.0-dev.1) (2026-12-07)
 
 ### ✨ New Features
