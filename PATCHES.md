@@ -1,6 +1,18 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.3.1** (`main`) · **9 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.4.0-dev.1** (`dev`) · **12 patches** across **6 apps** · back to [README](README.md)
+
+---
+
+## ChineseSkill (com.chineseskill)
+
+**Supported versions:** `6.6.84`
+
+| Patch | Details |
+|---|---|
+| **MicroG Auth &amp; Play Services Bypass** | Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In. |
+| **Remove PairIP Protection** | Removes Google PairIP license verification checks and prevents startup paywall/error triggers. |
+| **Unlock Premium** | Unlocks Premium features in ChineseSkill (Some features may not work ) |
 
 ---
 
@@ -12,6 +24,16 @@
 |---|---|
 | **Unlimited RampUp time** | The timer for RampUp challenges will never decrease. |
 | **Unlock Duolingo Super / Max** | Unlocks Super or Max premium subscription status and keeps energy full. |
+
+---
+
+## Locus Map (menion.android.locus)
+
+**Supported versions:** `4.37.1`
+
+| Patch | Details |
+|---|---|
+| **Unlock Locus Map Gold** | Unlocks Locus Map Gold features without requiring an active subscription. Note: Google Sign-In is unavailable, but you can still sign in using email. |
 
 ---
 
@@ -44,7 +66,6 @@
 | Patch | Details |
 |---|---|
 | **MicroG Auth &amp; Play Services Bypass** | Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In. |
-| **MicroG Support (Manifest)** | Prepares AndroidManifest.xml for MicroG and Google Sign-In support. |
 | **Unlock Premium &amp; VIP** | Bypasses WPS Office premium and VIP checks to unlock all premium features.<br><sub>Options: Unlock premium tools (main switch), Show a Pro account, Open Pro menus, +7 more</sub> |
 
 ---
