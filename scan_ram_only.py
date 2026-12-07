@@ -49,7 +49,7 @@ def load_processed_packages():
 
 def log_to_csv(data):
     file_exists = os.path.exists(REPORT_CSV)
-    fieldnames = ["id", "pkg", "name", "icon", "votes", "status", "is_flutter", "pairip_level", "source"]
+    fieldnames = ["id", "pkg", "name", "icon", "votes", "status", "is_flutter", "is_react_native", "pairip_level", "source"]
     with csv_lock:
         with open(REPORT_CSV, mode="a", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=fieldnames)
@@ -69,6 +69,14 @@ def scan_apk_zip(zip_obj, result):
             or "flutter_assets/" in lower_path
         ):
             result["is_flutter"] = True
+
+        # 1b. Dấu hiệu React Native
+        if (
+            lower_path.endswith("index.android.bundle")
+            or lower_path.endswith("libreactnativejni.so")
+            or lower_path.endswith("libhermes.so")
+        ):
+            result["is_react_native"] = True
 
         # 2. PairIP MỨC CAO (libpairipcore.so trong split config.<arch>.apk)
         if "libpairipcore.so" in lower_path:
@@ -102,9 +110,13 @@ def scan_apk_zip(zip_obj, result):
             if not result["is_flutter"] and b"io/flutter/embedding/" in dex_bytes:
                 result["is_flutter"] = True
 
+            if not result["is_react_native"] and b"com/facebook/react/" in dex_bytes:
+                result["is_react_native"] = True
+
 def check_bytes_in_ram(file_bytes):
     result = {
         "is_flutter": False,
+        "is_react_native": False,
         "pairip_high": False,
         "pairip_low": False,
         "pairip_level": "NONE",
@@ -134,6 +146,9 @@ def check_bytes_in_ram(file_bytes):
 
     if b"libflutter.so" in file_bytes or b"libapp.so" in file_bytes:
         result["is_flutter"] = True
+
+    if b"libreactnativejni.so" in file_bytes or b"index.android.bundle" in file_bytes:
+        result["is_react_native"] = True
 
     if result["pairip_high"]:
         result["pairip_level"] = "HIGH"
@@ -200,7 +215,7 @@ def process_single_item(item):
     req_id = item.get("id", "")
     votes = item.get("votes", 0)
 
-    row_data = {"id": req_id, "pkg": pkg, "name": name, "icon": icon, "votes": votes, "status": "", "is_flutter": "", "pairip_level": "", "source": ""}
+    row_data = {"id": req_id, "pkg": pkg, "name": name, "icon": icon, "votes": votes, "status": "", "is_flutter": "", "is_react_native": "", "pairip_level": "", "source": ""}
 
     if "flutter" in pkg.lower():
         row_data.update({"is_flutter": True, "pairip_level": "NONE", "status": "SKIPPED (PkgName_Flutter)", "source": "Filter"})
@@ -224,6 +239,7 @@ def process_single_item(item):
         return
 
     row_data["is_flutter"] = scan_result["is_flutter"]
+    row_data["is_react_native"] = scan_result["is_react_native"]
     row_data["pairip_level"] = scan_result["pairip_level"]
     row_data["source"] = source
 
@@ -258,12 +274,14 @@ def generate_markdown_reports():
     total = len(rows)
     pure_clean_apps = [r for r in rows if r.get("status") == "CLEAN"]
     pairip_low_apps = [r for r in rows if r.get("status") == "CLEAN_PAIRIP_LOW"]
+    react_native_apps = [r for r in rows if r.get("is_react_native") == "True"]
+    clean_rn_apps = [r for r in react_native_apps if r.get("status") in ("CLEAN", "CLEAN_PAIRIP_LOW")]
     flutter_apps = [r for r in rows if r.get("is_flutter") == "True"]
     pairip_high_apps = [r for r in rows if r.get("pairip_level") == "HIGH"]
     not_found_apps = [r for r in rows if r.get("status") == "NOT_FOUND"]
 
     # Sort all lists by votes descending
-    for lst in (pure_clean_apps, pairip_low_apps, not_found_apps):
+    for lst in (pure_clean_apps, pairip_low_apps, clean_rn_apps, not_found_apps):
         lst.sort(key=lambda x: int(x["votes"]) if str(x.get("votes", "")).isdigit() else 0, reverse=True)
 
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
@@ -316,6 +334,7 @@ def generate_markdown_reports():
         f"| **Total Scanned Apps** | **{total}** | Filtered by `doneAt == null` & `category == null` |",
         f"| ✅ **Pure Clean (No PairIP)** | **{len(pure_clean_apps)}** | Free of Flutter & PairIP |",
         f"| 🟡 **Clean (PairIP Low)** | **{len(pairip_low_apps)}** | No `VMRunner` / `libpairipcore.so` (LicenseCheck only) |",
+        f"| ⚛️ **React Native (Detected)** | **{len(react_native_apps)}** | Contains `index.android.bundle` / `libreactnativejni.so` / `libhermes.so` (Not skipped) |",
         f"| 🐦 **Skipped (Flutter)** | **{len(flutter_apps)}** | Contains `libflutter.so` / `flutter_assets` |",
         f"| 🛡️ **Skipped (PairIP High)** | **{len(pairip_high_apps)}** | Contains `com.pairip.VMRunner` / `libpairipcore.so` |",
         f"| ❓ **Not Found** | **{len(not_found_apps)}** | See full list in [`NotFoundApp.md`](./NotFoundApp.md) |",
@@ -371,6 +390,34 @@ def generate_markdown_reports():
 
     md_lines.extend(["", "</details>"])
 
+    # Mục riêng cho React Native (không bị skip)
+    md_lines.extend([
+        "",
+        "<details open>",
+        f"<summary><h2>⚛️ React Native Apps ({len(clean_rn_apps)} clean apps)</h2></summary>",
+        "",
+        "> These clean apps use React Native (`index.android.bundle`, `libreactnativejni.so`, `libhermes.so`, or `com/facebook/react/`).",
+        "",
+        "| # | Icon | Votes | App Name | Package Name | Source | Quick Links |",
+        "| :---: | :---: | :---: | :--- | :--- | :---: | :---: |",
+    ])
+
+    for idx, app in enumerate(clean_rn_apps, 1):
+        pkg = app.get("pkg", "").strip()
+        pkg_display = pkg.replace(".", ".\u200b")
+        name = app.get("name", "").replace("|", "-").strip()
+        icon = (app.get("icon") or "").strip()
+        icon_cell = f'<img src="{icon}" width="32" height="32" alt="">' if icon else "-"
+        votes = app.get("votes", 0)
+        source = app.get("source") or "Unknown"
+        play_link = f"https://play.google.com/store/apps/details?id={pkg}"
+        apkpure_link = f"https://d.apkpure.net/b/XAPK/{pkg}?version=latest"
+        md_lines.append(
+            f"| {idx} | {icon_cell} | **{votes}** | {name} | `{pkg_display}` | {source} | [Play Store]({play_link}) • [Download XAPK]({apkpure_link}) |"
+        )
+
+    md_lines.extend(["", "</details>"])
+
     with open(README_FILE, mode="w", encoding="utf-8") as f:
         f.write("\n".join(md_lines) + "\n")
     
@@ -403,6 +450,7 @@ def test_specific_packages(pkg_list):
             continue
 
         print(f"    -> Is Flutter:   {res['is_flutter']}")
+        print(f"    -> Is React Native: {res['is_react_native']}")
         print(f"    -> PairIP Level: {res['pairip_level']} (High={res['pairip_high']}, Low={res['pairip_low']})")
         print(f"    -> Final Action: {'SKIP (NÉ)' if res['should_skip'] else 'KEEP (SẠCH)'}")
 
@@ -419,7 +467,7 @@ def load_existing_cache():
 
 def rewrite_synced_csv(synced_rows):
     """Ghi đè lại toàn bộ report.csv chỉ giữ các app còn open và cập nhật votes mới nhất"""
-    fieldnames = ["id", "pkg", "name", "icon", "votes", "status", "is_flutter", "pairip_level", "source"]
+    fieldnames = ["id", "pkg", "name", "icon", "votes", "status", "is_flutter", "is_react_native", "pairip_level", "source"]
     with csv_lock:
         with open(REPORT_CSV, mode="w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=fieldnames)
