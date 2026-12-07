@@ -4,7 +4,7 @@ id,pkg,name,votes,status,is_flutter,pairip_level,source
 315,com.playstack.balatro.android,Balatro,254,NOT_FOUND,,,NOT_FOUND
 369,com.robtopx.geometryjump,Geometry Dash,224,CLEAN,False,NONE,Aptoide
 565,com.applisto.appcloner.premium,App Cloner Premium & Add-ons,187,CLEAN,False,NONE,APKPure_XAPK
-1786,com.valvesoftware.android.steam.community,Steam,199,CLEAN,False,NONE,APKPure_XAPK
+1786,com.valvesoftware.android.steam.community,Steam,200,CLEAN,False,NONE,APKPure_XAPK
 463,org.kustom.widget.pro,KWGT Kustom Widget Pro Key,175,NOT_FOUND,,,NOT_FOUND
 1812,com.google.android.apps.docs,Google Drive,182,CLEAN,False,NONE,APKPure_XAPK
 1070,org.thoughtcrime.securesms,Signal Private Messenger,182,CLEAN,False,NONE,APKPure_XAPK
@@ -12,17 +12,17 @@ id,pkg,name,votes,status,is_flutter,pairip_level,source
 813,com.grammarly.android.keyboard,Grammarly-AI Writing Assistant,149,NOT_FOUND,,,NOT_FOUND
 1391,com.google.android.apps.translate,Google Translate,159,CLEAN,False,NONE,APKPure_XAPK
 1811,com.deepseek.chat.nov,DSeek - Your AI Assistant,178,CLEAN_PAIRIP_LOW,False,LOW,APKPure_XAPK
-48,com.adguard.vpn,AdGuard VPN — private proxy,434,CLEAN,False,NONE,Aptoide
-1835,org.localsend.localsend_app,LocalSend: Transfer Files,172,SKIPPED (Flutter),True,NONE,APKPure_XAPK
+48,com.adguard.vpn,AdGuard VPN — private proxy,435,CLEAN,False,NONE,Aptoide
+1835,org.localsend.localsend_app,LocalSend: Transfer Files,173,SKIPPED (Flutter),True,NONE,APKPure_XAPK
 1866,com.google.ar.lens,Google Lens,138,CLEAN,False,NONE,APKPure_XAPK
 131,com.grofers.customerapp,Blinkit: Groceries & more,128,NOT_FOUND,,,NOT_FOUND
 306,com.einnovation.temu,Temu: Shop Like a Billionaire,120,NOT_FOUND,,,NOT_FOUND
-1624,com.niksoftware.snapseed,Snapseed,135,CLEAN,False,NONE,APKPure_XAPK
+1624,com.niksoftware.snapseed,Snapseed,136,CLEAN,False,NONE,APKPure_XAPK
 746,com.anydesk.anydeskandroid,AnyDesk Remote Desktop,109,CLEAN,False,NONE,APKPure_XAPK
 745,net.thunderbird.android,Thunderbird: Free Your Inbox,147,CLEAN,False,NONE,APKPure_XAPK
 1256,com.microsoft.office.officehubrow,Microsoft Copilot,132,CLEAN,False,NONE,APKPure_XAPK
 201,com.adguard.email,AdGuard Mail & Temp Mail,116,SKIPPED (Flutter+PairIP_VMRunner),True,HIGH,APKPure_XAPK
-1210,com.google.android.apps.nbu.files,Files by Google,114,CLEAN,False,NONE,APKPure_XAPK
+1210,com.google.android.apps.nbu.files,Files by Google,115,CLEAN,False,NONE,APKPure_XAPK
 766,com.playdigious.deadcells.mobile,Dead Cells,100,NOT_FOUND,,,NOT_FOUND
 1773,notion.id,Notion: AI Workspace,101,NOT_FOUND,,,NOT_FOUND
 485,com.microsoft.office.powerpoint,Microsoft PowerPoint,101,CLEAN,False,NONE,APKPure_XAPK
@@ -121,7 +121,7 @@ id,pkg,name,votes,status,is_flutter,pairip_level,source
 1031,advanced.scientific.calculator.calc991.plus,Scientific calculator plus 991,38,SKIPPED (PairIP_VMRunner),False,HIGH,APKPure_XAPK
 1865,com.google.android.apps.classroom,Google Classroom,38,SKIPPED (Flutter),True,NONE,APKPure_XAPK
 584,com.langster.languages,Readle: Learn Languages Daily,41,SKIPPED (PairIP_VMRunner),False,HIGH,APKPure_XAPK
-3578,com.aurora.store,Aurora Store (gitlab version),41,CLEAN,False,NONE,APKPure_XAPK
+3578,com.aurora.store,Aurora Store (gitlab version),42,CLEAN,False,NONE,APKPure_XAPK
 1072,com.xingin.xhs,rednote,42,CLEAN,False,NONE,APKPure_XAPK
 711,menion.android.locus,Locus Map Outdoor Navigation,39,CLEAN,False,NONE,APKPure_XAPK
 359,com.voltasit.obdeleven.basic,OBDeleven – OBD2 car scanner,41,SKIPPED (PairIP_VMRunner),False,HIGH,APKPure_XAPK
@@ -496,7 +496,7 @@ id,pkg,name,votes,status,is_flutter,pairip_level,source
 1659,com.randonautica.app,Randonautica,8,SKIPPED (Flutter),True,NONE,APKPure_XAPK
 1080,com.education.android.h.intelligence,Gauth: AI Study Companion,7,CLEAN,False,NONE,APKPure_XAPK
 568,com.touchtalent.bobbleapp,"Bobble AI Keyboard Memes, Gifs",7,CLEAN,False,NONE,APKPure_XAPK
-4606,app.expressiveisland,Expressive Island,11,NOT_FOUND,,,NOT_FOUND
+4606,app.expressiveisland,Expressive Island,12,NOT_FOUND,,,NOT_FOUND
 281,com.underwood.route_optimiser,Spoke Route Planner,7,SKIPPED (PairIP_VMRunner),False,HIGH,APKPure_XAPK
 39,in.jkupdates.JKUpdates,"JKUpdates Jobs, JK News, Mocks",7,CLEAN_PAIRIP_LOW,False,LOW,APKPure_XAPK
 3488,com.slipstream.accuradio,AccuRadio,7,CLEAN_PAIRIP_LOW,False,LOW,APKPure_XAPK
@@ -1428,7 +1428,7 @@ id,pkg,name,votes,status,is_flutter,pairip_level,source
 4033,com.gameloft.android.ANMP.GloftINHM,Blitz Brigade - Online FPS fun,1,NOT_FOUND,,,NOT_FOUND
 4040,com.lynxspa.prontotreno,Trenitalia,1,CLEAN,False,NONE,APKPure_XAPK
 4035,dev.vishnuv.tvgram,TvGram: Unofficial Telegram TV,1,CLEAN_PAIRIP_LOW,False,LOW,APKPure_XAPK
-4030,com.luma_touch.lumafusion,LumaFusion: Pro Video Editing,1,CLEAN,False,NONE,Aptoide
+4030,com.luma_touch.lumafusion,LumaFusion: Pro Video Editing,2,CLEAN,False,NONE,Aptoide
 4034,air.com.lunime.gachaworld,Gacha World,1,CLEAN,False,NONE,APKPure_XAPK
 4027,fc.admin.fcexpressadmin,FirstCry India - Baby & Kids,1,CLEAN,False,NONE,APKPure_XAPK
 4139,com.bigfishgames.mergetalesgoog,EverMerge: Fantasy Merge Games,1,CLEAN,False,NONE,APKPure_APK
