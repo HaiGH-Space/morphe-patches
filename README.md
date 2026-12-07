@@ -28,15 +28,16 @@
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.4.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/releases/tag/v1.4.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**11 patches** across **5 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.4.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/releases/tag/v1.4.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**12 patches** across **6 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**ChineseSkill**](PATCHES.md#chineseskill-comchineseskill) | 2 | `6.6.84` | [`com.chineseskill`](https://play.google.com/store/apps/details?id=com.chineseskill) |
+| 1 | [**ChineseSkill**](PATCHES.md#chineseskill-comchineseskill) | 3 | `6.6.84` | [`com.chineseskill`](https://play.google.com/store/apps/details?id=com.chineseskill) |
 | 2 | [**Duolingo**](PATCHES.md#duolingo-comduolingo) | 2 | `6.107.4` | [`com.duolingo`](https://play.google.com/store/apps/details?id=com.duolingo) |
-| 3 | [**Nova Launcher**](PATCHES.md#nova-launcher-comteslacoilswlauncher) | 2 | `90100 (9.0.1)`, `90200 (9.0.2)`, `90301 (9.0.3)`, `90400 (9.0.4)` | [`com.teslacoilsw.launcher`](https://play.google.com/store/apps/details?id=com.teslacoilsw.launcher) |
-| 4 | [**Tap Translate Screen - EZ Screen Translator**](PATCHES.md#tap-translate-screen-ez-screen-translator-comtap_to_translatesnap_translate) | 2 | `1.127` | [`com.tap_to_translate.snap_translate`](https://play.google.com/store/apps/details?id=com.tap_to_translate.snap_translate) |
-| 5 | [**WPS Office**](PATCHES.md#wps-office-cnwpsmoffice_eng) | 3 | `26.11.2` | [`cn.wps.moffice_eng`](https://play.google.com/store/apps/details?id=cn.wps.moffice_eng) |
+| 3 | [**Locus Map**](PATCHES.md#locus-map-menionandroidlocus) | 1 | `4.37.1` | [`menion.android.locus`](https://play.google.com/store/apps/details?id=menion.android.locus) |
+| 4 | [**Nova Launcher**](PATCHES.md#nova-launcher-comteslacoilswlauncher) | 2 | `90100 (9.0.1)`, `90200 (9.0.2)`, `90301 (9.0.3)`, `90400 (9.0.4)` | [`com.teslacoilsw.launcher`](https://play.google.com/store/apps/details?id=com.teslacoilsw.launcher) |
+| 5 | [**Tap Translate Screen - EZ Screen Translator**](PATCHES.md#tap-translate-screen-ez-screen-translator-comtap_to_translatesnap_translate) | 2 | `1.127` | [`com.tap_to_translate.snap_translate`](https://play.google.com/store/apps/details?id=com.tap_to_translate.snap_translate) |
+| 6 | [**WPS Office**](PATCHES.md#wps-office-cnwpsmoffice_eng) | 2 | `26.11.2` | [`cn.wps.moffice_eng`](https://play.google.com/store/apps/details?id=cn.wps.moffice_eng) |
 <!-- PATCHES_END -->
 
 <img src=".github/assets/divider.svg" width="100%" alt="" />
