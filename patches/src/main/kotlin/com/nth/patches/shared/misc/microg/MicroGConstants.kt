@@ -1,26 +1,6 @@
-package com.nth.patches.wps.shared
+package com.nth.patches.shared.misc.microg
 
-import com.android.tools.smali.dexlib2.iface.Method
-import com.android.tools.smali.dexlib2.iface.instruction.Instruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.reference.StringReference
-
-/*
- * MicroG RE route definitions and helper utilities for WPS Office.
- *
- * Adapted from ginDoki19/GinArena-patch (GPLv3):
- * https://github.com/ginDoki19/GinArena-patch/tree/main/patches/src/main/kotlin/app/template/patches/wps
- * Originally based on GmsCore support tables from MorpheApp / ReVanced contributors.
- */
-
-/** Package the stock app installs as. Never change: it is the registered identity. */
-internal const val WPS_ORIGINAL_PACKAGE = "cn.wps.moffice_eng"
-
-/**
- * SHA-1 of Kingsoft's signing certificate (CN=KSO Agent).
- * MicroG RE forwards this SHA-1 to Google so OAuth sign-in succeeds.
- */
-internal const val WPS_ORIGINAL_SIGNER_SHA1 = "7266e5a058b08d4c67214e681a463eabe4034a32"
+import app.morphe.patcher.Fingerprint
 
 internal const val MICROG_PACKAGE = "app.revanced.android.gms"
 internal const val MICROG_VENDOR = "app.revanced"
@@ -31,19 +11,37 @@ internal val PLAY_SERVICES_PACKAGES = listOf(
     MICROG_PACKAGE
 )
 
+internal val DEFAULT_AVAILABILITY_FINGERPRINTS = listOf(
+    ApiAvailabilityLightCheckFingerprint,
+    ApiAvailabilityLightContextCheckFingerprint,
+    PlayServicesUtilLightCheckFingerprint
+)
+
 /**
- * Safely extracts instructions from a method without throwing on corrupt code items.
+ * Per-app configuration for MicroG RE spoofing and Play Services availability bypass.
  */
-internal fun Method.safeInstructions(): List<Instruction> = try {
-    implementation?.instructions?.toList().orEmpty()
-} catch (t: Throwable) {
-    emptyList()
-}
+internal data class MicroGAppConfig(
+    val signerSha1: String,
+    val availabilityFingerprints: List<Fingerprint> = DEFAULT_AVAILABILITY_FINGERPRINTS,
+    val ensureFingerprint: Fingerprint? = PlayServicesUtilLightEnsureFingerprint
+)
+
+/**
+ * Target app configurations keyed by original package name.
+ */
+internal val MICROG_APP_CONFIGS = mapOf(
+    "com.chineseskill" to MicroGAppConfig(
+        signerSha1 = "f91ea1a9cfa8adde383a410bb14bcee3a4d5830d"
+    ),
+    "cn.wps.moffice_eng" to MicroGAppConfig(
+        signerSha1 = "7266e5a058b08d4c67214e681a463eabe4034a32"
+    )
+)
 
 /**
  * Google Play services routes rewritten for MicroG RE.
  */
-internal object WpsMicroGRoutes {
+internal object MicroGRoutes {
     val PERMISSIONS = setOf(
         "com.google.android.c2dm.permission.RECEIVE",
         "com.google.android.c2dm.permission.SEND",

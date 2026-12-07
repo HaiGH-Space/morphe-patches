@@ -1,43 +1,47 @@
-package com.nth.patches.chineseskill.patches
+package com.nth.patches.shared.misc.microg
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
-import com.nth.patches.chineseskill.fingerprints.ChineseSkillApiAvailabilityLightCheckFingerprint
-import com.nth.patches.chineseskill.fingerprints.ChineseSkillApiAvailabilityLightContextCheckFingerprint
-import com.nth.patches.chineseskill.fingerprints.ChineseSkillPlayServicesUtilLightCheckFingerprint
-import com.nth.patches.chineseskill.fingerprints.ChineseSkillPlayServicesUtilLightEnsureFingerprint
 import com.nth.patches.chineseskill.shared.ChineseSkillConstants.COMPATIBILITY_CHINESE_SKILL
-import com.nth.patches.chineseskill.shared.ChineseSkillMicroGRoutes
-import com.nth.patches.chineseskill.shared.MICROG_PACKAGE
-import com.nth.patches.chineseskill.shared.MICROG_VENDOR
-import com.nth.patches.chineseskill.shared.safeInstructions
+import com.nth.patches.wps.shared.WpsConstants.COMPATIBILITY_WPS
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.ClassDef
+import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
+import org.w3c.dom.Element
+
+private const val ANDROID_NS = "http://schemas.android.com/apk/res/android"
+
+private fun Method.safeInstructions(): List<Instruction> = try {
+    implementation?.instructions?.toList().orEmpty()
+} catch (t: Throwable) {
+    emptyList()
+}
 
 private fun gmsStringReplacements(): Map<String, String> = buildMap {
     put("com.google", MICROG_VENDOR)
     put("com.google.android.gms", MICROG_PACKAGE)
-    (ChineseSkillMicroGRoutes.PERMISSIONS + ChineseSkillMicroGRoutes.ACTIONS + ChineseSkillMicroGRoutes.AUTHORITIES).forEach { name ->
+    (MicroGRoutes.PERMISSIONS + MicroGRoutes.ACTIONS + MicroGRoutes.AUTHORITIES).forEach { name ->
         put(name, name.replace("com.google", MICROG_VENDOR))
     }
 }
 
 private fun contentUriReplacement(value: String): String? {
     if (!value.startsWith("content://")) return null
-    for (authority in ChineseSkillMicroGRoutes.AUTHORITIES) {
+    for (authority in MicroGRoutes.AUTHORITIES) {
         val prefix = "content://$authority"
         if (value.startsWith(prefix)) {
             return "content://" + authority.replace("com.google", MICROG_VENDOR) + value.substring(prefix.length)
@@ -82,16 +86,91 @@ private fun MutableClass.forceBody(method: MutableMethod, body: String, label: S
 }
 
 @Suppress("unused")
-val chineseSkillMicroGAuthPatch = patch(
+val microGAuthPatch = patch(
     name = "MicroG Auth & Play Services Bypass",
-    description = "Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In in ChineseSkill.",
+    description = "Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In.",
     default = true
 ) {
-    compatibleWith(COMPATIBILITY_CHINESE_SKILL)
-    dependsOn(chineseSkillMicroGManifestPatch)
+    compatibleWith(
+        COMPATIBILITY_CHINESE_SKILL,
+        COMPATIBILITY_WPS
+    )
 
     execute {
-        // 1. Rewrite GMS strings across DEX classes
+        lateinit var appConfig: MicroGAppConfig
+
+        // 1. Prepare AndroidManifest.xml for MicroG RE spoofing
+        document("AndroidManifest.xml").use { document ->
+            val manifest = document.documentElement
+                ?: throw PatchException("MicroG patch: AndroidManifest.xml has no root element")
+            val application = document.getElementsByTagName("application").item(0) as? Element
+                ?: throw PatchException("MicroG patch: AndroidManifest.xml has no <application> element")
+
+            val originalPackage = manifest.getAttribute("package")
+            appConfig = MICROG_APP_CONFIGS[originalPackage]
+                ?: throw PatchException("MicroG patch: Unsupported package '$originalPackage' for MicroG RE spoofing.")
+
+            // Inject spoofed package name & signature metadata for MicroG RE
+            val existing = application.childNodes
+            val present = (0 until existing.length).mapNotNull { index ->
+                val node = existing.item(index)
+                if (node is Element && node.tagName == "meta-data") {
+                    node.getAttributeNS(ANDROID_NS, "name")
+                } else {
+                    null
+                }
+            }.toSet()
+
+            mapOf(
+                "$MICROG_PACKAGE.SPOOFED_PACKAGE_NAME" to originalPackage,
+                "$MICROG_PACKAGE.SPOOFED_PACKAGE_SIGNATURE" to appConfig.signerSha1,
+                "$MICROG_VENDOR.MICROG_PACKAGE_NAME" to MICROG_PACKAGE
+            ).forEach { (name, value) ->
+                if (name !in present) {
+                    val entry = document.createElement("meta-data")
+                    entry.setAttributeNS(ANDROID_NS, "android:name", name)
+                    entry.setAttributeNS(ANDROID_NS, "android:value", value)
+                    application.appendChild(entry)
+                }
+            }
+
+            // Add queries for Google Play Services & MicroG packages
+            val existingQueries = document.getElementsByTagName("queries")
+            val queries = if (existingQueries.length > 0) {
+                existingQueries.item(0) as Element
+            } else {
+                document.createElement("queries").also { manifest.insertBefore(it, application) }
+            }
+
+            PLAY_SERVICES_PACKAGES.forEach { packageName ->
+                val alreadyDeclared = (0 until queries.childNodes.length).any { index ->
+                    val node = queries.childNodes.item(index)
+                    node is Element && node.tagName == "package" && node.getAttributeNS(ANDROID_NS, "name") == packageName
+                }
+                if (!alreadyDeclared) {
+                    val entry = document.createElement("package")
+                    entry.setAttributeNS(ANDROID_NS, "android:name", packageName)
+                    queries.appendChild(entry)
+                }
+            }
+
+            // Rewrite c2dm permissions and actions in manifest
+            val transformations = mapOf("com.google.android.c2dm" to MICROG_C2DM)
+            val elements = document.getElementsByTagName("*")
+            for (i in 0 until elements.length) {
+                val attributes = elements.item(i).attributes ?: continue
+                for (j in 0 until attributes.length) {
+                    val attribute = attributes.item(j)
+                    val original = attribute.nodeValue ?: continue
+                    val rewritten = transformations.entries.fold(original) { acc, (from, to) ->
+                        acc.replace(from, to)
+                    }
+                    if (rewritten != original) attribute.nodeValue = rewritten
+                }
+            }
+        }
+
+        // 2. Rewrite GMS strings across DEX classes
         val replacements = gmsStringReplacements()
         val targets = mutableListOf<ClassDef>()
         var skippedCorrupt = 0
@@ -138,22 +217,18 @@ val chineseSkillMicroGAuthPatch = patch(
                 println("MicroG: Google Play services strings are already rewritten. Skipping.")
             } else {
                 throw PatchException(
-                    "ChineseSkill MicroG patch: no Google Play services string was rewritten and $MICROG_VENDOR is not present."
+                    "MicroG patch: no Google Play services string was rewritten and $MICROG_VENDOR is not present."
                 )
             }
         } else {
             println("MicroG: rewrote $edits Google Play services string(s) in ${targets.size} class(es).")
         }
 
-        // 2. Force availability check methods to return SUCCESS (0 = ConnectionResult.SUCCESS)
-        val availabilityMethods = listOfNotNull(
-            ChineseSkillApiAvailabilityLightCheckFingerprint.methodOrNull,
-            ChineseSkillApiAvailabilityLightContextCheckFingerprint.methodOrNull,
-            ChineseSkillPlayServicesUtilLightCheckFingerprint.methodOrNull
-        )
+        // 3. Force availability check methods to return ConnectionResult.SUCCESS (0) if present
+        val availabilityMethods = appConfig.availabilityFingerprints.mapNotNull { it.methodOrNull }
 
         if (availabilityMethods.isEmpty()) {
-            throw PatchException("ChineseSkill MicroG patch: no Google Play Services availability check method found.")
+            println("MicroG: no Google Play Services availability check method found. Skipping availability bypass.")
         }
 
         for (method in availabilityMethods.distinct()) {
@@ -170,7 +245,7 @@ val chineseSkillMicroGAuthPatch = patch(
             }
         }
 
-        ChineseSkillPlayServicesUtilLightEnsureFingerprint.methodOrNull?.let { ensureMethod ->
+        appConfig.ensureFingerprint?.methodOrNull?.let { ensureMethod ->
             val owner = mutableClassDefBy(ensureMethod.definingClass)
             val targetMethod = owner.methods.firstOrNull {
                 it.name == ensureMethod.name && it.returnType == "V" && it.parameterTypes == ensureMethod.parameterTypes
