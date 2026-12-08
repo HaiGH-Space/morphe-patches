@@ -1,3 +1,10 @@
+## [1.5.0](https://github.com/HaiGH-Space/morphe-patches/compare/v1.4.0...v1.5.0) (2026-12-08)
+
+### ✨ New Features
+
+* **SimplyPiano:** Add support login google via MicroG RE ([994fcea](https://github.com/HaiGH-Space/morphe-patches/commit/994fceadb3a605dcd8f924094f39d12dbe90431e))
+* **SimplyPiano:** Unlock premium ([d09a555](https://github.com/HaiGH-Space/morphe-patches/commit/d09a555c1f4207dfa5e9a27039383743a453dc83))
+
 ## [1.4.0](https://github.com/HaiGH-Space/morphe-patches/compare/v1.3.1...v1.4.0) (2026-12-07)
 
 ### ✨ New Features

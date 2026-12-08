@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.4.0** (`main`) · **12 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.5.0** (`main`) · **14 patches** across **7 apps** · back to [README](README.md)
 
 ---
 
@@ -45,6 +45,17 @@
 |---|---|
 | **Hide Paywall** | Instantly finishes and hides NovaPaywallActivity. |
 | **Unlock Nova Prime** | Unlocks Nova Prime features and premium options. |
+
+---
+
+## Simply Piano (com.joytunes.simplypiano)
+
+**Supported versions:** `7.33.11`
+
+| Patch | Details |
+|---|---|
+| **MicroG Auth &amp; Play Services Bypass** | Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In. |
+| **Unlock Simply Piano Premium** | Unlocks Pro / Premium subscription status, courses, and journey items without requiring an active subscription. |
 
 ---
 
