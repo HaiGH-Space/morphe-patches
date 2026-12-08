@@ -35,6 +35,9 @@ internal val MICROG_APP_CONFIGS = mapOf(
     ),
     "cn.wps.moffice_eng" to MicroGAppConfig(
         signerSha1 = "7266e5a058b08d4c67214e681a463eabe4034a32"
+    ),
+    "com.joytunes.simplypiano" to MicroGAppConfig(
+        signerSha1 = "fcbaa22b5191205cd44614f3eeef7134f35f59f1"
     )
 )
 
