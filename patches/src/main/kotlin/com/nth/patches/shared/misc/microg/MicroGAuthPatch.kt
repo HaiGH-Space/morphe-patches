@@ -11,6 +11,7 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import com.nth.patches.chineseskill.shared.ChineseSkillConstants.COMPATIBILITY_CHINESE_SKILL
+import com.nth.patches.pitchtrainer.shared.PitchTrainerConstants.COMPATIBILITY_PITCH_TRAINER
 import com.nth.patches.simplypiano.shared.SimplyPianoConstants.COMPATIBILITY_SIMPLY_PIANO
 import com.nth.patches.wps.shared.WpsConstants.COMPATIBILITY_WPS
 import com.android.tools.smali.dexlib2.Opcode
@@ -94,6 +95,7 @@ val microGAuthPatch = patch(
 ) {
     compatibleWith(
         COMPATIBILITY_CHINESE_SKILL,
+        COMPATIBILITY_PITCH_TRAINER,
         COMPATIBILITY_SIMPLY_PIANO,
         COMPATIBILITY_WPS
     )

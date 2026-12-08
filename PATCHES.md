@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.5.0** (`main`) · **14 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.6.0-dev.1** (`dev`) · **17 patches** across **8 apps** · back to [README](README.md)
 
 ---
 
@@ -45,6 +45,18 @@
 |---|---|
 | **Hide Paywall** | Instantly finishes and hides NovaPaywallActivity. |
 | **Unlock Nova Prime** | Unlocks Nova Prime features and premium options. |
+
+---
+
+## Pitch Trainer (com.eartraining.pitchtrainer)
+
+**Supported versions:** `6.7.2`
+
+| Patch | Details |
+|---|---|
+| **MicroG Auth &amp; Play Services Bypass** | Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In. |
+| **Remove PairIP Protection** | Removes Google PairIP license verification checks and prevents startup paywall/error triggers. |
+| **Unlock Premium** | Unlocks Premium features and exercises by forcing RevenueCat entitlement status and active subscriptions. |
 
 ---
 

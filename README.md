@@ -28,7 +28,7 @@
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.5.0](https://github.com/HaiGH-Space/morphe-patches/releases/tag/v1.5.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**14 patches** across **7 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.6.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/releases/tag/v1.6.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**17 patches** across **8 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 <table>
   <thead>
@@ -71,20 +71,27 @@
   </tr>
   <tr>
     <td>5</td>
+    <td><a href="PATCHES.md#pitch-trainer-comeartrainingpitchtrainer"><strong>Pitch&nbsp;Trainer</strong></a></td>
+    <td>3</td>
+    <td><code>6.7.2</code></td>
+    <td><a href="https://play.google.com/store/apps/details?id=com.eartraining.pitchtrainer"><code>com.eartraining.pitchtrainer</code></a></td>
+  </tr>
+  <tr>
+    <td>6</td>
     <td><a href="PATCHES.md#simply-piano-comjoytunessimplypiano"><strong>Simply&nbsp;Piano</strong></a></td>
     <td>2</td>
     <td><code>7.33.11</code></td>
     <td><a href="https://play.google.com/store/apps/details?id=com.joytunes.simplypiano"><code>com.joytunes.simplypiano</code></a></td>
   </tr>
   <tr>
-    <td>6</td>
+    <td>7</td>
     <td><a href="PATCHES.md#tap-translate-screen-ez-screen-translator-comtap_to_translatesnap_translate"><strong>Tap&nbsp;Translate&nbsp;Screen&nbsp;&#8209;&nbsp;EZ&nbsp;Screen&nbsp;Translator</strong></a></td>
     <td>2</td>
     <td><code>1.127</code></td>
     <td><a href="https://play.google.com/store/apps/details?id=com.tap_to_translate.snap_translate"><code>com.tap_to_translate.snap_translate</code></a></td>
   </tr>
   <tr>
-    <td>7</td>
+    <td>8</td>
     <td><a href="PATCHES.md#wps-office-cnwpsmoffice_eng"><strong>WPS&nbsp;Office</strong></a></td>
     <td>2</td>
     <td><code>26.11.2</code></td>
