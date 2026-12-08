@@ -38,6 +38,9 @@ internal val MICROG_APP_CONFIGS = mapOf(
     ),
     "com.joytunes.simplypiano" to MicroGAppConfig(
         signerSha1 = "fcbaa22b5191205cd44614f3eeef7134f35f59f1"
+    ),
+    "com.eartraining.pitchtrainer" to MicroGAppConfig(
+        signerSha1 = "a4a976a849444b66cff0e393669d7909032f754e"
     )
 )
 
