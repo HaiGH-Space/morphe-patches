@@ -1,3 +1,14 @@
+## [1.6.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.5.0...v1.6.0-dev.1) (2026-12-08)
+
+### ✨ New Features
+
+* **Pitch Trainer:** Add license unlock and remove pairip protection ([c6c3bc1](https://github.com/HaiGH-Space/morphe-patches/commit/c6c3bc12d3c46ac0e86f4559d8134358f735bf86))
+* **Pitch Trainer:** Add support login google via MicroG RE ([cfe3d3c](https://github.com/HaiGH-Space/morphe-patches/commit/cfe3d3c13708a17170e6c73fa6020cfd9d946f7a))
+
+### 🐛 Bug Fixes
+
+* **SimplyPiano:** Make premium entitlement and subscription fingerprints dynamic ([fe34be5](https://github.com/HaiGH-Space/morphe-patches/commit/fe34be55322e3ee3012fb6b6fac4773ff65abe81))
+
 ## [1.5.0](https://github.com/HaiGH-Space/morphe-patches/compare/v1.4.0...v1.5.0) (2026-12-08)
 
 ### ✨ New Features
