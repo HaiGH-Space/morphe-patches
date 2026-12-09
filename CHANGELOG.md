@@ -1,3 +1,10 @@
+## [1.8.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.7.0...v1.8.0-dev.1) (2026-12-09)
+
+### ✨ New Features
+
+* **MAPS.ME:** Add disable analytics patch and update compatibility settings ([f65417e](https://github.com/HaiGH-Space/morphe-patches/commit/f65417e79e0f062ffaf95a6aac3684867078d1ff))
+* **MAPS.ME:** Add login google via MicroG RE ([f81e33e](https://github.com/HaiGH-Space/morphe-patches/commit/f81e33ee4926ca2efc6aedf50cde57abe07fc7c0))
+
 ## [1.7.0](https://github.com/HaiGH-Space/morphe-patches/compare/v1.6.0...v1.7.0) (2026-12-09)
 
 ### ✨ New Features
