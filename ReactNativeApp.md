@@ -1,11 +1,11 @@
 # ⚛️ React Native Apps
 
-> **Last Updated:** `2026-12-08 10:28:03 UTC` | **Back to Main Report:** [`README.md`](./README.md)
+> **Last Updated:** `2026-12-09 08:04:34 UTC` | **Back to Main Report:** [`README.md`](./README.md)
 
-These **5** clean apps use React Native (`index.android.bundle`, `libreactnativejni.so`, `libhermes.so`, or `com/facebook/react/`).
+These **13** clean apps use React Native (`index.android.bundle`, `libreactnativejni.so`, `libhermes.so`, or `com/facebook/react/`).
 
 <details open>
-<summary><strong>⚛️ React Native Apps (5 apps - Sorted by Votes)</strong></summary>
+<summary><strong>⚛️ React Native Apps (13 apps - Sorted by Votes)</strong></summary>
 
 | # | Icon | Votes | App Name | Package Name | Source | Quick Links |
 | :---: | :---: | :---: | :--- | :--- | :---: | :---: |
@@ -14,5 +14,13 @@ These **5** clean apps use React Native (`index.android.bundle`, `libreactnative
 | 3 | <img src="https://play-lh.googleusercontent.com/OOxnnLU7QYnPuFgfZ0qS1t0mUtCBF_6ttoGfseEdJ6RuKO6WizEJAX_IHWofaUpip04m50xsrk0gt6bbVPqI=s128-rw" width="32" height="32" alt=""> | **1** | Amazon Alexa | `com.​amazon.​dee.​app` | APKPure_XAPK | [Play Store](https://play.google.com/store/apps/details?id=com.amazon.dee.app) • [Download XAPK](https://d.apkpure.net/b/XAPK/com.amazon.dee.app?version=latest) |
 | 4 | <img src="https://play-lh.googleusercontent.com/J7YlnIXsbMUvlA2eyTtxbttcjMh-H3ZTCAuKfsOuoK_P2ovkHH83Qek1EgY-7BXFMAb1fNPJ1bwiWplHUnYCwNk=s128-rw" width="32" height="32" alt=""> | **1** | Rocket: Learn Languages | `com.​rocketlanguages.​app` | APKPure_XAPK | [Play Store](https://play.google.com/store/apps/details?id=com.rocketlanguages.app) • [Download XAPK](https://d.apkpure.net/b/XAPK/com.rocketlanguages.app?version=latest) |
 | 5 | <img src="https://play-lh.googleusercontent.com/fNiiS6_3GSXCMz8_7RJbXQYjIDl51gfCkBTboHW1Cyif82yCJx0YYzUnBYtVrUusXCU1odHihh8zvFclYk8RGAU=s128-rw" width="32" height="32" alt=""> | **1** | تعلم اللغة الانجليزية من الصفر | `com.​zamericanenglish` | APKPure_XAPK | [Play Store](https://play.google.com/store/apps/details?id=com.zamericanenglish) • [Download XAPK](https://d.apkpure.net/b/XAPK/com.zamericanenglish?version=latest) |
+| 6 | <img src="https://play-lh.googleusercontent.com/M8_ejqTZ-n7TDpVzPZjxUAhUWKhaMx1ceGg5muRayhZgdybAq80W2_5DA9VA-FPbm_uqKHBXKia3ks184S4qOA=s128-rw" width="32" height="32" alt=""> | **1** | Soundiiz: Playlist Transfer | `fr.​brickoft.​soundiiz` | APKPure_XAPK | [Play Store](https://play.google.com/store/apps/details?id=fr.brickoft.soundiiz) • [Download XAPK](https://d.apkpure.net/b/XAPK/fr.brickoft.soundiiz?version=latest) |
+| 7 | <img src="https://play-lh.googleusercontent.com/SSbGWzR4jbWARBXtrf5lXN4LCwt01QKtTPqMOH9vjQ9xkhbzc0DLJo53GKOgtc19DpckOnpM6z9MoUgSzPT7=s128-rw" width="32" height="32" alt=""> | **1** | OkAuchan | `com.​auchan.​okauchan` | APKPure_XAPK | [Play Store](https://play.google.com/store/apps/details?id=com.auchan.okauchan) • [Download XAPK](https://d.apkpure.net/b/XAPK/com.auchan.okauchan?version=latest) |
+| 8 | <img src="https://play-lh.googleusercontent.com/gVcmmCK0n7Q1NHPtyZc9djRiMETZkjWHXl2gAJdf5SrUwbIKwjlpHKvNo89tmguAxzoUfTTE9zvdumGW6WmJ=s128-rw" width="32" height="32" alt=""> | **1** | Pocket Beacon | `tv.​beacon.​app` | APKPure_XAPK | [Play Store](https://play.google.com/store/apps/details?id=tv.beacon.app) • [Download XAPK](https://d.apkpure.net/b/XAPK/tv.beacon.app?version=latest) |
+| 9 | <img src="https://play-lh.googleusercontent.com/62EXT_-nvUWf-_bzdO8zusaiKed-_2ODf15RXMnapJyEuSlqjk0GNdWAix5iquV86jkqdKm97tPy4l3HCrP9sg=s128-rw" width="32" height="32" alt=""> | **1** | Delta by etoro | `io.​getdelta.​android` | APKPure_XAPK | [Play Store](https://play.google.com/store/apps/details?id=io.getdelta.android) • [Download XAPK](https://d.apkpure.net/b/XAPK/io.getdelta.android?version=latest) |
+| 10 | <img src="https://play-lh.googleusercontent.com/YKDTNRf2izJFYnlbV5cL3T1nk234A_K59yXGJfhUtR6XAI0fuLKV29C64X0v7S0YIRumBYpnCGpSvsSIqI76=s128-rw" width="32" height="32" alt=""> | **1** | Rosetta Stone Sapphire | `com.​rosettastone.​sapphire` | APKPure_XAPK | [Play Store](https://play.google.com/store/apps/details?id=com.rosettastone.sapphire) • [Download XAPK](https://d.apkpure.net/b/XAPK/com.rosettastone.sapphire?version=latest) |
+| 11 | <img src="https://play-lh.googleusercontent.com/3PQcrnJuLYQKKX708Mx58qBuomztGv6fXnnyLaJP1VyZ_8My37xwzX5LHTgw68oDMG2YxgRneC4Q9QFZoKGy=s128-rw" width="32" height="32" alt=""> | **1** | Osta | `com.​saltrecipeapp` | APKPure_APK | [Play Store](https://play.google.com/store/apps/details?id=com.saltrecipeapp) • [Download XAPK](https://d.apkpure.net/b/XAPK/com.saltrecipeapp?version=latest) |
+| 12 | <img src="https://play-lh.googleusercontent.com/gMlvT56w5E8u6AQZjP75nJuL9yHyemhWqooSPvb5cX4Tk9j7AO9I6YMDvF5YpKBokYpAOxlRlfLrF6SzSuY1dA=s128-rw" width="32" height="32" alt=""> | **1** | Fitloop: Calisthenics & Gym | `com.​fitloop` | APKPure_APK | [Play Store](https://play.google.com/store/apps/details?id=com.fitloop) • [Download XAPK](https://d.apkpure.net/b/XAPK/com.fitloop?version=latest) |
+| 13 | <img src="https://play-lh.googleusercontent.com/dVUh21aelRnuxP8YFMqq8Sxv9eaUJ63Kc8MNafMrN8xBuDrXrnSxuLO5s9qPqjz2J572zDPU0-ZLZon443Rl=s128-rw" width="32" height="32" alt=""> | **1** | Messenger Pigeon | `com.​habitatlearn.​messengerpigeon` | APKPure_XAPK | [Play Store](https://play.google.com/store/apps/details?id=com.habitatlearn.messengerpigeon) • [Download XAPK](https://d.apkpure.net/b/XAPK/com.habitatlearn.messengerpigeon?version=latest) |
 
 </details>
