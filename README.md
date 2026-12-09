@@ -1,6 +1,6 @@
 # 📱 APK Flutter & PairIP Scanner Report
 
-> **Last Updated:** `2026-12-09 03:10:30 UTC`  
+> **Last Updated:** `2026-12-09 04:26:30 UTC`  
 > **Data Source:** `morphe-patches.software` | **Full CSV:** [`report.csv`](./report.csv)
 
 ## 📂 Reports
@@ -14,10 +14,10 @@
 
 | Status | Count | Notes |
 | :--- | :---: | :--- |
-| **Total Scanned Apps** | **3013** | Filtered by `doneAt == null` & `category == null` |
+| **Total Scanned Apps** | **3015** | Filtered by `doneAt == null` & `category == null` |
 | ✅ [**Pure Clean (No PairIP)**](./PureCleanApp.md) | **1432** | Free of Flutter & PairIP |
 | 🟡 [**Clean (PairIP Low)**](./PairIPLowApp.md) | **474** | No `VMRunner` / `libpairipcore.so` (LicenseCheck only) |
 | ⚛️ [**React Native (Detected)**](./ReactNativeApp.md) | **31** | Contains `index.android.bundle` / `libreactnativejni.so` / `libhermes.so` (Not skipped) |
-| 🐦 **Skipped (Flutter)** | **594** | Contains `libflutter.so` / `flutter_assets` |
+| 🐦 **Skipped (Flutter)** | **596** | Contains `libflutter.so` / `flutter_assets` |
 | 🛡️ **Skipped (PairIP High)** | **209** | Contains `com.pairip.VMRunner` / `libpairipcore.so` |
 | ❓ [**Not Found**](./NotFoundApp.md) | **368** | See full list in [`NotFoundApp.md`](./NotFoundApp.md) |
