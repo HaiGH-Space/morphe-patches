@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.7.0** (`main`) · **18 patches** across **9 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.8.0-dev.2** (`dev`) · **20 patches** across **10 apps** · back to [README](README.md)
 
 ---
 
@@ -44,6 +44,17 @@
 | Patch | Details |
 |---|---|
 | **Unlock Locus Map Gold** | Unlocks Locus Map Gold features without requiring an active subscription. Note: Google Sign-In is unavailable, but you can still sign in using email. |
+
+---
+
+## MAPS.ME (com.mapswithme.maps.pro)
+
+**Supported versions:** `v18.0.72060-googleRelease`
+
+| Patch | Details |
+|---|---|
+| **Disable Analytics &amp; Tracking** | Disables Alohalytics, Firebase, and AppAnalytics telemetry event tracking in MAPS.ME. |
+| **MicroG Auth &amp; Play Services Bypass** | Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In. |
 
 ---
 
