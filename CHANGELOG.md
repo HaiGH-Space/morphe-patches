@@ -1,3 +1,9 @@
+## [1.8.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.8.0-dev.1...v1.8.0-dev.2) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* **MAPS.ME:** update target app signature ([fcab2ed](https://github.com/HaiGH-Space/morphe-patches/commit/fcab2ed78552e65666852fa51da1f96a6c21ad9a))
+
 ## [1.8.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.7.0...v1.8.0-dev.1) (2026-12-09)
 
 ### ✨ New Features
