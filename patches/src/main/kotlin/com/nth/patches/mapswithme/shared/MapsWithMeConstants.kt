@@ -11,7 +11,7 @@ object MapsWithMeConstants {
         description = "Since the app already has all paid features unlocked by default, there will be no patch for \"unlocking premium\"; instead, there are minor patches for specific features that were otherwise restricted. If you need a patching for a specific feature, just open an issue on my GitHub repository.",
         apkFileType = ApkFileType.APKM,
         signatures = setOf(
-            "ef08f623c5729fb5f00d2fdc4e8519ca18d866b8beab67d510aaaa8a4f1baf1b"
+            "bb78b8f17484f86ae008962f1e4a3560f5c43924b3cb088d5793a0cfce08eced"
         ),
         targets = listOf(
             AppTarget(
