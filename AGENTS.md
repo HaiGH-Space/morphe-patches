@@ -66,9 +66,32 @@ Instructions and repository conventions for AI coding agents working in `HaiGH-S
    - Common patches that apply across multiple target applications (such as PairIP license removal or MicroG Play Services support) reside in `shared/misc/<feature>/` (e.g. `shared/misc/pairip/`, `shared/misc/microg/`).
    - Shared patches list supported apps via `compatibleWith(COMPATIBILITY_APP1, COMPATIBILITY_APP2, ...)` rather than duplicating identical patch files in each app's package.
    - When an app requires custom fingerprints or parameters (e.g., `MicroGAppConfig` in `MICROG_APP_CONFIGS`), support per-app configuration/overrides keyed by package name rather than duplicating the shared patch.
-7. **Use Morphe Built-in Utilities**:
-   - **Patches (`morphe-patches-library`)**: Prefer `app.morphe.util.*` (`BytecodeUtils`, `ResourceUtils`, `CertificateUtils`, `MemoryUtils`) and reusable patches in `app.morphe.patches.all.misc.*` (`crashLogPatch`, `spoofSignaturePatch`, `replaceStringPatch`, `resourceMappingPatch`, etc.) over custom boilerplate.
-   - **Extensions (`morphe-extensions-library`)**: Use `app.morphe.extension.shared.Logger` (`printDebug(() -> ...)`, `printInfo(...)`, `printException(() -> ..., ex)`), `Utils.getContext()`, `ResourceUtils`, and `BaseSettings` instead of `android.util.Log` or custom helpers.
+7. **Use Morphe Built-in Utilities**: Always prefer built-in utilities over writing custom logging, boilerplate helpers, or duplicating common patches.
+   - **Patches (`morphe-patches-library` — `app.morphe.*`)**:
+     - **Utilities (`app.morphe.util.*`)**:
+       - `BytecodeUtils`: Smali bytecode manipulation, instruction replacement/insertion, method definition helpers.
+       - `ResourceUtils`: ARSC & XML resource helpers, decoding/encoding utilities.
+       - `CertificateUtils`: Signature verification and certificate spoofing utilities.
+       - `MemoryUtils`: Heap and memory analysis helpers during patching.
+     - **Reusable Patches (`app.morphe.patches.all.misc.*`)**:
+       - `sharedExtensionPatch`: Injects shared `.mpe` extension modules and sets up `activityOnCreateExtensionHook` (`Utils.setContext()`).
+       - `resourceMappingPatch`: Dynamic ARSC resource ID mapping and updating.
+       - `replaceStringPatch`: Cross-DEX string constant replacements.
+       - `spoofSignaturePatch`: Signature verification bypass via certificate hash spoofing.
+       - `crashLogPatch`: Unhandled crash interception and logging to logcat/file.
+       - `changePackageInstallerPatch`: Installer spoofing (e.g., Play Store `com.android.vending`).
+       - `removeLinkVerificationPatch`: Bypasses Android App Links domain verification.
+       - `gmsCorePackageQueriesPatch`: Adds package visibility queries for MicroG / GMS Core.
+       - `hermesPatch` & `hexPatchBuilder`: React Native Hermes engine & low-level hex/opcode instruction transformers.
+   - **Extensions (`morphe-extensions-library` — `app.morphe.extension.shared.*`)**:
+     - **Context & Lifecycle (`Utils`)**: `Utils.getContext()`, `Utils.setContext()`, thread/UI helpers.
+     - **Logging (`Logger`)**: Always use `Logger.printDebug(() -> ...)`, `Logger.printInfo(...)`, `Logger.printException(() -> ..., ex)` instead of `android.util.Log` or `System.out`.
+     - **Runtime Resources (`ResourceUtils` & `ResourceType`)**: Dynamic runtime resource ID lookups (`ResourceUtils.getIdentifier(...)`).
+     - **Localization (`StringRef`)**: Dynamic localized string resolution for extension UI.
+     - **Trie Search (`TrieSearch`, `StringTrieSearch`, `ByteTrieSearch`)**: Fast pattern matching for runtime string/byte filtering.
+     - **Settings & Preferences (`settings.*`)**:
+       - `BaseSettings`: Thread-safe preference storage & management framework.
+       - Typed settings: `BooleanSetting`, `StringSetting`, `IntegerSetting`, `LongSetting`, `FloatSetting`, `EnumSetting`, `SharedPrefCategory`.
 
 ## Git & Release Workflow
 
