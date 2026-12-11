@@ -1,3 +1,9 @@
+## [1.9.0](https://github.com/HaiGH-Space/morphe-patches/compare/v1.8.0...v1.9.0) (2026-12-11)
+
+### ✨ New Features
+
+* **Niagara Launcher:** Add Niagara Launcher Pro unlock ([06f0163](https://github.com/HaiGH-Space/morphe-patches/commit/06f0163cef97859ed4b0cbfca09a9e0cf3697a96))
+
 ## [1.8.0](https://github.com/HaiGH-Space/morphe-patches/compare/v1.7.0...v1.8.0) (2026-12-10)
 
 ### ✨ New Features

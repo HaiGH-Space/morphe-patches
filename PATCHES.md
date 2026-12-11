@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.8.0** (`main`) · **20 patches** across **10 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.9.0** (`main`) · **21 patches** across **11 apps** · back to [README](README.md)
 
 ---
 
@@ -55,6 +55,16 @@
 |---|---|
 | **Disable Analytics &amp; Tracking** | Disables Alohalytics, Firebase, and AppAnalytics telemetry event tracking in MAPS.ME. |
 | **MicroG Auth &amp; Play Services Bypass** | Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In. |
+
+---
+
+## Niagara Launcher (bitpit.launcher)
+
+**Supported versions:** `1.16.41`
+
+| Patch | Details |
+|---|---|
+| **Unlock Pro** | Unlocks Niagara Launcher Pro features and premium options by forcing JWT session Pro claims to active. |
 
 ---
 
