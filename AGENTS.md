@@ -59,8 +59,8 @@ Instructions and repository conventions for AI coding agents working in `HaiGH-S
    - App compatibility definitions reside in `<appName>/shared/` (e.g., `NovaConstants.kt`).
 5. **Anti-Hardcoding Guardrail (Fingerprints & Reflection)**:
    - **No Hardcoded Obfuscated Symbols**: Never hardcode obfuscated class names (`a.b.c`), method names, or field names in patches, fingerprints, or extensions.
-   - **Dynamic Fingerprints**: Match target bytecode dynamically using `dex_descriptor`, string constants, access flags, and opcode position filters (`MatchBeforeWithin`, `MatchAfterLast`).
-   - **Dynamic Patch References**: Use `fingerprint.result?.classDef` and `fingerprint.result?.method` inside `patch { ... }` blocks to resolve target classes and methods dynamically.
+   - **Dynamic Fingerprints**: Match target bytecode dynamically using `dex_descriptor`, string constants, `isStatic` (prefer over `accessFlags`, which is fragile under R8/ProGuard), and opcode position filters (`MatchBeforeWithin`, `MatchAfterLast`).
+   - **Dynamic Patch References**: Use `fingerprint.originalClassDef` / `fingerprint.originalMethod` (read-only) or `fingerprint.classDef` / `fingerprint.method` (mutable) inside `patch { ... }` blocks to resolve target classes and methods dynamically.
    - **Reflection in Extensions**: When Extension code in `extensions/` invokes obfuscated target app methods, accesses fields, or instantiates target classes, use Java/Kotlin Reflection (`Class.forName`, `getDeclaredMethod`, `getDeclaredField`) or dynamic parameter passing from patch hooks to withstand app updates.
 6. **Cross-App Shared Patches (`shared/misc/`)**:
    - Common patches that apply across multiple target applications (such as PairIP license removal or MicroG Play Services support) reside in `shared/misc/<feature>/` (e.g. `shared/misc/pairip/`, `shared/misc/microg/`).
