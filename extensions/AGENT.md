@@ -132,6 +132,9 @@ Once patched, classes under `app.morphe.extension.*` execute inside the target A
    - Wrap reflection calls in proper try-catch blocks (`ReflectiveOperationException`) to fail gracefully or log errors if target signatures shift in future app versions.
 5. **Java Compatibility:**
    - Write extension code in clean Java (or Kotlin if configured in the module) compatible with Android's D8 desugaring pipeline and the target app's `minSdk`.
+6. **Use `morphe-extensions-library` Utilities:**
+   - **Logging**: Always use `app.morphe.extension.shared.Logger` (`printDebug(() -> ...)`, `printInfo(...)`, `printException(() -> ..., ex)`) instead of `android.util.Log` or `System.out`.
+   - **Context, Resources & Settings**: Use `Utils.getContext()`, `ResourceUtils` / `ResourceType`, `StringRef`, `TrieSearch`, and `settings.*` (`BaseSettings`, `BooleanSetting`, `StringSetting`, etc.).
 
 ---
 

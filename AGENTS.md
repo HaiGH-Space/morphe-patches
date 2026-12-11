@@ -66,6 +66,9 @@ Instructions and repository conventions for AI coding agents working in `HaiGH-S
    - Common patches that apply across multiple target applications (such as PairIP license removal or MicroG Play Services support) reside in `shared/misc/<feature>/` (e.g. `shared/misc/pairip/`, `shared/misc/microg/`).
    - Shared patches list supported apps via `compatibleWith(COMPATIBILITY_APP1, COMPATIBILITY_APP2, ...)` rather than duplicating identical patch files in each app's package.
    - When an app requires custom fingerprints or parameters (e.g., `MicroGAppConfig` in `MICROG_APP_CONFIGS`), support per-app configuration/overrides keyed by package name rather than duplicating the shared patch.
+7. **Use Morphe Built-in Utilities**:
+   - **Patches (`morphe-patches-library`)**: Prefer `app.morphe.util.*` (`BytecodeUtils`, `ResourceUtils`, `CertificateUtils`, `MemoryUtils`) and reusable patches in `app.morphe.patches.all.misc.*` (`crashLogPatch`, `spoofSignaturePatch`, `replaceStringPatch`, `resourceMappingPatch`, etc.) over custom boilerplate.
+   - **Extensions (`morphe-extensions-library`)**: Use `app.morphe.extension.shared.Logger` (`printDebug(() -> ...)`, `printInfo(...)`, `printException(() -> ..., ex)`), `Utils.getContext()`, `ResourceUtils`, and `BaseSettings` instead of `android.util.Log` or custom helpers.
 
 ## Git & Release Workflow
 
