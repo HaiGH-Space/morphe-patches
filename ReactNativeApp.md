@@ -1,11 +1,11 @@
 # ⚛️ React Native Apps
 
-> **Last Updated:** `2026-12-12 09:50:22 UTC` | **Back to Main Report:** [`README.md`](./README.md)
+> **Last Updated:** `2026-12-12 13:43:34 UTC` | **Back to Main Report:** [`README.md`](./README.md)
 
-These **40** clean apps use React Native (`index.android.bundle`, `libreactnativejni.so`, `libhermes.so`, or `com/facebook/react/`).
+These **41** clean apps use React Native (`index.android.bundle`, `libreactnativejni.so`, `libhermes.so`, or `com/facebook/react/`).
 
 <details open>
-<summary><strong>⚛️ React Native Apps (40 apps - Sorted by Votes)</strong></summary>
+<summary><strong>⚛️ React Native Apps (41 apps - Sorted by Votes)</strong></summary>
 
 | # | Icon | Votes | App Name | Package Name | Source | Quick Links |
 | :---: | :---: | :---: | :--- | :--- | :---: | :---: |
@@ -49,5 +49,6 @@ These **40** clean apps use React Native (`index.android.bundle`, `libreactnativ
 | 38 | <img src="https://play-lh.googleusercontent.com/00WqWyq6YrtWe_WAC5PN3yEYHMh0V1baCnMS9CVO0uGwid2X9jf7YnMce2avWSTOfR0YxgtQUvaBkw3sdX7qAfo=s128-rw" width="32" height="32" alt=""> | **1** | Musora: The Music Lessons App | `com.​drumeo` | APKPure_XAPK | [Play Store](https://play.google.com/store/apps/details?id=com.drumeo) • [Download XAPK](https://d.apkpure.net/b/XAPK/com.drumeo?version=latest) |
 | 39 | <img src="https://play-lh.googleusercontent.com/1NktNgA6C5ghp39v_vlHz_P1niuK3MTA0W5fVX0LoqsdUavVre6LkwligdFlcMd1OsN6qX-zWciBexAvY3myLaI=s128-rw" width="32" height="32" alt=""> | **1** | Lucky Defense | `com.​percent.​aos.​luckydefense` | APKPure_XAPK | [Play Store](https://play.google.com/store/apps/details?id=com.percent.aos.luckydefense) • [Download XAPK](https://d.apkpure.net/b/XAPK/com.percent.aos.luckydefense?version=latest) |
 | 40 | <img src="https://play-lh.googleusercontent.com/TUSGtrKIFvfon1tUBcz5fXgHGfCWNaHa7jZ4iJE_R0aCQFQFdjBuYAq621xB4W3wvBfYvdBJ9fFyMoPSDkUItA=s128-rw" width="32" height="32" alt=""> | **1** | Tappytoon Manhwa & Novels | `com.​contentsfirst.​tappytoon` | APKPure_XAPK | [Play Store](https://play.google.com/store/apps/details?id=com.contentsfirst.tappytoon) • [Download XAPK](https://d.apkpure.net/b/XAPK/com.contentsfirst.tappytoon?version=latest) |
+| 41 | <img src="https://play-lh.googleusercontent.com/aBMavGu88xqbbRAWVdff4BOTsfn2AfjGhadjheRthaq5u1MJdCjCp172j44fN37-pBXTI24kxNe9dFS6V6Eir4Y=s128-rw" width="32" height="32" alt=""> | **1** | KwaiCut - Video Editor | `com.​kwai.​editor` | APKPure_XAPK | [Play Store](https://play.google.com/store/apps/details?id=com.kwai.editor) • [Download XAPK](https://d.apkpure.net/b/XAPK/com.kwai.editor?version=latest) |
 
 </details>
