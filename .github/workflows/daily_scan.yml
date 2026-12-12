@@ -28,10 +28,10 @@ jobs:
       - name: Fetch API, Scan APKs & Generate README
         run: python scan_ram_only.py
 
-      - name: Commit and push report.csv & README.md
+      - name: Commit and push report.csv, README.md & docs/
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add report.csv *.md
-          git diff --quiet && git diff --staged --quiet || git commit -m "chore: update scan report and markdown reports ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          git add report.csv README.md docs/
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: update scan report and dashboard ($(date -u +'%Y-%m-%d %H:%M UTC'))"
           git push

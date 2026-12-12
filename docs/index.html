@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morphe Patches — APK Scanner Dashboard</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-icon">📱</span>
+        <div>
+          <h1>Morphe Patches Scanner</h1>
+          <p class="subtitle" id="last-updated">Loading latest scan...</p>
+        </div>
+      </div>
+      <nav class="view-switcher" aria-label="Dashboard Views">
+        <button class="nav-btn active" data-view="explorer">Explorer</button>
+        <button class="nav-btn" data-view="history">Trends &amp; History</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Summary Cards -->
+    <section class="stats-grid" id="stats-grid" aria-label="Summary Statistics"></section>
+
+    <!-- Explorer View -->
+    <section id="view-explorer" class="view active">
+      <div class="controls-bar">
+        <div class="filter-tabs" id="filter-tabs" role="tablist"></div>
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search by app name or package..."
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <div class="table-meta">
+        <span id="results-count">0 apps</span>
+        <div class="pagination" id="pagination"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="apps-table">
+          <thead>
+            <tr>
+              <th class="col-rank">#</th>
+              <th class="col-icon">Icon</th>
+              <th class="col-votes sortable active-sort" data-sort="votes">
+                Votes <span class="sort-indicator">▼</span>
+              </th>
+              <th class="col-name sortable" data-sort="name">
+                App Name <span class="sort-indicator"></span>
+              </th>
+              <th class="col-pkg">Package Name</th>
+              <th class="col-status sortable" data-sort="status">
+                Status <span class="sort-indicator"></span>
+              </th>
+              <th class="col-source sortable" data-sort="source">
+                Source <span class="sort-indicator"></span>
+              </th>
+              <th class="col-links">Links</th>
+            </tr>
+          </thead>
+          <tbody id="apps-tbody">
+            <tr><td colspan="8" class="empty-state">Loading apps...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- History & Trends View -->
+    <section id="view-history" class="view">
+      <div class="card chart-card">
+        <div class="card-header">
+          <h2>Historical Trends</h2>
+          <span class="muted" id="history-range"></span>
+        </div>
+        <div class="chart-container">
+          <canvas id="trends-chart"></canvas>
+        </div>
+      </div>
+
+      <div class="card changelog-card">
+        <div class="card-header">
+          <h2>Daily Changelog</h2>
+          <div class="date-selector-wrap">
+            <label for="date-selector">Run Date:</label>
+            <select id="date-selector"></select>
+          </div>
+        </div>
+        <div id="changelog-content" class="changelog-grid">
+          <p class="empty-state">Loading history...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+

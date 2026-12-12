@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from curl_cffi import requests
 import sys
+from export_dashboard_data import export_dashboard_data
 
 API_URL = "https://morphe-patches.software/api/requests"
 REPORT_CSV = "report.csv"
@@ -505,8 +506,9 @@ def main():
         for future in as_completed(futures):
             future.result()
 
-    # 4. Xuất lại README.md và NotFoundApp.md từ dữ liệu đã đồng bộ
+    # 4. Xuất lại README.md và dữ liệu dashboard (docs/apps.json, docs/history.json)
     generate_markdown_reports()
+    export_dashboard_data(REPORT_CSV, "docs")
     print("=== SCAN & SYNC COMPLETED ===", flush=True)
 
 if __name__ == "__main__":
