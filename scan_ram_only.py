@@ -378,7 +378,7 @@ def generate_markdown_reports():
 
     # 3. Generate concise main README.md
     md_lines = [
-        "# 📱 APK Flutter & PairIP Scanner Report",
+        "# 📱 APK Flutter & PairIP Scanner Report [web](https://haigh-space.github.io/morphe-patches/)",
         "",
         f"> **Last Updated:** `{now_str}`  ",
         f"> **Data Source:** `morphe-patches.software` | **Full CSV:** [`report.csv`](./report.csv)",
