@@ -39,6 +39,11 @@
       .replace(/"/g, "&quot;");
   }
 
+  function formatDate(isoStr) {
+    if (!isoStr) return "-";
+    return escapeHtml(isoStr.replace("T", " ").replace(/Z$/, "").slice(0, 16));
+  }
+
   function statusBadge(app) {
     const s = app.status;
     let html = "";
@@ -121,7 +126,12 @@
     const dir = sortDir === "asc" ? 1 : -1;
     filtered.sort((a, b) => {
       if (sortField === "votes") {
-        return (a.votes - b.votes) * dir || a.name.localeCompare(b.name);
+        return (a.votes - b.votes) * dir || (a.name || "").localeCompare(b.name || "");
+      }
+      if (sortField === "created") {
+        const va = a.created || "";
+        const vb = b.created || "";
+        return va.localeCompare(vb) * dir || ((b.votes || 0) - (a.votes || 0));
       }
       const va = String(a[sortField] || "").toLowerCase();
       const vb = String(b[sortField] || "").toLowerCase();
@@ -147,7 +157,7 @@
     `;
 
     if (!pageItems.length) {
-      els.tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No matching apps found.</td></tr>';
+      els.tbody.innerHTML = '<tr><td colspan="9" class="empty-state">No matching apps found.</td></tr>';
       return;
     }
 
@@ -181,6 +191,7 @@
           </td>
           <td>${statusBadge(app)}</td>
           <td><span class="muted">${escapeHtml(app.source || "-")}</span></td>
+          <td class="time-cell"><span class="muted">${formatDate(app.created)}</span></td>
           <td class="links-cell">
             <a href="${playUrl}" target="_blank" rel="noopener">Play Store</a> •
             <a href="${dlUrl}" target="_blank" rel="noopener">${dlLabel}</a>
@@ -315,6 +326,19 @@
     renderChangelog(defaultDate);
   }
 
+  function updateSortUI() {
+    document.querySelectorAll(".apps-table th.sortable").forEach((h) => {
+      const field = h.dataset.sort;
+      if (field === sortField) {
+        h.classList.add("active-sort");
+        h.querySelector(".sort-indicator").textContent = sortDir === "desc" ? "▼" : "▲";
+      } else {
+        h.classList.remove("active-sort");
+        h.querySelector(".sort-indicator").textContent = "";
+      }
+    });
+  }
+
   // Event Listeners
   document.querySelectorAll(".nav-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -351,14 +375,9 @@
         sortDir = sortDir === "desc" ? "asc" : "desc";
       } else {
         sortField = field;
-        sortDir = field === "votes" ? "desc" : "asc";
+        sortDir = (field === "votes" || field === "created") ? "desc" : "asc";
       }
-      document.querySelectorAll(".apps-table th.sortable").forEach((h) => {
-        h.classList.remove("active-sort");
-        h.querySelector(".sort-indicator").textContent = "";
-      });
-      th.classList.add("active-sort");
-      th.querySelector(".sort-indicator").textContent = sortDir === "desc" ? "▼" : "▲";
+      updateSortUI();
       currentPage = 1;
       renderTable();
     });
@@ -407,6 +426,7 @@
 
       renderStats(appsJson.summary);
       renderFilterTabs();
+      updateSortUI();
       renderTable();
 
       if (histRes && histRes.ok) {
@@ -414,7 +434,7 @@
         initHistoryUI();
       }
     } catch (err) {
-      els.tbody.innerHTML = `<tr><td colspan="8" class="empty-state">Error loading dashboard data: ${escapeHtml(err.message)}</td></tr>`;
+      els.tbody.innerHTML = `<tr><td colspan="9" class="empty-state">Error loading dashboard data: ${escapeHtml(err.message)}</td></tr>`;
     }
   }
 

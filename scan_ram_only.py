@@ -53,7 +53,7 @@ def load_processed_packages():
 
 def log_to_csv(data):
     file_exists = os.path.exists(REPORT_CSV)
-    fieldnames = ["id", "pkg", "name", "icon", "votes", "status", "is_flutter", "is_react_native", "pairip_level", "source"]
+    fieldnames = ["id", "pkg", "name", "icon", "votes", "created", "status", "is_flutter", "is_react_native", "pairip_level", "source"]
     with csv_lock:
         with open(REPORT_CSV, mode="a", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=fieldnames)
@@ -218,8 +218,9 @@ def process_single_item(item):
         icon = fetch_play_store_icon(pkg)
     req_id = item.get("id", "")
     votes = item.get("votes", 0)
+    created = item.get("created", "")
 
-    row_data = {"id": req_id, "pkg": pkg, "name": name, "icon": icon, "votes": votes, "status": "", "is_flutter": "", "is_react_native": "", "pairip_level": "", "source": ""}
+    row_data = {"id": req_id, "pkg": pkg, "name": name, "icon": icon, "votes": votes, "created": created, "status": "", "is_flutter": "", "is_react_native": "", "pairip_level": "", "source": ""}
 
     if "flutter" in pkg.lower():
         row_data.update({"is_flutter": True, "pairip_level": "NONE", "status": "SKIPPED (PkgName_Flutter)", "source": "Filter"})
@@ -451,7 +452,7 @@ def load_existing_cache():
 
 def rewrite_synced_csv(synced_rows):
     """Ghi đè lại toàn bộ report.csv chỉ giữ các app còn open và cập nhật votes mới nhất"""
-    fieldnames = ["id", "pkg", "name", "icon", "votes", "status", "is_flutter", "is_react_native", "pairip_level", "source"]
+    fieldnames = ["id", "pkg", "name", "icon", "votes", "created", "status", "is_flutter", "is_react_native", "pairip_level", "source"]
     with csv_lock:
         with open(REPORT_CSV, mode="w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=fieldnames)
@@ -484,6 +485,7 @@ def main():
             old_row["votes"] = fresh_item.get("votes", old_row.get("votes", 0))
             old_row["name"] = fresh_item.get("name", old_row.get("name", ""))
             old_row["icon"] = (fresh_item.get("icon") or old_row.get("icon") or "").strip()
+            old_row["created"] = fresh_item.get("created", old_row.get("created", ""))
             synced_rows.append(old_row)
         else:
             # App đã có doneAt hoặc đã được phân loại category -> loại bỏ!

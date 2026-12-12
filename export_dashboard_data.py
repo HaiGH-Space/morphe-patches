@@ -1,6 +1,7 @@
 import csv
 import json
 import os
+import urllib.request
 from datetime import datetime, timezone
 
 
@@ -15,22 +16,70 @@ def _parse_int(val, default=0):
         return default
 
 
+def _parse_created(val):
+    if not val:
+        return ""
+    val_str = str(val).strip()
+    if not val_str:
+        return ""
+    if "T" in val_str:
+        return val_str
+    try:
+        ts = float(val_str)
+        if ts <= 0:
+            return ""
+        if ts > 1e11:
+            ts = ts / 1000.0
+        dt = datetime.fromtimestamp(ts, tz=timezone.utc)
+        return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    except (ValueError, TypeError, OverflowError):
+        return val_str
+
+
+def fetch_created_map_from_api():
+    url = "https://morphe-patches.software/api/requests"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            requests_list = data.get("requests", [])
+            return {item.get("pkg").strip(): item.get("created") for item in requests_list if item.get("pkg") and item.get("created")}
+    except Exception as e:
+        print(f"[-] Could not fetch created from API: {e}")
+        return {}
+
+
 def load_apps_from_csv(csv_path="report.csv"):
     """Read report.csv and return normalized app records sorted by votes descending."""
     if not os.path.exists(csv_path):
         return []
 
+    created_map = fetch_created_map_from_api()
+
     apps = []
+    updated_rows = []
+    fieldnames = []
+
     with open(csv_path, mode="r", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
+        reader = csv.DictReader(f)
+        fieldnames = reader.fieldnames or []
+        if "created" not in fieldnames:
+            fieldnames.append("created")
+        for row in reader:
             pkg = (row.get("pkg") or "").strip()
             if not pkg:
                 continue
+            created_val = (row.get("created") or "").strip()
+            if not created_val and pkg in created_map:
+                created_val = created_map[pkg]
+                row["created"] = created_val
+
             apps.append({
                 "id": (row.get("id") or "").strip(),
                 "pkg": pkg,
                 "name": (row.get("name") or "").strip(),
                 "votes": _parse_int(row.get("votes"), 0),
+                "created": _parse_created(created_val),
                 "is_flutter": _parse_bool(row.get("is_flutter")),
                 "is_react_native": _parse_bool(row.get("is_react_native")),
                 "pairip_level": (row.get("pairip_level") or "NONE").strip(),
@@ -38,6 +87,15 @@ def load_apps_from_csv(csv_path="report.csv"):
                 "source": (row.get("source") or "").strip(),
                 "icon": (row.get("icon") or "").strip(),
             })
+            updated_rows.append(row)
+
+    try:
+        with open(csv_path, mode="w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(updated_rows)
+    except Exception:
+        pass
 
     apps.sort(key=lambda x: (-x["votes"], x["name"].lower()))
     return apps

@@ -349,6 +349,11 @@ body {
 .badge-not-found { background: rgba(139, 148, 158, 0.18); color: var(--muted); }
 .badge-rn { background: rgba(57, 197, 207, 0.16); color: var(--cyan); margin-left: 4px; }
 
+.time-cell {
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+
 .links-cell {
   white-space: nowrap;
 }
