@@ -41,7 +41,16 @@
 
   function formatDate(isoStr) {
     if (!isoStr) return "-";
-    return escapeHtml(isoStr.replace("T", " ").replace(/Z$/, "").slice(0, 16));
+    const d = new Date(isoStr);
+    if (isNaN(d.getTime())) {
+      return escapeHtml(isoStr.replace("T", " ").replace(/Z$/, "").slice(0, 16));
+    }
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    const hours = String(d.getHours()).padStart(2, "0");
+    const minutes = String(d.getMinutes()).padStart(2, "0");
+    return `${year}-${month}-${day} ${hours}:${minutes}`;
   }
 
   function statusBadge(app) {
@@ -191,7 +200,7 @@
           </td>
           <td>${statusBadge(app)}</td>
           <td><span class="muted">${escapeHtml(app.source || "-")}</span></td>
-          <td class="time-cell"><span class="muted">${formatDate(app.created)}</span></td>
+          <td class="time-cell" title="UTC: ${escapeHtml(app.created || '-')}"><span class="muted">${formatDate(app.created)}</span></td>
           <td class="links-cell">
             <a href="${playUrl}" target="_blank" rel="noopener">Play Store</a> •
             <a href="${dlUrl}" target="_blank" rel="noopener">${dlLabel}</a>
@@ -421,7 +430,7 @@
       allApps = appsJson.apps || [];
 
       els.lastUpdated.textContent = appsJson.updated_at
-        ? `Last updated: ${appsJson.updated_at.replace("T", " ").replace("Z", " UTC")}`
+        ? `Last updated: ${formatDate(appsJson.updated_at)}`
         : "Loaded";
 
       renderStats(appsJson.summary);
