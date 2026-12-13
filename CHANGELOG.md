@@ -1,3 +1,9 @@
+## [1.11.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.10.0...v1.11.0-dev.1) (2026-12-13)
+
+### ✨ New Features
+
+* **Video Converter:** Unlock Pro and login Google support ([ab8cef1](https://github.com/HaiGH-Space/morphe-patches/commit/ab8cef18edb20765d47182c494887ba8da295c50))
+
 ## [1.10.0](https://github.com/HaiGH-Space/morphe-patches/compare/v1.9.0...v1.10.0) (2026-12-12)
 
 ### ✨ New Features

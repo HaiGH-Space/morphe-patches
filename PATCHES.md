@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.10.0** (`main`) · **24 patches** across **12 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.11.0-dev.1** (`dev`) · **26 patches** across **13 apps** · back to [README](README.md)
 
 ---
 
@@ -144,6 +144,19 @@
 |---|---|
 | **Remove PairIP Protection** | Removes Google PairIP license verification checks and prevents startup paywall/error triggers. |
 | **Unlock Premium** | Unlocks VIP/Premium features, Manga mode, screen translation, removes ads, hides VIP icons, and purchase dialogs. |
+
+---
+
+## Video Converter (com.inverseai.video_converter)
+
+<img src="https://publicmetadata.co.uk/com.inverseai.video_converter" width="48" height="48" alt="">
+
+**Supported versions:** `20.19.0`
+
+| Patch | Details |
+|---|---|
+| **MicroG Auth &amp; Play Services Bypass** | Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In. |
+| **Unlock Pro** | Unlocks Pro / Premium features and removes restrictions in Video Converter. |
 
 ---
 

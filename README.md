@@ -28,7 +28,7 @@
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.10.0](https://github.com/HaiGH-Space/morphe-patches/releases/tag/v1.10.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**24 patches** across **12 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.11.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/releases/tag/v1.11.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**26 patches** across **13 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 <table>
   <thead>
@@ -120,6 +120,13 @@
   </tr>
   <tr>
     <td>12</td>
+    <td><img src="https://publicmetadata.co.uk/com.inverseai.video_converter" width="24" height="24" alt="">&nbsp;<a href="PATCHES.md#video-converter-cominverseaivideo_converter"><strong>Video&nbsp;Converter</strong></a></td>
+    <td>2</td>
+    <td><code>20.19.0</code></td>
+    <td><a href="https://play.google.com/store/apps/details?id=com.inverseai.video_converter"><code>com.inverseai.video_converter</code></a></td>
+  </tr>
+  <tr>
+    <td>13</td>
     <td><img src="https://publicmetadata.co.uk/cn.wps.moffice_eng" width="24" height="24" alt="">&nbsp;<a href="PATCHES.md#wps-office-cnwpsmoffice_eng"><strong>WPS&nbsp;Office</strong></a></td>
     <td>2</td>
     <td><code>26.11.2</code></td>
