@@ -1,3 +1,10 @@
+## [1.11.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.11.0-dev.1...v1.11.0-dev.2) (2026-12-13)
+
+### ✨ New Features
+
+* **Gaminik:** Add ad-blocking, coins, limits, and local OCR patches (test version) ([2c4fec8](https://github.com/HaiGH-Space/morphe-patches/commit/2c4fec85cd28a808346ca13309b4aa01c0e405cc))
+* **Gaminik:** Unlock unlimited translate offline, some features is not work (need improvement) ([fbc407c](https://github.com/HaiGH-Space/morphe-patches/commit/fbc407c345e21087e391bd2a571c4bca947b3fc7))
+
 ## [1.11.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.10.0...v1.11.0-dev.1) (2026-12-13)
 
 ### ✨ New Features
