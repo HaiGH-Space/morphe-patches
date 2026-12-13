@@ -3,7 +3,7 @@
 [![Web Dashboard](https://img.shields.io/badge/Web_Dashboard-Live-brightgreen?style=for-the-badge&logo=github)](https://haigh-space.github.io/morphe-patches/)
 
 > **Live Dashboard:** [https://haigh-space.github.io/morphe-patches/](https://haigh-space.github.io/morphe-patches/)  
-> **Last Updated:** `2026-12-13 04:20:52 UTC`  
+> **Last Updated:** `2026-12-13 04:33:44 UTC`  
 > **Data Source:** `morphe-patches.software` | **Full CSV:** [`report.csv`](./report.csv)
 
 Automated scanner for analyzing Morphe open requests to detect **Flutter**, **React Native**, and **PairIP** protection levels in Android APKs.
