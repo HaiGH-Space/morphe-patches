@@ -383,11 +383,55 @@ body {
   align-items: center;
   margin-bottom: 14px;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
 
 .card-header h2 {
   font-size: 1.05rem;
+}
+
+.changelog-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.changelog-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.diff-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.diff-pill-added {
+  background: rgba(63, 185, 80, 0.15);
+  color: var(--green);
+}
+
+.diff-pill-removed {
+  background: rgba(248, 81, 73, 0.15);
+  color: var(--red);
+}
+
+.diff-pill-movers {
+  background: rgba(88, 166, 255, 0.15);
+  color: var(--accent);
+}
+
+.diff-pill-status {
+  background: rgba(163, 113, 247, 0.15);
+  color: var(--purple);
 }
 
 .muted {
@@ -404,63 +448,166 @@ body {
 .date-selector-wrap {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-.date-selector-wrap select {
+.select-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.select-group select,
+.changelog-search-wrap input {
   background: var(--bg);
   color: var(--text);
   border: 1px solid var(--border);
-  padding: 6px 10px;
+  padding: 5px 9px;
   border-radius: 6px;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
+}
+
+.select-group select:focus,
+.changelog-search-wrap input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.changelog-search-wrap input {
+  width: 140px;
 }
 
 .changelog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
 }
 
 .diff-box {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
 }
 
 .diff-box h3 {
-  font-size: 0.9rem;
-  margin-bottom: 10px;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+.diff-box-count {
+  font-size: 0.75rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
 }
 
 .diff-list {
   list-style: none;
-  max-height: 280px;
+  max-height: 190px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.diff-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.diff-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.diff-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+.diff-list::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
 }
 
 .diff-item {
-  font-size: 0.82rem;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 8px;
+  transition: background 0.12s;
 }
 
-.diff-item:last-child {
-  border-bottom: none;
+.diff-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border);
 }
 
-.delta-pos { color: var(--green); font-weight: 600; }
-.delta-neg { color: var(--red); font-weight: 600; }
+.diff-item-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.diff-item-name {
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.diff-item-sub {
+  font-size: 0.74rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.delta-pos {
+  color: var(--green);
+  background: rgba(63, 185, 80, 0.12);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+.delta-neg {
+  color: var(--red);
+  background: rgba(248, 81, 73, 0.12);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+.diff-empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.78rem;
+  padding: 14px 8px;
+  font-style: italic;
+}
 
 .empty-state {
   text-align: center;

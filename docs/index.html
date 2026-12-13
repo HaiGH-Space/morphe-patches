@@ -93,11 +93,23 @@
       </div>
 
       <div class="card changelog-card">
-        <div class="card-header">
-          <h2>Daily Changelog</h2>
+        <div class="card-header changelog-header">
+          <div class="changelog-title-group">
+            <h2>Daily Changelog</h2>
+            <div id="changelog-summary-pills" class="changelog-pills"></div>
+          </div>
           <div class="date-selector-wrap">
-            <label for="date-selector">Run Date:</label>
-            <select id="date-selector"></select>
+            <div class="select-group">
+              <label for="date-selector">Date:</label>
+              <select id="date-selector"></select>
+            </div>
+            <div class="select-group">
+              <label for="base-date-selector">Compare to:</label>
+              <select id="base-date-selector"></select>
+            </div>
+            <div class="changelog-search-wrap">
+              <input type="search" id="changelog-search" placeholder="Filter changes..." autocomplete="off" />
+            </div>
           </div>
         </div>
         <div id="changelog-content" class="changelog-grid">

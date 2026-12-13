@@ -5,6 +5,7 @@
   let historyData = null;
   let activeFilter = "all";
   let searchQuery = "";
+  let changelogSearchQuery = "";
   let sortField = "votes";
   let sortDir = "desc";
   let currentPage = 1;
@@ -19,6 +20,9 @@
     pagination: document.getElementById("pagination"),
     tbody: document.getElementById("apps-tbody"),
     dateSelector: document.getElementById("date-selector"),
+    baseDateSelector: document.getElementById("base-date-selector"),
+    changelogPills: document.getElementById("changelog-summary-pills"),
+    changelogSearch: document.getElementById("changelog-search"),
     changelogContent: document.getElementById("changelog-content"),
     historyRange: document.getElementById("history-range"),
     toast: document.getElementById("toast"),
@@ -255,67 +259,224 @@
     });
   }
 
-  function renderChangelog(dateStr) {
-    const day = historyData?.days?.[dateStr];
-    if (!day) {
+  function computeDiffFromSnapshots(prevSnap = {}, currSnap = {}) {
+    const added = [];
+    const removed = [];
+    const voteChanges = [];
+    const statusChanges = [];
+
+    for (const [pkg, curr] of Object.entries(currSnap)) {
+      if (!prevSnap[pkg]) {
+        added.push({
+          pkg,
+          name: curr.name || pkg,
+          votes: curr.votes || 0,
+          status: curr.status || "",
+        });
+      } else {
+        const prev = prevSnap[pkg];
+        const oldVotes = Number(prev.votes || 0);
+        const newVotes = Number(curr.votes || 0);
+        if (oldVotes !== newVotes) {
+          voteChanges.push({
+            pkg,
+            name: curr.name || pkg,
+            old_votes: oldVotes,
+            new_votes: newVotes,
+            delta: newVotes - oldVotes,
+          });
+        }
+        const oldStatus = prev.status || "";
+        const newStatus = curr.status || "";
+        const oldPairip = prev.pairip_level || "NONE";
+        const newPairip = curr.pairip_level || "NONE";
+        if (oldStatus !== newStatus || oldPairip !== newPairip) {
+          statusChanges.push({
+            pkg,
+            name: curr.name || pkg,
+            old_status: oldStatus,
+            new_status: newStatus,
+            old_pairip: oldPairip,
+            new_pairip: newPairip,
+          });
+        }
+      }
+    }
+
+    for (const [pkg, prev] of Object.entries(prevSnap)) {
+      if (!currSnap[pkg]) {
+        removed.push({
+          pkg,
+          name: prev.name || pkg,
+          votes: prev.votes || 0,
+          status: prev.status || "",
+        });
+      }
+    }
+
+    added.sort((a, b) => (b.votes || 0) - (a.votes || 0));
+    removed.sort((a, b) => (b.votes || 0) - (a.votes || 0));
+    voteChanges.sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta) || (b.new_votes || 0) - (a.new_votes || 0));
+    statusChanges.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+
+    return {
+      added,
+      removed,
+      vote_changes: voteChanges,
+      status_changes: statusChanges,
+    };
+  }
+
+  function getChangelogDiff(targetDate, baseDate) {
+    if (!historyData) return null;
+    const snapshots = historyData.snapshots || {};
+
+    if (!baseDate || baseDate === "auto") {
+      const day = historyData.days?.[targetDate];
+      if (day && day.diff) {
+        return day.diff;
+      }
+      const dates = Object.keys(historyData.days || {}).sort();
+      const idx = dates.indexOf(targetDate);
+      if (idx > 0) {
+        const prevDate = dates[idx - 1];
+        if (snapshots[prevDate] && snapshots[targetDate]) {
+          return computeDiffFromSnapshots(snapshots[prevDate], snapshots[targetDate]);
+        }
+      }
+      return { added: [], removed: [], vote_changes: [], status_changes: [] };
+    }
+
+    if (snapshots[targetDate] && snapshots[baseDate]) {
+      return computeDiffFromSnapshots(snapshots[baseDate], snapshots[targetDate]);
+    }
+
+    const day = historyData.days?.[targetDate];
+    return day?.diff || { added: [], removed: [], vote_changes: [], status_changes: [] };
+  }
+
+  function renderChangelog() {
+    const targetDate = els.dateSelector?.value;
+    const baseDate = els.baseDateSelector?.value;
+
+    if (!targetDate) {
       els.changelogContent.innerHTML = '<p class="empty-state">No history recorded yet.</p>';
+      if (els.changelogPills) els.changelogPills.innerHTML = "";
       return;
     }
 
-    const diff = day.diff || {};
-    const added = diff.added || [];
-    const removed = diff.removed || [];
-    const voteChanges = diff.vote_changes || [];
-    const statusChanges = diff.status_changes || [];
+    const diff = getChangelogDiff(targetDate, baseDate) || {};
+    let added = diff.added || [];
+    let removed = diff.removed || [];
+    let voteChanges = diff.vote_changes || [];
+    let statusChanges = diff.status_changes || [];
+
+    const q = changelogSearchQuery.trim().toLowerCase();
+    if (q) {
+      const match = (item) =>
+        (item.name || "").toLowerCase().includes(q) ||
+        (item.pkg || "").toLowerCase().includes(q);
+      added = added.filter(match);
+      removed = removed.filter(match);
+      voteChanges = voteChanges.filter(match);
+      statusChanges = statusChanges.filter(match);
+    }
+
+    if (els.changelogPills) {
+      els.changelogPills.innerHTML = `
+        <span class="diff-pill diff-pill-added">➕ ${added.length} Added</span>
+        <span class="diff-pill diff-pill-removed">✅ ${removed.length} Done</span>
+        <span class="diff-pill diff-pill-movers">📈 ${voteChanges.length} Movers</span>
+        <span class="diff-pill diff-pill-status">🔄 ${statusChanges.length} Status</span>
+      `;
+    }
 
     const renderList = (items, emptyMsg, rowFn) => {
-      if (!items.length) return `<p class="muted">${emptyMsg}</p>`;
+      if (!items.length) return `<p class="diff-empty">${emptyMsg}</p>`;
       return `<ul class="diff-list">${items.slice(0, 100).map(rowFn).join("")}</ul>`;
     };
 
     els.changelogContent.innerHTML = `
       <div class="diff-box">
-        <h3><span>➕ Added Apps</span><span class="muted">${added.length}</span></h3>
+        <h3><span>➕ Added Apps</span><span class="diff-box-count">${added.length}</span></h3>
         ${renderList(added, "No new apps added.", (a) => `
           <li class="diff-item">
-            <span><strong>${escapeHtml(a.name || a.pkg)}</strong><br><span class="pkg-code">${escapeHtml(a.pkg)}</span></span>
-            <span class="votes-badge">${a.votes}</span>
+            <div class="diff-item-main">
+              <span class="diff-item-name">${escapeHtml(a.name || a.pkg)}</span>
+              <span class="diff-item-sub">${escapeHtml(a.pkg)}</span>
+            </div>
+            <span class="votes-badge">${Number(a.votes || 0).toLocaleString()}</span>
           </li>`)}
       </div>
+
       <div class="diff-box">
-        <h3><span>✅ Removed / Completed</span><span class="muted">${removed.length}</span></h3>
+        <h3><span>✅ Removed / Done</span><span class="diff-box-count">${removed.length}</span></h3>
         ${renderList(removed, "No apps removed.", (a) => `
           <li class="diff-item">
-            <span><strong>${escapeHtml(a.name || a.pkg)}</strong><br><span class="pkg-code">${escapeHtml(a.pkg)}</span></span>
-            <span class="muted">${escapeHtml(a.status)}</span>
+            <div class="diff-item-main">
+              <span class="diff-item-name">${escapeHtml(a.name || a.pkg)}</span>
+              <span class="diff-item-sub">${escapeHtml(a.pkg)}</span>
+            </div>
+            <span class="muted" style="font-size:0.75rem">${escapeHtml(a.status || "-")}</span>
           </li>`)}
       </div>
+
       <div class="diff-box">
-        <h3><span>📈 Biggest Vote Movers</span><span class="muted">${voteChanges.length}</span></h3>
+        <h3><span>📈 Vote Movers</span><span class="diff-box-count">${voteChanges.length}</span></h3>
         ${renderList(voteChanges, "No vote changes.", (v) => {
           const cls = v.delta > 0 ? "delta-pos" : "delta-neg";
           const sign = v.delta > 0 ? "+" : "";
           return `
           <li class="diff-item">
-            <span><strong>${escapeHtml(v.name || v.pkg)}</strong><br><span class="muted">${v.old_votes} → ${v.new_votes}</span></span>
+            <div class="diff-item-main">
+              <span class="diff-item-name">${escapeHtml(v.name || v.pkg)}</span>
+              <span class="diff-item-sub">${v.old_votes} → ${v.new_votes} votes</span>
+            </div>
             <span class="${cls}">${sign}${v.delta}</span>
           </li>`;
         })}
       </div>
+
       <div class="diff-box">
-        <h3><span>🔄 Status Changes</span><span class="muted">${statusChanges.length}</span></h3>
+        <h3><span>🔄 Status Changes</span><span class="diff-box-count">${statusChanges.length}</span></h3>
         ${renderList(statusChanges, "No status changes.", (s) => `
           <li class="diff-item">
-            <span><strong>${escapeHtml(s.name || s.pkg)}</strong><br><span class="pkg-code">${escapeHtml(s.pkg)}</span></span>
-            <span class="muted">${escapeHtml(s.old_status)} → ${escapeHtml(s.new_status)}</span>
+            <div class="diff-item-main">
+              <span class="diff-item-name">${escapeHtml(s.name || s.pkg)}</span>
+              <span class="diff-item-sub">${escapeHtml(s.pkg)}</span>
+            </div>
+            <span class="muted" style="font-size:0.75rem">${escapeHtml(s.old_status)} → ${escapeHtml(s.new_status)}</span>
           </li>`)}
       </div>
     `;
   }
 
+  function updateBaseDateOptions(selectedTargetDate) {
+    if (!els.baseDateSelector) return;
+    const days = historyData?.days || {};
+    const snapshots = historyData?.snapshots || {};
+    const datesSet = new Set([...Object.keys(days), ...Object.keys(snapshots)]);
+    const dates = Array.from(datesSet).sort().reverse();
+
+    const targetIdx = dates.indexOf(selectedTargetDate);
+    const defaultPrev = targetIdx >= 0 && targetIdx < dates.length - 1 ? dates[targetIdx + 1] : null;
+
+    let html = `<option value="auto">Prev Run${defaultPrev ? ` (${defaultPrev})` : ""}</option>`;
+    dates.forEach((d) => {
+      if (d !== selectedTargetDate) {
+        html += `<option value="${d}">${d}</option>`;
+      }
+    });
+
+    els.baseDateSelector.innerHTML = html;
+  }
+
   function initHistoryUI() {
     const days = historyData?.days || {};
-    const dates = Object.keys(days).sort().reverse();
+    const snapshots = historyData?.snapshots || {};
+    const datesSet = new Set([...Object.keys(days), ...Object.keys(snapshots)]);
+    const dates = Array.from(datesSet).sort().reverse();
+
     if (!dates.length) {
       els.changelogContent.innerHTML = '<p class="empty-state">No history entries yet.</p>';
       return;
@@ -331,8 +492,10 @@
       .map((d) => `<option value="${d}" ${d === defaultDate ? "selected" : ""}>${d}</option>`)
       .join("");
 
+    updateBaseDateOptions(defaultDate);
+
     renderChart(days);
-    renderChangelog(defaultDate);
+    renderChangelog();
   }
 
   function updateSortUI() {
@@ -414,9 +577,25 @@
     }
   });
 
-  els.dateSelector.addEventListener("change", (e) => {
-    renderChangelog(e.target.value);
-  });
+  if (els.dateSelector) {
+    els.dateSelector.addEventListener("change", (e) => {
+      updateBaseDateOptions(e.target.value);
+      renderChangelog();
+    });
+  }
+
+  if (els.baseDateSelector) {
+    els.baseDateSelector.addEventListener("change", () => {
+      renderChangelog();
+    });
+  }
+
+  if (els.changelogSearch) {
+    els.changelogSearch.addEventListener("input", (e) => {
+      changelogSearchQuery = e.target.value;
+      renderChangelog();
+    });
+  }
 
   async function init() {
     try {
@@ -449,4 +628,3 @@
 
   init();
 })();
-

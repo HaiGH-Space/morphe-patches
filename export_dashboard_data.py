@@ -219,7 +219,7 @@ def export_dashboard_data(csv_path="report.csv", docs_dir="docs"):
         json.dump(apps_payload, f, ensure_ascii=False, separators=(",", ":"))
 
     history_path = os.path.join(docs_dir, "history.json")
-    history = {"days": {}, "latest_date": None, "last_snapshot": {}, "prev_snapshot": {}}
+    history = {"days": {}, "latest_date": None, "last_snapshot": {}, "prev_snapshot": {}, "snapshots": {}}
     if os.path.exists(history_path):
         try:
             with open(history_path, mode="r", encoding="utf-8") as f:
@@ -233,23 +233,34 @@ def export_dashboard_data(csv_path="report.csv", docs_dir="docs"):
     latest_date = history.get("latest_date")
     last_snapshot = history.get("last_snapshot") or {}
     prev_snapshot = history.get("prev_snapshot") or {}
+    snapshots = history.get("snapshots") or {}
 
-    if latest_date is None:
-        # First run ever: no previous day to diff against
-        diff = {"added": [], "removed": [], "vote_changes": [], "status_changes": []}
-        new_prev_snapshot = {}
-    elif latest_date == today_str:
-        # Re-run on the same UTC date: diff against prev_snapshot if available
-        diff = compute_diff(prev_snapshot, apps) if prev_snapshot else {
-            "added": [], "removed": [], "vote_changes": [], "status_changes": []
-        }
-        new_prev_snapshot = prev_snapshot
+    curr_snapshot = _make_snapshot(apps)
+
+    # Backfill snapshots map if migrating from older format
+    if not snapshots:
+        if latest_date and last_snapshot:
+            snapshots[latest_date] = last_snapshot
+        prior_dates = sorted([d for d in days.keys() if d != latest_date])
+        if prior_dates and prev_snapshot:
+            snapshots[prior_dates[-1]] = prev_snapshot
+
+    # Determine base snapshot to compute diff against for today's run
+    prior_dates = sorted([d for d in snapshots.keys() if d < today_str])
+    if prior_dates:
+        base_date = prior_dates[-1]
+        base_snapshot = snapshots[base_date]
+    elif last_snapshot and latest_date and latest_date != today_str:
+        base_snapshot = last_snapshot
+    elif prev_snapshot:
+        base_snapshot = prev_snapshot
     else:
-        # New day: diff against previous latest_date's snapshot
-        diff = compute_diff(last_snapshot, apps) if last_snapshot else {
-            "added": [], "removed": [], "vote_changes": [], "status_changes": []
-        }
-        new_prev_snapshot = last_snapshot
+        base_snapshot = {}
+
+    diff = compute_diff(base_snapshot, apps)
+
+    # Save today's snapshot permanently in history
+    snapshots[today_str] = curr_snapshot
 
     days[today_str] = {
         "date": today_str,
@@ -261,8 +272,9 @@ def export_dashboard_data(csv_path="report.csv", docs_dir="docs"):
     history_payload = {
         "latest_date": today_str,
         "days": dict(sorted(days.items())),
-        "last_snapshot": _make_snapshot(apps),
-        "prev_snapshot": new_prev_snapshot,
+        "snapshots": dict(sorted(snapshots.items())),
+        "last_snapshot": curr_snapshot,
+        "prev_snapshot": base_snapshot,
     }
 
     with open(history_path, mode="w", encoding="utf-8") as f:
