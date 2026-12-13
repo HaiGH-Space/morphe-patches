@@ -8,17 +8,14 @@ import threading
 import urllib.request
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from curl_cffi import requests
 import sys
+from datetime import datetime, timezone
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from export_dashboard_data import export_dashboard_data
 
 API_URL = "https://morphe-patches.software/api/requests"
 REPORT_CSV = "report.csv"
 README_FILE = "README.md"
-PURE_CLEAN_FILE = "PureCleanApp.md"
-PAIRIP_LOW_FILE = "PairIPLowApp.md"
-REACT_NATIVE_FILE = "ReactNativeApp.md"
-NOT_FOUND_FILE = "NotFoundApp.md"
 MAX_WORKERS = 10
 MAX_ITEMS_PER_RUN = 500
 
@@ -165,6 +162,7 @@ def check_bytes_in_ram(file_bytes):
     return result
 
 def fetch_apk_bytes(package_name):
+    from curl_cffi import requests
     session = requests.Session(impersonate="chrome")
 
     # 1. Ưu tiên APKPure CDN trước để lấy đúng bản mới nhất (giống bản tải tay)
@@ -199,6 +197,7 @@ def fetch_apk_bytes(package_name):
 
 def fetch_play_store_icon(pkg):
     """Fallback lấy icon URL từ trang Play Store (og:image) nếu API không có."""
+    from curl_cffi import requests
     url = f"https://play.google.com/store/apps/details?id={pkg}"
     try:
         resp = requests.get(url, impersonate="chrome110", timeout=10)
@@ -267,7 +266,7 @@ def process_single_item(item):
     log_to_csv(row_data)
 
 def generate_markdown_reports():
-    """Read report.csv and generate README.md (with PairIP Low section) and NotFoundApp.md"""
+    """Read report.csv and generate concise main README.md pointing to Web Dashboard"""
     if not os.path.exists(REPORT_CSV):
         return
 
@@ -285,128 +284,39 @@ def generate_markdown_reports():
     pairip_high_apps = [r for r in rows if r.get("pairip_level") == "HIGH"]
     not_found_apps = [r for r in rows if r.get("status") == "NOT_FOUND"]
 
-    # Sort all lists by votes descending
-    for lst in (pure_clean_apps, pairip_low_apps, clean_rn_apps, not_found_apps):
-        lst.sort(key=lambda x: int(x["votes"]) if str(x.get("votes", "")).isdigit() else 0, reverse=True)
-
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
-    # 1. Generate NotFoundApp.md
-    nf_lines = [
-        "# ❓ Not Found Apps List",
-        "",
-        f"> **Last Updated:** `{now_str}` | **Back to Main Report:** [`README.md`](./README.md)",
-        "",
-        f"These **{len(not_found_apps)}** apps were not available via automated Aptoide or APKPure CDN endpoints.",
-        "",
-        "<details open>",
-        f"<summary><strong>❓ Not Found Apps ({len(not_found_apps)} apps)</strong></summary>",
-        "",
-        "| # | Icon | Votes | App Name | Package Name | Manual Lookup Links |",
-        "| :---: | :---: | :---: | :--- | :--- | :---: |",
-    ]
-
-    for idx, app in enumerate(not_found_apps, 1):
-        pkg = app.get("pkg", "").strip()
-        pkg_display = pkg.replace(".", ".\u200b")
-        name = app.get("name", "").replace("|", "-").strip()
-        icon = (app.get("icon") or "").strip()
-        icon_cell = f'<img src="{icon}" width="32" height="32" alt="">' if icon else "-"
-        votes = app.get("votes", 0)
-        play_link = f"https://play.google.com/store/apps/details?id={pkg}"
-        apkmirror_link = f"https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s={pkg}"
-        apkpure_search = f"https://apkpure.com/search?q={pkg}"
-        nf_lines.append(
-            f"| {idx} | {icon_cell} | **{votes}** | {name} | `{pkg_display}` | [Play Store]({play_link}) • [APKMirror]({apkmirror_link}) • [APKPure]({apkpure_search}) |"
-        )
-
-    nf_lines.extend(["", "</details>"])
-
-    with open(NOT_FOUND_FILE, mode="w", encoding="utf-8") as f:
-        f.write("\n".join(nf_lines) + "\n")
-
-    # 2. Helper to write app table markdown files
-    def write_app_table_file(filepath, title, subtitle, apps_list):
-        lines = [
-            f"# {title}",
-            "",
-            f"> **Last Updated:** `{now_str}` | **Back to Main Report:** [`README.md`](./README.md)",
-            "",
-            subtitle,
-            "",
-            "<details open>",
-            f"<summary><strong>{title} ({len(apps_list)} apps - Sorted by Votes)</strong></summary>",
-            "",
-            "| # | Icon | Votes | App Name | Package Name | Source | Quick Links |",
-            "| :---: | :---: | :---: | :--- | :--- | :---: | :---: |",
-        ]
-        for idx, app in enumerate(apps_list, 1):
-            pkg = app.get("pkg", "").strip()
-            pkg_display = pkg.replace(".", ".\u200b")
-            name = app.get("name", "").replace("|", "-").strip()
-            icon = (app.get("icon") or "").strip()
-            icon_cell = f'<img src="{icon}" width="32" height="32" alt="">' if icon else "-"
-            votes = app.get("votes", 0)
-            source = app.get("source") or "Unknown"
-            play_link = f"https://play.google.com/store/apps/details?id={pkg}"
-            apkpure_link = f"https://d.apkpure.net/b/XAPK/{pkg}?version=latest"
-            lines.append(
-                f"| {idx} | {icon_cell} | **{votes}** | {name} | `{pkg_display}` | {source} | [Play Store]({play_link}) • [Download XAPK]({apkpure_link}) |"
-            )
-        lines.extend(["", "</details>"])
-        with open(filepath, mode="w", encoding="utf-8") as f:
-            f.write("\n".join(lines) + "\n")
-
-    write_app_table_file(
-        PURE_CLEAN_FILE,
-        "✅ Pure Clean Apps",
-        f"These **{len(pure_clean_apps)}** apps are free of Flutter and PairIP.",
-        pure_clean_apps,
-    )
-    write_app_table_file(
-        PAIRIP_LOW_FILE,
-        "🟡 Clean Apps with PairIP Low",
-        f"These **{len(pairip_low_apps)}** apps contain basic `com.pairip` references (e.g. `LicenseClient`) without `com.pairip.VMRunner` or `libpairipcore.so`.",
-        pairip_low_apps,
-    )
-    write_app_table_file(
-        REACT_NATIVE_FILE,
-        "⚛️ React Native Apps",
-        f"These **{len(clean_rn_apps)}** clean apps use React Native (`index.android.bundle`, `libreactnativejni.so`, `libhermes.so`, or `com/facebook/react/`).",
-        clean_rn_apps,
-    )
-
-    # 3. Generate concise main README.md
     md_lines = [
-        "# [📱 APK Flutter & PairIP Scanner Report](https://haigh-space.github.io/morphe-patches/)",
+        "# 📱 APK Flutter & PairIP Scanner",
         "",
+        "[![Web Dashboard](https://img.shields.io/badge/Web_Dashboard-Live-brightgreen?style=for-the-badge&logo=github)](https://haigh-space.github.io/morphe-patches/)",
+        "",
+        "> **Live Dashboard:** [https://haigh-space.github.io/morphe-patches/](https://haigh-space.github.io/morphe-patches/)  ",
         f"> **Last Updated:** `{now_str}`  ",
-        f"> **Data Source:** `morphe-patches.software` | **Full CSV:** [`report.csv`](./report.csv)",
+        "> **Data Source:** `morphe-patches.software` | **Full CSV:** [`report.csv`](./report.csv)",
         "",
-        "## 📂 Reports",
-        "",
-        f"- ✅ [**Pure Clean Apps** (`{PURE_CLEAN_FILE}`)](./{PURE_CLEAN_FILE}) — **{len(pure_clean_apps)}** apps",
-        f"- 🟡 [**Clean Apps with PairIP Low** (`{PAIRIP_LOW_FILE}`)](./{PAIRIP_LOW_FILE}) — **{len(pairip_low_apps)}** apps",
-        f"- ⚛️ [**React Native Apps** (`{REACT_NATIVE_FILE}`)](./{REACT_NATIVE_FILE}) — **{len(clean_rn_apps)}** clean apps",
-        f"- ❓ [**Not Found Apps** (`{NOT_FOUND_FILE}`)](./{NOT_FOUND_FILE}) — **{len(not_found_apps)}** apps",
+        "Automated scanner for analyzing Morphe open requests to detect **Flutter**, **React Native**, and **PairIP** protection levels in Android APKs.",
         "",
         "## 📊 Summary Statistics",
         "",
-        "| Status | Count | Notes |",
+        "| Category | Count | Description / Notes |",
         "| :--- | :---: | :--- |",
         f"| **Total Scanned Apps** | **{total}** | Filtered by `doneAt == null` & `category == null` |",
-        f"| ✅ [**Pure Clean (No PairIP)**](./{PURE_CLEAN_FILE}) | **{len(pure_clean_apps)}** | Free of Flutter & PairIP |",
-        f"| 🟡 [**Clean (PairIP Low)**](./{PAIRIP_LOW_FILE}) | **{len(pairip_low_apps)}** | No `VMRunner` / `libpairipcore.so` (LicenseCheck only) |",
-        f"| ⚛️ [**React Native (Detected)**](./{REACT_NATIVE_FILE}) | **{len(react_native_apps)}** | Contains `index.android.bundle` / `libreactnativejni.so` / `libhermes.so` (Not skipped) |",
+        f"| ✅ **Pure Clean (No PairIP)** | **{len(pure_clean_apps)}** | Free of Flutter & PairIP |",
+        f"| 🟡 **Clean (PairIP Low)** | **{len(pairip_low_apps)}** | Basic `com.pairip` references only (No `VMRunner` / `libpairipcore.so`) |",
+        f"| ⚛️ **React Native** | **{len(clean_rn_apps)}** | Contains `index.android.bundle` / `libreactnativejni.so` / `libhermes.so` |",
         f"| 🐦 **Skipped (Flutter)** | **{len(flutter_apps)}** | Contains `libflutter.so` / `flutter_assets` |",
         f"| 🛡️ **Skipped (PairIP High)** | **{len(pairip_high_apps)}** | Contains `com.pairip.VMRunner` / `libpairipcore.so` |",
-        f"| ❓ [**Not Found**](./{NOT_FOUND_FILE}) | **{len(not_found_apps)}** | See full list in [`{NOT_FOUND_FILE}`](./{NOT_FOUND_FILE}) |",
+        f"| ❓ **Not Found** | **{len(not_found_apps)}** | Not available on automated APKPure / Aptoide endpoints |",
+        "",
+        "---",
+        "👉 **Explore the full interactive dashboard, search apps, and view history trends at [haigh-space.github.io/morphe-patches](https://haigh-space.github.io/morphe-patches/)**",
     ]
 
     with open(README_FILE, mode="w", encoding="utf-8") as f:
         f.write("\n".join(md_lines) + "\n")
 
-    print(f"[*] Updated {README_FILE}, {PURE_CLEAN_FILE}, {PAIRIP_LOW_FILE}, {REACT_NATIVE_FILE}, and {NOT_FOUND_FILE}!", flush=True)
+    print(f"[*] Updated {README_FILE}!", flush=True)
 
 def test_specific_packages(pkg_list):
     """Chạy test nhanh danh sách package truyền từ dòng lệnh, không ghi đè report.csv"""
