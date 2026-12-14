@@ -28,7 +28,7 @@
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.11.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/releases/tag/v1.11.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**32 patches** across **14 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.11.0-dev.3](https://github.com/HaiGH-Space/morphe-patches/releases/tag/v1.11.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**30 patches** across **14 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 <table>
   <thead>
@@ -72,7 +72,7 @@
   <tr>
     <td>5</td>
     <td><img src="https://publicmetadata.co.uk/com.gaminik.i18n" width="24" height="24" alt="">&nbsp;<a href="PATCHES.md#gaminik-comgaminiki18n"><strong>Gaminik</strong></a></td>
-    <td>6</td>
+    <td>4</td>
     <td><code>6.1.1</code></td>
     <td><a href="https://play.google.com/store/apps/details?id=com.gaminik.i18n"><code>com.gaminik.i18n</code></a></td>
   </tr>

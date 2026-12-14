@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.11.0-dev.2** (`dev`) · **32 patches** across **14 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.11.0-dev.3** (`dev`) · **30 patches** across **14 apps** · back to [README](README.md)
 
 ---
 
@@ -66,10 +66,8 @@
 | Patch | Details |
 |---|---|
 | **Ad &amp; Tracker Removal** | Bypasses rewarded ads by automatically granting rewards and finishing ad activities instantly, and strips ad trackers. |
-| **Bypass Coins &amp; Billing** | Bypasses coin deduction, grants unlimited coins/balance, and auto-completes billing callbacks. |
 | **Bypass Unofficial Version Warning** | Completely bypasses Gaminik's native security verification, Play Integrity warmup, neutralizes unofficial version dialogs, and safely intercepts all error toasts. |
 | **Offline &amp; Local OCR Default** | Defaults OCR engine to local on-device ML Kit (FastLocal/AccurateLocal) for reliable offline translation and text recognition. |
-| **Remove Font &amp; Glossary Limits** | Removes free-tier restrictions on custom fonts and glossary word counts for unlimited vocabulary and font imports. |
 | **Unlock Pro &amp; Bypass Login** | Unlocks active points/trial windows, bypasses login checks, and enables offline translation unlimited. |
 
 ---

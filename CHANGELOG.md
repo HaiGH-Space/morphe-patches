@@ -1,3 +1,9 @@
+## [1.11.0-dev.3](https://github.com/HaiGH-Space/morphe-patches/compare/v1.11.0-dev.2...v1.11.0-dev.3) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **Gaminik:** Fix batch photo translation Pro entitlement check ([397dec8](https://github.com/HaiGH-Space/morphe-patches/commit/397dec8750cc6779682089593349263257ed4436))
+
 ## [1.11.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.11.0-dev.1...v1.11.0-dev.2) (2026-12-13)
 
 ### ✨ New Features
