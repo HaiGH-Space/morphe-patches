@@ -21,11 +21,13 @@ val gaminikProPatch = patch(
         """.trimIndent()
 
         listOf(
-            GaminikLoginCheckFingerprint,
             GaminikEntitlementCheckFingerprint,
             GaminikProCheckFingerprint,
+            GaminikProCheck2Fingerprint,
             GaminikPremiumCheckFingerprint,
-            GaminikPointsTrialCheckFingerprint
+            GaminikPointsTrialCheckFingerprint,
+            GaminikTransGuardFingerprint,
+            GaminikAiTransGuardFingerprint
         ).forEach { fingerprint ->
             try {
                 fingerprint.method.addInstructions(0, returnTrueSmali)
@@ -34,15 +36,79 @@ val gaminikProPatch = patch(
             }
         }
 
+        // Force login check to return true without mutating lv4.OooO0OO (avoids background-thread/observer crashes)
         try {
-            GaminikPurchaseGuideLaunchFingerprint.method.addInstructions(
+            GaminikLoginCheckFingerprint.method.addInstructions(0, returnTrueSmali)
+        } catch (_: Throwable) {
+            // Ignore if method signature varies
+        }
+
+        // Force entitlement setter parameter to PRO (oO0Ooooo.Ooooo0o)
+        try {
+            GaminikEntitlementSetterFingerprint.method.addInstructions(
                 0,
                 """
-                    return-void
+                    sget-object p0, LoO0Ooooo;->Ooooo0o:LoO0Ooooo;
                 """.trimIndent()
             )
         } catch (_: Throwable) {
-            // Ignore if purchase guide launch method varies
+            // Ignore if method signature varies
+        }
+
+        // Force subscription period to LIFE_LONG (xb4.Oooooo0)
+        try {
+            GaminikSubPeriodFingerprint.method.addInstructions(
+                0,
+                """
+                    sget-object v0, Lxb4;->Oooooo0:Lxb4;
+                    return-object v0
+                """.trimIndent()
+            )
+        } catch (_: Throwable) {
+            // Ignore if method signature varies
+        }
+
+        // Force account level to PRO (oO0Ooooo.Ooooo0o)
+        try {
+            GaminikAccountLevelFingerprint.method.addInstructions(
+                0,
+                """
+                    sget-object v0, LoO0Ooooo;->Ooooo0o:LoO0Ooooo;
+                    return-object v0
+                """.trimIndent()
+            )
+        } catch (_: Throwable) {
+            // Ignore if method signature varies
+        }
+
+        // Force tm.OooOOoo() to return PRO (oO0Ooooo.Ooooo0o) only when called on lv4.OooO0OO
+        try {
+            GaminikTmLevelFingerprint.method.addInstructions(
+                0,
+                """
+                    sget-object v0, Llv4;->OooO0OO:Ltm;
+                    if-ne p0, v0, :not_entitlement
+                    sget-object v0, LoO0Ooooo;->Ooooo0o:LoO0Ooooo;
+                    return-object v0
+                    :not_entitlement
+                    nop
+                """.trimIndent()
+            )
+        } catch (_: Throwable) {
+            // Ignore if method signature varies
+        }
+
+        // Force subscription end time to distant future
+        try {
+            GaminikSubEndTimeFingerprint.method.addInstructions(
+                0,
+                """
+                    const-wide v0, 0x7fffffffffffffffL
+                    return-wide v0
+                """.trimIndent()
+            )
+        } catch (_: Throwable) {
+            // Ignore if method signature varies
         }
     }
 }
