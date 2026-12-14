@@ -17,7 +17,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.nth.patches.gaminik.fingerprints.GaminikAppInvalidDialogFingerprint
 import com.nth.patches.gaminik.fingerprints.GaminikExitOnClickFingerprint
-import com.nth.patches.gaminik.fingerprints.GaminikIntegrityFingerprint
 import com.nth.patches.gaminik.fingerprints.GaminikSecurityFingerprint
 import com.nth.patches.gaminik.fingerprints.KSecClinitFingerprint
 import com.nth.patches.gaminik.shared.GaminikConstants.COMPATIBILITY_GAMINIK
@@ -108,9 +107,7 @@ val gaminikBypassSecurityPatch = patch(
         // 3. Neutralize System.exit(0) in dialog confirmation click listener
         GaminikExitOnClickFingerprint.method.returnEarly()
 
-        // 4. Play Standard Integrity warm-up runs its native try-catch block safely without early return.
-
-        // 5. Suppress AlertDialog.show() in yy.run() so the warning dialog is never displayed
+        // 4. Suppress AlertDialog.show() in yy.run() so the warning dialog is never displayed
         val dialogMethod = GaminikAppInvalidDialogFingerprint.method
         val dialogInstructions = dialogMethod.safeInstructions()
         dialogInstructions.forEachIndexed { index, instruction ->

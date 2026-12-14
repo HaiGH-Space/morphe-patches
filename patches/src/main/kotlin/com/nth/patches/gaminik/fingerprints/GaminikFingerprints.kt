@@ -51,22 +51,3 @@ object GaminikExitOnClickFingerprint : Fingerprint(
         }
     }
 )
-
-/**
- * Fingerprint matching Play Standard Integrity warm-up method (m23.OooO00o).
- */
-object GaminikIntegrityFingerprint : Fingerprint(
-    returnType = "V",
-    parameters = listOf("Landroid/content/Context;"),
-    custom = { method, _ ->
-        val instructions = try {
-            method.implementation?.instructions?.toList().orEmpty()
-        } catch (_: Throwable) {
-            emptyList()
-        }
-        instructions.any { instruction ->
-            val ref = (instruction as? ReferenceInstruction)?.reference?.toString().orEmpty()
-            ref.contains("StandardIntegrityManager") || ref.contains("prepareIntegrityToken")
-        }
-    }
-)
