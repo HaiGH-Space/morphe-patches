@@ -28,7 +28,7 @@
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.11.0](https://github.com/HaiGH-Space/morphe-patches/releases/tag/v1.11.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**30 patches** across **14 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.12.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/releases/tag/v1.12.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**32 patches** across **15 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 <table>
   <thead>
@@ -113,27 +113,34 @@
   </tr>
   <tr>
     <td>11</td>
+    <td><img src="https://publicmetadata.co.uk/app.playlingo.android" width="24" height="24" alt="">&nbsp;<a href="PATCHES.md#playlingo-appplaylingoandroid"><strong>PlayLingo</strong></a></td>
+    <td>2</td>
+    <td><code>6.44</code></td>
+    <td><a href="https://play.google.com/store/apps/details?id=app.playlingo.android"><code>app.playlingo.android</code></a></td>
+  </tr>
+  <tr>
+    <td>12</td>
     <td><img src="https://publicmetadata.co.uk/com.joytunes.simplypiano" width="24" height="24" alt="">&nbsp;<a href="PATCHES.md#simply-piano-comjoytunessimplypiano"><strong>Simply&nbsp;Piano</strong></a></td>
     <td>2</td>
     <td><code>7.33.11</code></td>
     <td><a href="https://play.google.com/store/apps/details?id=com.joytunes.simplypiano"><code>com.joytunes.simplypiano</code></a></td>
   </tr>
   <tr>
-    <td>12</td>
+    <td>13</td>
     <td><img src="https://publicmetadata.co.uk/com.tap_to_translate.snap_translate" width="24" height="24" alt="">&nbsp;<a href="PATCHES.md#tap-translate-screen-ez-screen-translator-comtap_to_translatesnap_translate"><strong>Tap&nbsp;Translate&nbsp;Screen&nbsp;&#8209;&nbsp;EZ&nbsp;Screen&nbsp;Translator</strong></a></td>
     <td>2</td>
     <td><code>1.127</code></td>
     <td><a href="https://play.google.com/store/apps/details?id=com.tap_to_translate.snap_translate"><code>com.tap_to_translate.snap_translate</code></a></td>
   </tr>
   <tr>
-    <td>13</td>
+    <td>14</td>
     <td><img src="https://publicmetadata.co.uk/com.inverseai.video_converter" width="24" height="24" alt="">&nbsp;<a href="PATCHES.md#video-converter-cominverseaivideo_converter"><strong>Video&nbsp;Converter</strong></a></td>
     <td>2</td>
     <td><code>20.19.0</code></td>
     <td><a href="https://play.google.com/store/apps/details?id=com.inverseai.video_converter"><code>com.inverseai.video_converter</code></a></td>
   </tr>
   <tr>
-    <td>14</td>
+    <td>15</td>
     <td><img src="https://publicmetadata.co.uk/cn.wps.moffice_eng" width="24" height="24" alt="">&nbsp;<a href="PATCHES.md#wps-office-cnwpsmoffice_eng"><strong>WPS&nbsp;Office</strong></a></td>
     <td>2</td>
     <td><code>26.11.2</code></td>
