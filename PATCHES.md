@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.11.0** (`main`) · **30 patches** across **14 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.12.0-dev.1** (`dev`) · **32 patches** across **15 apps** · back to [README](README.md)
 
 ---
 
@@ -133,6 +133,19 @@
 | **MicroG Auth &amp; Play Services Bypass** | Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In. |
 | **Remove PairIP Protection** | Removes Google PairIP license verification checks and prevents startup paywall/error triggers. |
 | **Unlock Premium** | Unlocks Premium features and exercises by forcing RevenueCat entitlement status and active subscriptions. |
+
+---
+
+## PlayLingo (app.playlingo.android)
+
+<img src="https://publicmetadata.co.uk/app.playlingo.android" width="48" height="48" alt="">
+
+**Supported versions:** `6.44`
+
+| Patch | Details |
+|---|---|
+| **Remove PairIP Protection** | Removes Google PairIP license verification checks and prevents startup paywall/error triggers. |
+| **Unlock Premium** | Unlocks Pro / Premium features and bypasses paywalls for PlayLingo. |
 
 ---
 

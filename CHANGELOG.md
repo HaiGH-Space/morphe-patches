@@ -1,3 +1,9 @@
+## [1.12.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.11.0...v1.12.0-dev.1) (2026-12-15)
+
+### ✨ New Features
+
+* **PlayLingo:** Unlock premium and remove PairIP protection ([5aceedb](https://github.com/HaiGH-Space/morphe-patches/commit/5aceedb0d41eb082bc0dc3123f13873921d24ff3))
+
 ## [1.11.0](https://github.com/HaiGH-Space/morphe-patches/compare/v1.10.0...v1.11.0) (2026-12-14)
 
 ### ✨ New Features

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.11.0",
+  "version": "1.12.0-dev.1",
   "patches": [
     {
       "name": "Ad & Tracker Removal",
@@ -495,6 +495,31 @@
               "description": null
             }
           ]
+        },
+        {
+          "packageName": "app.playlingo.android",
+          "name": "PlayLingo",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": [
+            "0e6c0b1d0e4395cb898ea187874f5be74aec5bd2a2daf6e493efef3d8e743fc9"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.44",
+              "versionCodes": {
+                "ARM64_V8A": 9,
+                "ARMEABI_V7A": 9,
+                "X86_64": 9,
+                "X86": 9
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
         }
       ],
       "options": []
@@ -785,6 +810,40 @@
                 "ARMEABI_V7A": 56,
                 "X86_64": 56,
                 "X86": 56
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Premium",
+      "description": "Unlocks Pro / Premium features and bypasses paywalls for PlayLingo.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "app.playlingo.android",
+          "name": "PlayLingo",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": [
+            "0e6c0b1d0e4395cb898ea187874f5be74aec5bd2a2daf6e493efef3d8e743fc9"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.44",
+              "versionCodes": {
+                "ARM64_V8A": 9,
+                "ARMEABI_V7A": 9,
+                "X86_64": 9,
+                "X86": 9
               },
               "isExperimental": false,
               "minSdk": null,
