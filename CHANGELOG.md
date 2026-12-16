@@ -1,3 +1,9 @@
+## [1.13.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.13.0-dev.1...v1.13.0-dev.2) (2026-12-16)
+
+### ✨ New Features
+
+* **Chill Wallpaper:** Unlock permanent Ultimate Chill Pass ([01a1cec](https://github.com/HaiGH-Space/morphe-patches/commit/01a1cec649a39b0d2c74b532e145ed2600ab8313))
+
 ## [1.13.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.12.0...v1.13.0-dev.1) (2026-12-16)
 
 ### ✨ New Features

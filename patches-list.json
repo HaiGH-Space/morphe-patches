@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.13.0-dev.1",
+  "version": "1.13.0-dev.2",
   "patches": [
     {
       "name": "Ad & Tracker Removal",
@@ -539,6 +539,29 @@
                 "ARMEABI_V7A": 9,
                 "X86_64": 9,
                 "X86": 9
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.chilllive.chillwallpaperproject",
+          "name": "Chill Wallpaper",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#673AB7",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.2.7.6",
+              "versionCodes": {
+                "ARM64_V8A": 10200710,
+                "ARMEABI_V7A": 10200710,
+                "X86_64": 10200710,
+                "X86": 10200710
               },
               "isExperimental": false,
               "minSdk": null,
@@ -1211,6 +1234,38 @@
                 "ARMEABI_V7A": 5294,
                 "X86_64": 5294,
                 "X86": 5294
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Ultimate Chill Pass Permanent",
+      "description": "Permanently unlocks the Ultimate Chill Pass, lifetime subscription, and all premium wallpaper packs in Chill Wallpaper.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.chilllive.chillwallpaperproject",
+          "name": "Chill Wallpaper",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#673AB7",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.2.7.6",
+              "versionCodes": {
+                "ARM64_V8A": 10200710,
+                "ARMEABI_V7A": 10200710,
+                "X86_64": 10200710,
+                "X86": 10200710
               },
               "isExperimental": false,
               "minSdk": null,
