@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.12.0-dev.1** (`dev`) · **32 patches** across **15 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.12.0** (`main`) · **34 patches** across **17 apps** · back to [README](README.md)
 
 ---
 
@@ -81,6 +81,18 @@
 | Patch | Details |
 |---|---|
 | **Unlock Locus Map Gold** | Unlocks Locus Map Gold features without requiring an active subscription. Note: Google Sign-In is unavailable, but you can still sign in using email. |
+
+---
+
+## LWP+ (com.lb.lwp_plus)
+
+<img src="https://publicmetadata.co.uk/com.lb.lwp_plus" width="48" height="48" alt="">
+
+**Supported versions:** `3.83`
+
+| Patch | Details |
+|---|---|
+| **Unlock subscription &amp; Remove Ads** | Unlocks full subscription status and completely removes ads in LWP+. |
 
 ---
 
@@ -185,6 +197,18 @@
 |---|---|
 | **MicroG Auth &amp; Play Services Bypass** | Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In. |
 | **Unlock Pro** | Unlocks Pro / Premium features and removes restrictions in Video Converter. |
+
+---
+
+## Wish - Habit & Todo (com.habits.todolist.plan.wish)
+
+<img src="https://publicmetadata.co.uk/com.habits.todolist.plan.wish" width="48" height="48" alt="">
+
+**Supported versions:** `3.0.21`
+
+| Patch | Details |
+|---|---|
+| **Unlock Wish Permanent VIP** | Unlocks Permanent VIP features and bypasses free limits for Wish - Habit Tracker &amp; Todo List. (Backup cloud is not work, Local backup is work well) |
 
 ---
 

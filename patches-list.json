@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.12.0-dev.1",
+  "version": "1.12.0",
   "patches": [
     {
       "name": "Ad & Tracker Removal",
@@ -1127,6 +1127,70 @@
                 "ARMEABI_V7A": 5294,
                 "X86_64": 5294,
                 "X86": 5294
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Wish Permanent VIP",
+      "description": "Unlocks Permanent VIP features and bypasses free limits for Wish - Habit Tracker & Todo List. (Backup cloud is not work, Local backup is work well)",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.habits.todolist.plan.wish",
+          "name": "Wish - Habit & Todo",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#4CAF50",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.0.21",
+              "versionCodes": {
+                "ARM64_V8A": 161,
+                "ARMEABI_V7A": 161,
+                "X86_64": 161,
+                "X86": 161
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock subscription & Remove Ads",
+      "description": "Unlocks full subscription status and completely removes ads in LWP+.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.lb.lwp_plus",
+          "name": "LWP+",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3F51B5",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.83",
+              "versionCodes": {
+                "ARM64_V8A": 283,
+                "ARMEABI_V7A": 283,
+                "X86_64": 283,
+                "X86": 283
               },
               "isExperimental": false,
               "minSdk": null,
