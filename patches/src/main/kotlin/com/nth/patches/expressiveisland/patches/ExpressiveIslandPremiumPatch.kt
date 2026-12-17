@@ -14,7 +14,7 @@ val expressiveIslandPremiumPatch = patch(
     dependsOn(removePairipProtectionPatch)
 
     execute {
-        // PairIP protection removal bypasses Google Play license verification and startup paywall checks.
-        // Premium features and widgets are fully unlocked.
+        // PairIP protection removal handles Google Play license verification and security checks.
+        // Full premium features and widgets are unlocked.
     }
 }
