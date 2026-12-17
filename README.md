@@ -3,7 +3,7 @@
 [![Web Dashboard](https://img.shields.io/badge/Web_Dashboard-Live-brightgreen?style=for-the-badge&logo=github)](https://haigh-space.github.io/morphe-patches/)
 
 > **Live Dashboard:** [https://haigh-space.github.io/morphe-patches/](https://haigh-space.github.io/morphe-patches/)  
-> **Last Updated:** `2026-12-16 19:06:30 UTC`  
+> **Last Updated:** `2026-12-17 01:34:50 UTC`  
 > **Data Source:** `morphe-patches.software` | **Full CSV:** [`report.csv`](./report.csv)
 
 Automated scanner for analyzing Morphe open requests to detect **Flutter**, **React Native**, and **PairIP** protection levels in Android APKs.
@@ -12,13 +12,13 @@ Automated scanner for analyzing Morphe open requests to detect **Flutter**, **Re
 
 | Category | Count | Description / Notes |
 | :--- | :---: | :--- |
-| **Total Scanned Apps** | **3388** | Filtered by `doneAt == null` & `category == null` |
+| **Total Scanned Apps** | **3379** | Filtered by `doneAt == null` & `category == null` |
 | ✅ **Pure Clean (No PairIP)** | **1607** | Free of Flutter & PairIP |
 | 🟡 **Clean (PairIP Low)** | **527** | Basic `com.pairip` references only (No `VMRunner` / `libpairipcore.so`) |
-| ⚛️ **React Native** | **86** | Contains `index.android.bundle` / `libreactnativejni.so` / `libhermes.so` |
-| 🐦 **Skipped (Flutter)** | **663** | Contains `libflutter.so` / `flutter_assets` |
+| ⚛️ **React Native** | **88** | Contains `index.android.bundle` / `libreactnativejni.so` / `libhermes.so` |
+| 🐦 **Skipped (Flutter)** | **655** | Contains `libflutter.so` / `flutter_assets` |
 | 🛡️ **Skipped (PairIP High)** | **225** | Contains `com.pairip.VMRunner` / `libpairipcore.so` |
-| ❓ **Not Found** | **433** | Not available on automated APKPure / Aptoide endpoints |
+| ❓ **Not Found** | **432** | Not available on automated APKPure / Aptoide endpoints |
 
 ---
 👉 **Explore the full interactive dashboard, search apps, and view history trends at [haigh-space.github.io/morphe-patches](https://haigh-space.github.io/morphe-patches/)**
