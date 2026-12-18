@@ -1,3 +1,14 @@
+## [1.14.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.13.0...v1.14.0-dev.1) (2026-12-17)
+
+### ✨ New Features
+
+* **Expressive Island:** Add Expressive Island Premium patch and PairIP protection removal ([7702b99](https://github.com/HaiGH-Space/morphe-patches/commit/7702b99362d0c539e9bbaaf34e6bbd580026d28e))
+* **Expressive Island:** Unlock Pro features and remove PairIP protection ([09e611a](https://github.com/HaiGH-Space/morphe-patches/commit/09e611a63007017ed95a98595088d0b618ddb245))
+
+### 🐛 Bug Fixes
+
+* **Expressive Island:** Unlock Pro features ([fa484fd](https://github.com/HaiGH-Space/morphe-patches/commit/fa484fdb70bb1e4965f9b35b0894b1df6ed067b1))
+
 ## [1.13.0](https://github.com/HaiGH-Space/morphe-patches/compare/v1.12.0...v1.13.0) (2026-12-16)
 
 ### ✨ New Features
