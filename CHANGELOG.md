@@ -1,3 +1,13 @@
+## [1.14.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.14.0...v1.14.1) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **Expressive Island:** App closes immediately after patching and dynamically resolve the bitmask parameter register when patching the `ProBillingState` copy method. ([038d156](https://github.com/HaiGH-Space/morphe-patches/commit/038d156575bbccb186b6abd18a273d6a1dea60c3))
+
+### 🚀 Updated App Support
+
+* **Expressive Island:** Add support for version 0.1.46 ([c64c707](https://github.com/HaiGH-Space/morphe-patches/commit/c64c707cf2595d676dbb675e05f07f2991824150))
+
 ## [1.14.0](https://github.com/HaiGH-Space/morphe-patches/compare/v1.13.0...v1.14.0) (2026-12-18)
 
 ### ✨ New Features

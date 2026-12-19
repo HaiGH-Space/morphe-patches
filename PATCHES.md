@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.14.0** (`main`) · **41 patches** across **20 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.14.1** (`main`) · **41 patches** across **20 apps** · back to [README](README.md)
 
 ---
 
@@ -74,7 +74,7 @@
 
 <img src="https://publicmetadata.co.uk/app.expressiveisland" width="48" height="48" alt="">
 
-**Supported versions:** `0.1.29`
+**Supported versions:** `0.1.29` `0.1.46`
 
 | Patch | Details |
 |---|---|

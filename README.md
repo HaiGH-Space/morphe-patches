@@ -28,7 +28,7 @@
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.14.0](https://github.com/HaiGH-Space/morphe-patches/releases/tag/v1.14.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**41 patches** across **20 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.14.1](https://github.com/HaiGH-Space/morphe-patches/releases/tag/v1.14.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**41 patches** across **20 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 <table>
   <thead>
@@ -80,7 +80,7 @@
     <td>6</td>
     <td><img src="https://publicmetadata.co.uk/app.expressiveisland" width="24" height="24" alt="">&nbsp;<a href="PATCHES.md#expressive-island-appexpressiveisland"><strong>Expressive&nbsp;Island</strong></a></td>
     <td>2</td>
-    <td><code>0.1.29</code></td>
+    <td><code>0.1.29</code>,&nbsp;<code>0.1.46</code></td>
     <td><a href="https://play.google.com/store/apps/details?id=app.expressiveisland"><code>app.expressiveisland</code></a></td>
   </tr>
   <tr>
