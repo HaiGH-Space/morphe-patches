@@ -8,7 +8,6 @@ import com.nth.patches.expressiveisland.fingerprints.ExpressiveIslandCheckFreeIn
 import com.nth.patches.expressiveisland.fingerprints.ExpressiveIslandCheckProProductFingerprint
 import com.nth.patches.expressiveisland.fingerprints.ExpressiveIslandProBillingCacheSaveFingerprint
 import com.nth.patches.expressiveisland.fingerprints.ExpressiveIslandProBillingStateToStringFingerprint
-import com.nth.patches.expressiveisland.fingerprints.ExpressiveIslandProcessPurchasesFingerprint
 import com.nth.patches.expressiveisland.shared.ExpressiveIslandConstants.COMPATIBILITY_EXPRESSIVE_ISLAND
 import com.nth.patches.shared.misc.pairip.removePairipProtectionPatch
 
@@ -28,7 +27,7 @@ val expressiveIslandPremiumPatch = patch(
         // 2. Bypass free plan integration limits (allows unlimited integrations)
         ExpressiveIslandCheckFreeIntegrationsLimitFingerprint.method.returnEarly(true)
 
-        // 3. Intercept billing cache saves (iu1.p) to persist last_known_pro=true and last_known_lifetime=true
+        // 3. Intercept billing cache saves (g52.q) to persist last_known_pro=true and last_known_lifetime=true
         // Smali: p0 = isPro (z) -> 1 (true), p2 = isLifetime (z3) -> 1 (true)
         ExpressiveIslandProBillingCacheSaveFingerprint.method.addInstructions(
             0,
@@ -52,27 +51,20 @@ val expressiveIslandPremiumPatch = patch(
             """.trimIndent()
         )
 
-        // 5. Intercept ProBillingState copy method (gw1.a) to force isPro=true and hasLifetimePurchase=true
-        // In gw1.a(gw1Var, z, z2, z3, z4, z5, z6, z7, ...):
+        // 5. Intercept ProBillingState copy method to force isPro=true and hasLifetimePurchase=true
+        // In copy method (e.g. n72.a(n72Var, z, z2, z3, z4, z5, z6, z7, ...)):
         // p5 = isPro (z5) -> 1 (true), p7 = hasLifetimePurchase (z7) -> 1 (true)
-        // and-int/lit8 p16, p16, -81 clears bits 16 and 64 in copy bitmask p16 so p5 and p7 are selected
+        // and-int/lit8 bitmaskReg, bitmaskReg, -81 clears bits 16 and 64 in copy bitmask so p5 and p7 are selected
         val stateCopyMethod = billingStateClass.methods.firstOrNull { (it.accessFlags and 0x8) != 0 && it.returnType == billingStateClass.type }
             ?: throw PatchException("Failed to resolve ProBillingState copy method")
 
+        val bitmaskReg = "p${stateCopyMethod.parameters.size - 1}"
         stateCopyMethod.addInstructions(
             0,
             """
                 const/4 p5, 0x1
                 const/4 p7, 0x1
-                and-int/lit8 p16, p16, -81
-            """.trimIndent()
-        )
-
-        // 6. Intercept purchase processing (iu1.l)
-        ExpressiveIslandProcessPurchasesFingerprint.method.addInstructions(
-            0,
-            """
-                const/4 p0, 0x1
+                and-int/lit8 $bitmaskReg, $bitmaskReg, -81
             """.trimIndent()
         )
     }

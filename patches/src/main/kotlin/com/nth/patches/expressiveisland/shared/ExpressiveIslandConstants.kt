@@ -14,6 +14,10 @@ object ExpressiveIslandConstants {
             AppTarget(
                 version = "0.1.29",
                 versionCode = 52
+            ),
+            AppTarget(
+                version = "0.1.46",
+                versionCode = 69
             )
         )
     )
