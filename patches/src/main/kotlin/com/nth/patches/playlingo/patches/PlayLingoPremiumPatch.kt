@@ -6,6 +6,7 @@ import com.nth.patches.playlingo.fingerprints.PlayLingoPaywallBridgeGetPurchased
 import com.nth.patches.playlingo.fingerprints.PlayLingoProBridgeIsActiveFingerprint
 import com.nth.patches.playlingo.fingerprints.PlayLingoRevenueCatCustomerFingerprint
 import com.nth.patches.playlingo.shared.PlayLingoConstants.COMPATIBILITY_PLAYLINGO
+import com.nth.patches.shared.misc.pairip.removePairipProtectionPatch
 
 @Suppress("unused")
 val playLingoPremiumPatch = patch(
@@ -14,6 +15,7 @@ val playLingoPremiumPatch = patch(
     default = true
 ) {
     compatibleWith(COMPATIBILITY_PLAYLINGO)
+    dependsOn(removePairipProtectionPatch)
 
     execute {
         // 1. Force ProBridge.isActive() to return true

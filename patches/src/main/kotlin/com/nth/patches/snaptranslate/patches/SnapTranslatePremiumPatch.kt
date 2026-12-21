@@ -8,6 +8,7 @@ import com.nth.patches.snaptranslate.fingerprints.SnapTranslateIsVipFingerprint
 import com.nth.patches.snaptranslate.fingerprints.SnapTranslateMainActivityOnResumeFingerprint
 import com.nth.patches.snaptranslate.fingerprints.SnapTranslateShowPurchasePageFingerprint
 import com.nth.patches.snaptranslate.shared.SnapTranslateConstants.COMPATIBILITY_SNAP_TRANSLATE
+import com.nth.patches.shared.misc.pairip.removePairipProtectionPatch
 
 @Suppress("unused")
 val snapTranslatePremiumPatch = patch(
@@ -16,6 +17,7 @@ val snapTranslatePremiumPatch = patch(
     default = true
 ) {
     compatibleWith(COMPATIBILITY_SNAP_TRANSLATE)
+    dependsOn(removePairipProtectionPatch)
 
     execute {
         // 1. Force the centralized isVIP check method to always return true

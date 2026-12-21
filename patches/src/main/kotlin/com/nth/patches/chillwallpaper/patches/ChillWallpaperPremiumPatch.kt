@@ -5,6 +5,7 @@ import app.morphe.patcher.util.returnEarly
 import com.nth.patches.chillwallpaper.fingerprints.ChillWallpaperGetFeaturePackBitmaskFingerprint
 import com.nth.patches.chillwallpaper.fingerprints.ChillWallpaperGetSubscriptionBitmaskFingerprint
 import com.nth.patches.chillwallpaper.shared.ChillWallpaperConstants.COMPATIBILITY_CHILL_WALLPAPER
+import com.nth.patches.shared.misc.pairip.removePairipProtectionPatch
 
 @Suppress("unused")
 val chillWallpaperPremiumPatch = patch(
@@ -13,6 +14,7 @@ val chillWallpaperPremiumPatch = patch(
     default = true
 ) {
     compatibleWith(COMPATIBILITY_CHILL_WALLPAPER)
+    dependsOn(removePairipProtectionPatch)
 
     execute {
         // 1. Force jy0.b() to return -1 (0xFFFFFFFF / 65535), activating all Ultimate Chill Pass & Lifetime subscription bitmask flags
