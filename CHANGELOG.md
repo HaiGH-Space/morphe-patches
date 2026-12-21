@@ -1,3 +1,9 @@
+## [1.15.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.14.2-dev.1...v1.15.0-dev.1) (2026-12-21)
+
+### ✨ New Features
+
+* **Overdrop:** Unlock pro features and widgets ([aa2a91d](https://github.com/HaiGH-Space/morphe-patches/commit/aa2a91dec386eab045fb0763d4a034e2f426e111))
+
 ## [1.14.2-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.14.1...v1.14.2-dev.1) (2026-12-21)
 
 ### 🐛 Bug Fixes

@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-21T06:09:02",
-  "description": "## [1.14.2-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.14.1...v1.14.2-dev.1) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* package extraction from sorted_packages in README generator ([08c4180](https://github.com/HaiGH-Space/morphe-patches/commit/08c4180848293266d9538e5f206edb289eac0473))\n* **pairip:** disable Remove PairIP Protection patch by default ([8556b17](https://github.com/HaiGH-Space/morphe-patches/commit/8556b17d257561811aae7a3874daa7832b08456a))",
-  "download_url": "https://github.com/HaiGH-Space/morphe-patches/releases/download/v1.14.2-dev.1/patches-1.14.2-dev.1.mpp",
+  "created_at": "2026-12-21T10:31:11",
+  "description": "## [1.15.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.14.2-dev.1...v1.15.0-dev.1) (2026-12-21)\n\n### ✨ New Features\n\n* **Overdrop:** Unlock pro features and widgets ([aa2a91d](https://github.com/HaiGH-Space/morphe-patches/commit/aa2a91dec386eab045fb0763d4a034e2f426e111))",
+  "download_url": "https://github.com/HaiGH-Space/morphe-patches/releases/download/v1.15.0-dev.1/patches-1.15.0-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.14.2-dev.1",
+  "version": "1.15.0-dev.1",
   "public_key": "HUi0BpOmMf/Xc5rHy2EMLRHNWvqAw4p8rPl0aQJkRjw="
 }

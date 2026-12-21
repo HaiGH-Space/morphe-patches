@@ -1,6 +1,6 @@
 # 🧩 Patches Reference
 
-> Automatically generated for **v1.14.2-dev.1** from `patches-list.json`. Do not edit by hand.
+> Automatically generated for **v1.15.0-dev.1** from `patches-list.json`. Do not edit by hand.
 
 ## Universal Patches <img src=".github/assets/universal-icon.svg" width="28" height="28" alt="universal" style="vertical-align: middle;">
 
@@ -203,6 +203,15 @@ Patches that apply to any package.
 
 #### Unlock Nova Prime
 *Unlocks Nova Prime features and premium options.*
+
+- **Default**: `True`
+
+## Overdrop - Weather &amp; Widgets (`widget.dd.com.overdrop.free`) <img src="https://play-lh.googleusercontent.com/yr6t6JVOX2JU4iKPMWqhyY-K7A8aLkauXWocjBs_x7Izt1HP6SkXx-XAZa58pZfTNEeNI8w7fYsGMGxWqNqIVA=s96-rw" width="28" height="28" alt="widget.dd.com.overdrop.free" style="vertical-align: middle;">
+
+### Patches
+
+#### Unlock Overdrop Pro
+*Unlocks Pro features, premium weather providers, themes, and widgets in Overdrop - Weather &amp; Widgets.*
 
 - **Default**: `True`
 
