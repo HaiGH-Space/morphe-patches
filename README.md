@@ -28,13 +28,13 @@
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-### 📦 Patches List (v1.15.0-dev.1)
+### 📦 Patches List (v1.15.0-dev.2)
 
 For full patch descriptions and options, see [PATCHES.md](PATCHES.md).
 
 | App | Patches | Target Versions |
 | :--- | :---: | :--- |
-| <img src=".github/assets/universal-icon.svg" width="24" height="24" alt="universal" style="vertical-align: middle;"> [**Universal Patches**](#universal-patches) | 1 | ALL |
+| <img src=".github/assets/universal-icon.svg" width="24" height="24" alt="universal" style="vertical-align: middle;"> [**Universal Patches**](#universal-patches) | 2 | ALL |
 | <img src="https://play-lh.googleusercontent.com/pcsb/AEecphYotbrlZx11f9TDO1rMoryNQSgHf16w0SgEn0xQpx31mei2ZDoo3JnoL4lU1dFcDYf2dSpFGhJw7xDy8zvApa4hIQLSVPg=s96-rw" width="24" height="24" alt="com.chesspatterns.app" style="vertical-align: middle;"> [**Chess Patterns**](#chess-patterns-comchesspatternsapp)<br><code>com.chesspatterns.app</code> | 2 | <code>1.6.0</code> |
 | <img src="https://play-lh.googleusercontent.com/1j9ETKhdM6QH0ZxYFIBgbHB71Wj6dR-xVIGGsUiMYhpiSlfRbEvTowAowptkqMh30WtHnXAWBP1szbvREs71Ow=s96-rw" width="24" height="24" alt="com.chilllive.chillwallpaperproject" style="vertical-align: middle;"> [**Chill Wallpaper**](#chill-wallpaper-comchilllivechillwallpaperproject)<br><code>com.chilllive.chillwallpaperproject</code> | 1 | <code>1.2.7.6</code> |
 | <img src="https://play-lh.googleusercontent.com/N6FzWKwrry0q0mUo_OPpMvxYzbXjsf6a4jygKXBPp41NFgXYL1KWRfuS6-IeJgHgOJfwJhwPOJPwjEzM8uxgfA=s96-rw" width="24" height="24" alt="com.chineseskill" style="vertical-align: middle;"> [**ChineseSkill**](#chineseskill-comchineseskill)<br><code>com.chineseskill</code> | 2 | <code>6.6.84</code> |
@@ -47,6 +47,7 @@ For full patch descriptions and options, see [PATCHES.md](PATCHES.md).
 | <img src="https://play-lh.googleusercontent.com/WNG0BIPJ32bJHPPY6nmol4IfjxZ3Eu3MMr-P8uv0z7isy97wpNsDT1JCgU1Zn5hJYB0lTYzUEqRR0Cn5nhp5=s96-rw" width="24" height="24" alt="com.lb.lwp_plus" style="vertical-align: middle;"> [**LWP+**](#lwp-comlblwp-plus)<br><code>com.lb.lwp_plus</code> | 1 | <code>3.83</code> |
 | <img src="https://play-lh.googleusercontent.com/5hxv4Qjfr3i_vZW3Ex9Slvv56U7IgksXjnMFnprTMAJ_BFu_zCUKzUUPlsMuRqRsVItqXlye9Kt1K1QG1Rhmvw=s96-rw" width="24" height="24" alt="com.mapswithme.maps.pro" style="vertical-align: middle;"> [**MAPS.ME**](#mapsme-commapswithmemapspro)<br><code>com.mapswithme.maps.pro</code> | 2 | <code>v18.0.72060-googleRelease</code> |
 | <img src="https://play-lh.googleusercontent.com/ICu0sx5FFQHp03c1DS8L48ULnXDUDDyqSWwi62VktysMO4ZFwVaGSqFKjZ9Iv-1Mu1plJVSB2CvIrdygkKtRFg=s96-rw" width="24" height="24" alt="bitpit.launcher" style="vertical-align: middle;"> [**Niagara Launcher**](#niagara-launcher-bitpitlauncher)<br><code>bitpit.launcher</code> | 1 | <code>1.16.41</code> |
+| <img src="https://play-lh.googleusercontent.com/EjZ_GvtqfnMOzFh9X-WB3FnuNeqCuBKPC9Hc6UOWGKN8gniMN-Mebc89UE-sfFfD4286t_oIZr28RV0Yy99uAWM=s96-rw" width="24" height="24" alt="com.shallwaystudio.nodemotion" style="vertical-align: middle;"> [**NodeMotion**](#nodemotion-comshallwaystudionodemotion)<br><code>com.shallwaystudio.nodemotion</code> | 1 | ALL |
 | <img src="https://play-lh.googleusercontent.com/EihoqDPSzditTLnmP-N0GjXmbvNdnZyW7YZKxRocA_kVIsaXhM9lBlfPrJmhBcSQmiydPXgise1ZTAlOOH7ZsQ=s96-rw" width="24" height="24" alt="com.teslacoilsw.launcher" style="vertical-align: middle;"> [**Nova Launcher**](#nova-launcher-comteslacoilswlauncher)<br><code>com.teslacoilsw.launcher</code> | 2 | <code>90100 (9.0.1)</code> ... <code>90400 (9.0.4)</code> |
 | <img src="https://play-lh.googleusercontent.com/yr6t6JVOX2JU4iKPMWqhyY-K7A8aLkauXWocjBs_x7Izt1HP6SkXx-XAZa58pZfTNEeNI8w7fYsGMGxWqNqIVA=s96-rw" width="24" height="24" alt="widget.dd.com.overdrop.free" style="vertical-align: middle;"> [**Overdrop - Weather &amp; Widgets**](#overdrop---weather-widgets-widgetddcomoverdropfree)<br><code>widget.dd.com.overdrop.free</code> | 1 | ALL |
 | <img src="https://play-lh.googleusercontent.com/nVet2k0kxF1WjZOSQ1scL6Fn9dHZqy_zBPeFoy97vsCVG4F5rtXDGKnnboKp4aaAwByTYWudFIScutMj4Dzwmw=s96-rw" width="24" height="24" alt="com.eartraining.pitchtrainer" style="vertical-align: middle;"> [**Pitch Trainer**](#pitch-trainer-comeartrainingpitchtrainer)<br><code>com.eartraining.pitchtrainer</code> | 2 | <code>6.7.2</code> |

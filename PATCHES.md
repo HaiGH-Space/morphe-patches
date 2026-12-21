@@ -1,10 +1,15 @@
 # 🧩 Patches Reference
 
-> Automatically generated for **v1.15.0-dev.1** from `patches-list.json`. Do not edit by hand.
+> Automatically generated for **v1.15.0-dev.2** from `patches-list.json`. Do not edit by hand.
 
 ## Universal Patches <img src=".github/assets/universal-icon.svg" width="28" height="28" alt="universal" style="vertical-align: middle;">
 
 Patches that apply to any package.
+
+### MicroG Auth &amp; Play Services Bypass
+*Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In.*
+
+- **Default**: `False`
 
 ### Remove PairIP Protection
 *Removes Google PairIP license verification checks and prevents startup paywall/error triggers.*
@@ -17,10 +22,10 @@ Patches that apply to any package.
 
 ### Patches
 
-#### MicroG Auth &amp; Play Services Bypass
-*Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In.*
+#### MicroG Support
+*Support login via MicroG RE*
 
-- **Default**: `True`
+- **Default**: `False`
 
 #### Unlock Pro
 *Unlocks Chess Patterns Pro features by injecting active subscription data into RevenueCat CustomerInfoFactory and removing PairIP protection.*
@@ -44,10 +49,10 @@ Patches that apply to any package.
 
 ### Patches
 
-#### MicroG Auth &amp; Play Services Bypass
-*Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In.*
+#### MicroG Support
+*Support login via MicroG RE*
 
-- **Default**: `True`
+- **Default**: `False`
 
 #### Unlock Premium
 *Unlocks Premium features in ChineseSkill (Some features may not work )*
@@ -174,10 +179,10 @@ Patches that apply to any package.
 
 - **Default**: `True`
 
-#### MicroG Auth &amp; Play Services Bypass
-*Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In.*
+#### MicroG Support
+*Support login via MicroG RE*
 
-- **Default**: `True`
+- **Default**: `False`
 
 ## Niagara Launcher (`bitpit.launcher`) <img src="https://play-lh.googleusercontent.com/ICu0sx5FFQHp03c1DS8L48ULnXDUDDyqSWwi62VktysMO4ZFwVaGSqFKjZ9Iv-1Mu1plJVSB2CvIrdygkKtRFg=s96-rw" width="28" height="28" alt="bitpit.launcher" style="vertical-align: middle;">
 
@@ -187,6 +192,15 @@ Patches that apply to any package.
 
 #### Unlock Pro
 *Unlocks Niagara Launcher Pro features and premium options by forcing JWT session Pro claims to active.*
+
+- **Default**: `True`
+
+## NodeMotion (`com.shallwaystudio.nodemotion`) <img src="https://play-lh.googleusercontent.com/EjZ_GvtqfnMOzFh9X-WB3FnuNeqCuBKPC9Hc6UOWGKN8gniMN-Mebc89UE-sfFfD4286t_oIZr28RV0Yy99uAWM=s96-rw" width="28" height="28" alt="com.shallwaystudio.nodemotion" style="vertical-align: middle;">
+
+### Patches
+
+#### Unlock NodeMotion Membership
+*Unlocks full membership and yearly subscription features in NodeMotion.*
 
 - **Default**: `True`
 
@@ -221,10 +235,10 @@ Patches that apply to any package.
 
 ### Patches
 
-#### MicroG Auth &amp; Play Services Bypass
-*Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In.*
+#### MicroG Support
+*Support login via MicroG RE*
 
-- **Default**: `True`
+- **Default**: `False`
 
 #### Unlock Premium
 *Unlocks Premium features and exercises by forcing RevenueCat entitlement status and active subscriptions.*
@@ -248,10 +262,10 @@ Patches that apply to any package.
 
 ### Patches
 
-#### MicroG Auth &amp; Play Services Bypass
-*Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In.*
+#### MicroG Support
+*Support login via MicroG RE*
 
-- **Default**: `True`
+- **Default**: `False`
 
 #### Unlock Simply Piano Premium
 *Unlocks Pro / Premium subscription status, courses, and journey items without requiring an active subscription.*
@@ -275,10 +289,10 @@ Patches that apply to any package.
 
 ### Patches
 
-#### MicroG Auth &amp; Play Services Bypass
-*Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In.*
+#### MicroG Support
+*Support login via MicroG RE*
 
-- **Default**: `True`
+- **Default**: `False`
 
 #### Unlock Pro
 *Unlocks Pro / Premium features and removes restrictions in Video Converter.*
@@ -302,10 +316,10 @@ Patches that apply to any package.
 
 ### Patches
 
-#### MicroG Auth &amp; Play Services Bypass
-*Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In.*
+#### MicroG Support
+*Support login via MicroG RE*
 
-- **Default**: `True`
+- **Default**: `False`
 
 #### Unlock Premium &amp; VIP
 *Bypasses WPS Office premium and VIP checks to unlock all premium features.*

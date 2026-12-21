@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.15.0-dev.1",
+  "version": "1.15.0-dev.2",
   "patches": [
     {
       "name": "Ad & Tracker Removal",
@@ -239,7 +239,49 @@
     {
       "name": "MicroG Auth & Play Services Bypass",
       "description": "Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In.",
-      "default": true,
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": []
+    },
+    {
+      "name": "MicroG Support",
+      "description": "Support login via MicroG RE",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.chesspatterns.app",
+          "name": "Chess Patterns",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#B68D69",
+          "signatures": [
+            "2d919871bbfce35b597704aeefd91ce5a7a6f0568f8a027a6f81544fd85da515"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.6.0",
+              "versionCodes": {
+                "ARM64_V8A": 30,
+                "ARMEABI_V7A": 30,
+                "X86_64": 30,
+                "X86": 30
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "MicroG Support",
+      "description": "Support login via MicroG RE",
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -266,7 +308,16 @@
               "description": "Version 6.6.84 XAPK from APKPure"
             }
           ]
-        },
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "MicroG Support",
+      "description": "Support login via MicroG RE",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
         {
           "packageName": "com.mapswithme.maps.pro",
           "name": "MAPS.ME",
@@ -291,7 +342,16 @@
               "description": null
             }
           ]
-        },
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "MicroG Support",
+      "description": "Support login via MicroG RE",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
         {
           "packageName": "com.eartraining.pitchtrainer",
           "name": "Pitch Trainer",
@@ -314,7 +374,16 @@
               "description": null
             }
           ]
-        },
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "MicroG Support",
+      "description": "Support login via MicroG RE",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
         {
           "packageName": "com.joytunes.simplypiano",
           "name": "Simply Piano",
@@ -337,7 +406,16 @@
               "description": null
             }
           ]
-        },
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "MicroG Support",
+      "description": "Support login via MicroG RE",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
         {
           "packageName": "com.inverseai.video_converter",
           "name": "Video Converter",
@@ -360,32 +438,16 @@
               "description": null
             }
           ]
-        },
-        {
-          "packageName": "com.chesspatterns.app",
-          "name": "Chess Patterns",
-          "description": null,
-          "apkFileType": "XAPK",
-          "appIconColor": "#B68D69",
-          "signatures": [
-            "2d919871bbfce35b597704aeefd91ce5a7a6f0568f8a027a6f81544fd85da515"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "1.6.0",
-              "versionCodes": {
-                "ARM64_V8A": 30,
-                "ARMEABI_V7A": 30,
-                "X86_64": 30,
-                "X86": 30
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        },
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "MicroG Support",
+      "description": "Support login via MicroG RE",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
         {
           "packageName": "cn.wps.moffice_eng",
           "name": "WPS Office",
@@ -573,6 +635,33 @@
                 "X86_64": 1229,
                 "X86": 1229
               },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock NodeMotion Membership",
+      "description": "Unlocks full membership and yearly subscription features in NodeMotion.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.shallwaystudio.nodemotion",
+          "name": "NodeMotion",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#6200EE",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
               "description": null

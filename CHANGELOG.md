@@ -1,3 +1,9 @@
+## [1.15.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.15.0-dev.1...v1.15.0-dev.2) (2026-12-21)
+
+### ✨ New Features
+
+* **NodeMotion:** Unlock membership features ([bed1f47](https://github.com/HaiGH-Space/morphe-patches/commit/bed1f47b1f40921d913f0183c204841deb28c260))
+
 ## [1.15.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.14.2-dev.1...v1.15.0-dev.1) (2026-12-21)
 
 ### ✨ New Features
