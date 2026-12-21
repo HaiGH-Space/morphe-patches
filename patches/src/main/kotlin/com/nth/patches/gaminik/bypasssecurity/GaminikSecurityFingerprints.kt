@@ -1,4 +1,4 @@
-package com.nth.patches.gaminik.fingerprints
+package com.nth.patches.gaminik.bypasssecurity
 
 import app.morphe.patcher.Fingerprint
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction

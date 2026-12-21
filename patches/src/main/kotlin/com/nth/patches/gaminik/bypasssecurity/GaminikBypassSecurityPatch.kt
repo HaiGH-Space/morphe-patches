@@ -1,4 +1,4 @@
-package com.nth.patches.gaminik.patches
+package com.nth.patches.gaminik.bypasssecurity
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -15,10 +15,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.nth.patches.gaminik.fingerprints.GaminikAppInvalidDialogFingerprint
-import com.nth.patches.gaminik.fingerprints.GaminikExitOnClickFingerprint
-import com.nth.patches.gaminik.fingerprints.GaminikSecurityFingerprint
-import com.nth.patches.gaminik.fingerprints.KSecClinitFingerprint
 import com.nth.patches.gaminik.shared.GaminikConstants.COMPATIBILITY_GAMINIK
 
 private fun Method.safeInstructions(): List<Instruction> = try {

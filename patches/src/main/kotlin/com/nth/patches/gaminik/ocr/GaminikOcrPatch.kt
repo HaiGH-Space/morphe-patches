@@ -1,8 +1,8 @@
-package com.nth.patches.gaminik.patches
+package com.nth.patches.gaminik.ocr
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import com.nth.patches.gaminik.fingerprints.GaminikOcrDefaultFingerprint
+import com.nth.patches.gaminik.bypasssecurity.gaminikBypassSecurityPatch
 import com.nth.patches.gaminik.shared.GaminikConstants.COMPATIBILITY_GAMINIK
 
 @Suppress("unused")

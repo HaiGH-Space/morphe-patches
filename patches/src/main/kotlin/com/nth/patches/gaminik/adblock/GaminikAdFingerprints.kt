@@ -1,4 +1,4 @@
-package com.nth.patches.gaminik.fingerprints
+package com.nth.patches.gaminik.adblock
 
 import app.morphe.patcher.Fingerprint
 

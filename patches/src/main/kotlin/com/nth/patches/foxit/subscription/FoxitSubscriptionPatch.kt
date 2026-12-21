@@ -1,11 +1,7 @@
-package com.nth.patches.foxit.patches
+package com.nth.patches.foxit.subscription
 
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
-import com.nth.patches.foxit.fingerprints.AppFoxitAccountIsFreeFingerprint
-import com.nth.patches.foxit.fingerprints.AppFoxitAccountIsProFingerprint
-import com.nth.patches.foxit.fingerprints.AppFoxitAccountIsSubscribedFingerprint
-import com.nth.patches.foxit.fingerprints.UserInfoTagFingerprint
 import com.nth.patches.foxit.shared.FoxitConstants.COMPATIBILITY_FOXIT
 
 @Suppress("unused")

@@ -1,4 +1,4 @@
-package com.nth.patches.foxit.patches
+package com.nth.patches.foxit.fixappcomponentfactory
 
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document

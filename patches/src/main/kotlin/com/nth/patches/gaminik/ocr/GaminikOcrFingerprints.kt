@@ -1,4 +1,4 @@
-package com.nth.patches.gaminik.fingerprints
+package com.nth.patches.gaminik.ocr
 
 import app.morphe.patcher.Fingerprint
 

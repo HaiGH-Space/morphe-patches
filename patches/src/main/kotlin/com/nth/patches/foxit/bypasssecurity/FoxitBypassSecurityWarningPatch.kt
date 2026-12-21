@@ -1,9 +1,7 @@
-package com.nth.patches.foxit.patches
+package com.nth.patches.foxit.bypasssecurity
 
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
-import com.nth.patches.foxit.fingerprints.FoxitSecurityCheckFingerprint
-import com.nth.patches.foxit.fingerprints.IntuneCheckSignaturesFingerprint
 import com.nth.patches.foxit.shared.FoxitConstants.COMPATIBILITY_FOXIT
 
 @Suppress("unused")
