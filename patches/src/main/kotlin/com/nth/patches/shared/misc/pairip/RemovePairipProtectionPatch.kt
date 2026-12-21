@@ -13,6 +13,7 @@ import app.morphe.patcher.util.returnEarly
 val removePairipProtectionPatch: Patch = patch(
     name = "Remove PairIP Protection",
     description = "Removes Google PairIP license verification checks and prevents startup paywall/error triggers.",
+    default = false
 ) {
     execute {
         if (classDefByOrNull(LICENSE_CLIENT_CLASS) == null) return@execute
