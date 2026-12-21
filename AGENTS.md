@@ -33,8 +33,7 @@ Instructions and repository conventions for AI coding agents working in `HaiGH-S
 
 - `patches/build.gradle.kts` — Project `group` (line 1) and bundle `About` metadata (lines 6–11).
 - `patches/src/main/kotlin/com/nth/patches/` — Source code for patches and fingerprints, structured by Feature (App-first Clean Architecture):
-  - `<appName>/fingerprints/` — Target fingerprints matching DEX methods/classes, grouped into shared feature files by feature (e.g., `WpsPremiumFingerprints.kt`). **Never declare fingerprints inside patch files.**
-  - `<appName>/patches/` — Morphe patch definitions (`patch { ... }`) executing bytecode changes.
+  - `<appName>/<featureName>/` — Co-locates feature-specific fingerprint files (`*Fingerprints.kt`) and patch files (`*Patch.kt`) directly inside each feature package (`com.nth.patches.<appName>.<featureName>`). **Never declare fingerprints inside patch files.**
   - `<appName>/shared/` — App-specific constants (`Compatibility`, target versions, metadata).
   - `shared/misc/` — Cross-app shared patches and utilities (e.g., `pairip/` for PairIP protection removal, `microg/` for Google Play Services & MicroG RE support).
   - `common/` — Cross-app utilities or shared compatibility constants (if applicable).
@@ -50,11 +49,11 @@ Instructions and repository conventions for AI coding agents working in `HaiGH-S
 1. **Clean Architecture (App-First)**:
    - Root package: `com.nth.patches.<appName>`.
    - Never use `template` package names.
-2. **Strict Fingerprint Isolation & Feature Grouping**:
-   - Always keep `Fingerprint` objects in dedicated files inside `<appName>/fingerprints/`. **Group related `Fingerprint` objects by feature into shared feature files** (e.g., `AdGuardVpnPremiumFingerprints.kt`, `WpsPremiumFingerprints.kt`), rather than creating a separate file for every single `Fingerprint` object.
-   - Do **NOT** declare `Fingerprint` instances in the same file as `val *Patch = patch(...)`.
-3. **Patch Execution Isolation**:
-   - Patches reside in `<appName>/patches/` (e.g., `NovaPrimeUnlockPatch.kt`) and import their corresponding fingerprints from `<appName>.fingerprints.*`.
+2. **Strict Fingerprint Isolation & Feature-Based Co-location**:
+   - Always co-locate feature-specific fingerprint files (`*Fingerprints.kt`) and patch files (`*Patch.kt`) directly inside each feature package (`com.nth.patches.<appName>.<featureName>`).
+   - **Never declare `Fingerprint` instances in the same file as `val *Patch = patch(...)`**. Keep fingerprints in dedicated `*Fingerprints.kt` files within the feature package.
+3. **Patch & Fingerprint Package Co-location**:
+   - Both patches (e.g., `NovaPrimeUnlockPatch.kt`) and their corresponding fingerprints (e.g., `NovaPrimeUnlockFingerprint.kt`) reside together in their feature package (`<appName>/<featureName>/`). Since they share the same package, no cross-package imports are needed for intra-feature fingerprints.
 4. **Constants & Compatibility**:
    - App compatibility definitions reside in `<appName>/shared/` (e.g., `NovaConstants.kt`).
 5. **Anti-Hardcoding Guardrail (Fingerprints & Reflection)**:
