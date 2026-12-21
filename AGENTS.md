@@ -66,7 +66,15 @@ Instructions and repository conventions for AI coding agents working in `HaiGH-S
    - Common patches that apply across multiple target applications (such as PairIP license removal or MicroG Play Services support) reside in `shared/misc/<feature>/` (e.g. `shared/misc/pairip/`, `shared/misc/microg/`).
    - Shared patches list supported apps via `compatibleWith(COMPATIBILITY_APP1, COMPATIBILITY_APP2, ...)` rather than duplicating identical patch files in each app's package.
    - When an app requires custom fingerprints or parameters (e.g., `MicroGAppConfig` in `MICROG_APP_CONFIGS`), support per-app configuration/overrides keyed by package name rather than duplicating the shared patch.
-7. **Use Morphe Built-in Utilities**: Always prefer built-in utilities over writing custom logging, boilerplate helpers, or duplicating common patches.
+7. **Use Modern Morphe APIs & Built-in Utilities**: Always prefer modern Morphe 2.9.0 APIs over manual boilerplate or legacy/deprecated patterns:
+   - **Modern Morphe Patcher 2.x APIs (`app.morphe.patcher.*`)**:
+     - **Unified `patch { ... }`**: Use `patch` for all patches (replaces deprecated `bytecodePatch`, `resourcePatch`, `rawResourcePatch`).
+     - **Temporary Registers (`t0`, `t1`, ...)**: Use `t0`, `t1`, ... in `addInstructions()` / `replaceInstructions()`. Morphe Patcher automatically allocates free registers or expands method register count without shifting fingerprint indices.
+     - **Automatic Register Fitting (Morphe 2.9.0)**: `addInstructions()` / `replaceInstructions()` automatically handles registers above `v15` by expanding instruction formats (`const/16`), using range calls, or copying to free registers below `v16`.
+     - **Dynamic Method/Interface Additions**: Prefer `classDef.addMethod(...)` and `classDef.addPatchInterface(...)` over manually constructing `ImmutableMethod` or `MutableMethodImplementation`.
+     - **Single-Pass String Replacement**: Use `replaceStrings(...)` for replacing string constants across DEX methods.
+     - **Labels**: Use `addInstructions(..., ExternalLabel(...))` instead of deprecated `addInstructionsWithLabels()`.
+     - **XML & Resource Helpers**: Prefer `resourceXml(...)` for binary XML/ARSC modifications, `resourceFile(...)` for files, and `deleteResource(...)` for deleting entries.
    - **Patches (`morphe-patches-library` — `app.morphe.*`)**:
      - **Utilities (`app.morphe.util.*`)**:
        - `BytecodeUtils`: Smali bytecode manipulation, instruction replacement/insertion, method definition helpers.
