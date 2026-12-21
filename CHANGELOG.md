@@ -1,3 +1,10 @@
+## [1.14.2-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.14.1...v1.14.2-dev.1) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* package extraction from sorted_packages in README generator ([08c4180](https://github.com/HaiGH-Space/morphe-patches/commit/08c4180848293266d9538e5f206edb289eac0473))
+* **pairip:** disable Remove PairIP Protection patch by default ([8556b17](https://github.com/HaiGH-Space/morphe-patches/commit/8556b17d257561811aae7a3874daa7832b08456a))
+
 ## [1.14.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.14.0...v1.14.1) (2026-12-19)
 
 ### 🐛 Bug Fixes
