@@ -369,7 +369,7 @@ readme = readme.replace("https://github.com/xyz-user/xyz-patches", f"https://git
 icons = (
     resolve_icons(
         # The same package can be listed for more than one form factor.
-        list(dict.fromkeys(entry["package"] for entry in sorted_packages)),
+        list(dict.fromkeys(pkg for pkg, _ in sorted_packages)),
         existing_icons(readme),
     )
     if INCLUDE_APP_ICONS
