@@ -62,10 +62,14 @@ Instructions and repository conventions for AI coding agents working in `HaiGH-S
    - **Dynamic Fingerprints**: Match target bytecode dynamically using `dex_descriptor`, string constants, `isStatic` (prefer over `accessFlags`, which is fragile under R8/ProGuard), and opcode position filters (`MatchBeforeWithin`, `MatchAfterLast`).
    - **Dynamic Patch References**: Use `fingerprint.originalClassDef` / `fingerprint.originalMethod` (read-only) or `fingerprint.classDef` / `fingerprint.method` (mutable) inside `patch { ... }` blocks to resolve target classes and methods dynamically.
    - **Reflection in Extensions**: When Extension code in `extensions/` invokes obfuscated target app methods, accesses fields, or instantiates target classes, use Java/Kotlin Reflection (`Class.forName`, `getDeclaredMethod`, `getDeclaredField`) or dynamic parameter passing from patch hooks to withstand app updates.
-6. **Cross-App Shared Patches (`shared/misc/`)**:
-   - Common patches that apply across multiple target applications (such as PairIP license removal or MicroG Play Services support) reside in `shared/misc/<feature>/` (e.g. `shared/misc/pairip/`, `shared/misc/microg/`).
-   - Shared patches list supported apps via `compatibleWith(COMPATIBILITY_APP1, COMPATIBILITY_APP2, ...)` rather than duplicating identical patch files in each app's package.
-   - When an app requires custom fingerprints or parameters (e.g., `MicroGAppConfig` in `MICROG_APP_CONFIGS`), support per-app configuration/overrides keyed by package name rather than duplicating the shared patch.
+6. **Cross-App Shared Patches & Feature Delegation (`shared/misc/`)**:
+   - Shared patches that apply across multiple target applications (such as PairIP license removal or MicroG Play Services support) reside in `shared/misc/<feature>/` (e.g. `shared/misc/pairip/`, `shared/misc/microg/`).
+   - **Decoupled Architecture**: Shared patches in `shared/misc/` MUST NOT import app-specific `COMPATIBILITY_*` constants directly to avoid reverse coupling.
+   - **Mandatory `dependsOn` Delegation**:
+     - App-specific feature patches (e.g., `val wpsMicroGSupportPatch = microGSupportPatch(COMPATIBILITY_WPS)`) reside in `<appName>/patches/` and declare `dependsOn(sharedPatch)`.
+     - For optional features (like MicroG Support), provide a factory function (e.g., `microGSupportPatch(compatibility)`) in `shared/misc/` so each app can declare its own 1-line optional patch with `default = false`.
+     - For mandatory shared protections (like PairIP removal), app patches declare `dependsOn(removePairipProtectionPatch)` inside their main patch block.
+   - **Per-App Configuration**: When a shared patch requires app-specific parameters (e.g., `MicroGAppConfig` in `MICROG_APP_CONFIGS`), key configurations by package name in the shared feature constants.
 7. **Use Modern Morphe APIs & Built-in Utilities**: Always prefer modern Morphe 2.9.0 APIs over manual boilerplate or legacy/deprecated patterns:
    - **Modern Morphe Patcher 2.x APIs (`app.morphe.patcher.*`)**:
      - **Unified `patch { ... }`**: Use `patch` for all patches (replaces deprecated `bytecodePatch`, `resourcePatch`, `rawResourcePatch`).
