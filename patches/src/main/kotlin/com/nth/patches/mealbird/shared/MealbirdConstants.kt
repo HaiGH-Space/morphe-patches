@@ -9,12 +9,6 @@ object MealbirdConstants {
         name = "Mealbird",
         packageName = "app.mealbird",
         apkFileType = ApkFileType.XAPK,
-        appIconColor = 0x4CAF50,
-        targets = listOf(
-            AppTarget(
-                version = "1.2.1",
-                versionCode = 35
-            )
-        )
+        appIconColor = 0x4CAF50
     )
 }
