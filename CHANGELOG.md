@@ -1,3 +1,10 @@
+## [1.16.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.15.0...v1.16.0-dev.1) (2026-12-22)
+
+### ✨ New Features
+
+* **Payback 3:** add ad removal and get money auto by ads ([2cd6548](https://github.com/HaiGH-Space/morphe-patches/commit/2cd654815d430dc9e76e2dc40f2b60fa1f355209))
+* **Tiimo:** Support login google via MicroG and unlock subscription ([b52fe59](https://github.com/HaiGH-Space/morphe-patches/commit/b52fe59f19e0d91708fe1e6890f80c86517833c6))
+
 ## [1.15.0](https://github.com/HaiGH-Space/morphe-patches/compare/v1.14.1...v1.15.0) (2026-12-22)
 
 ### ✨ New Features
