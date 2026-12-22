@@ -28,7 +28,7 @@
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-### 📦 Patches List (v1.15.0-dev.3)
+### 📦 Patches List (v1.15.0)
 
 For full patch descriptions and options, see [PATCHES.md](PATCHES.md).
 
