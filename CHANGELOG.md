@@ -1,3 +1,14 @@
+## [1.15.0-dev.3](https://github.com/HaiGH-Space/morphe-patches/compare/v1.15.0-dev.2...v1.15.0-dev.3) (2026-12-22)
+
+### ✨ New Features
+
+* **Mealbird:** Unlock subscription ([2150ebc](https://github.com/HaiGH-Space/morphe-patches/commit/2150ebc76c949fb9d7b9f7a8d2a9ae7d6ea157d3))
+* **Muviz Edge:** Unlock Premium ([bb307a0](https://github.com/HaiGH-Space/morphe-patches/commit/bb307a00404f4108b5dcd691bda720df90d5375d))
+
+### 🚀 Updated App Support
+
+* **Mealbird:** Add support any version ([29a01f9](https://github.com/HaiGH-Space/morphe-patches/commit/29a01f935174a86a1e6841bcb819beab4661e55b))
+
 ## [1.15.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.15.0-dev.1...v1.15.0-dev.2) (2026-12-21)
 
 ### ✨ New Features

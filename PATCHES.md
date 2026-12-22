@@ -1,6 +1,6 @@
 # 🧩 Patches Reference
 
-> Automatically generated for **v1.15.0-dev.2** from `patches-list.json`. Do not edit by hand.
+> Automatically generated for **v1.15.0-dev.3** from `patches-list.json`. Do not edit by hand.
 
 ## Universal Patches <img src=".github/assets/universal-icon.svg" width="28" height="28" alt="universal" style="vertical-align: middle;">
 
@@ -183,6 +183,24 @@ Patches that apply to any package.
 *Support login via MicroG RE*
 
 - **Default**: `False`
+
+## Mealbird (`app.mealbird`) <img src="https://play-lh.googleusercontent.com/tai75Z_AKAlpEacz5dTM_JwsROMTQEFBb5vA_QExlyZollSCz5BIJkDvIPw4tW2PqpzE1z-pWMtXY6KtvGVY=s96-rw" width="28" height="28" alt="app.mealbird" style="vertical-align: middle;">
+
+### Patches
+
+#### Unlock subscription
+*Unlocks subscription and features for Mealbird.*
+
+- **Default**: `True`
+
+## Muviz Edge (`com.sparkine.muvizedge`) <img src="https://play-lh.googleusercontent.com/JlMECY2mkbb_OHc8BJhK4jkkGEcAuvRTKcO7DG3lIAfCBpucicYnPdMkHIQnhD3TbMFBstVuXPOjU74X56gxcg=s96-rw" width="28" height="28" alt="com.sparkine.muvizedge" style="vertical-align: middle;">
+
+### Patches
+
+#### Unlock Pro
+*Unlocks premium features, all lighting &amp; AOD packs, and removes PairIP protection in Muviz Edge.*
+
+- **Default**: `True`
 
 ## Niagara Launcher (`bitpit.launcher`) <img src="https://play-lh.googleusercontent.com/ICu0sx5FFQHp03c1DS8L48ULnXDUDDyqSWwi62VktysMO4ZFwVaGSqFKjZ9Iv-1Mu1plJVSB2CvIrdygkKtRFg=s96-rw" width="28" height="28" alt="bitpit.launcher" style="vertical-align: middle;">
 
