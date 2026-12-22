@@ -52,6 +52,9 @@ internal val MICROG_APP_CONFIGS = mapOf(
     ),
     "com.inverseai.video_converter" to MicroGAppConfig(
         signerSha1 = "2fdd8dd9ede14c23225ae557670070f7c6e8ee9d"
+    ),
+    "com.tiimo.androidappreactnative" to MicroGAppConfig(
+        signerSha1 = "16d3a65005286e97948f2ca55de6ac5ce215c3f8"
     )
 )
 
