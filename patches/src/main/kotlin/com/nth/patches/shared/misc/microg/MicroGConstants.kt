@@ -32,6 +32,9 @@ internal data class MicroGAppConfig(
  * Target app configurations keyed by original package name.
  */
 internal val MICROG_APP_CONFIGS = mapOf(
+    "com.bookmark.money" to MicroGAppConfig(
+        signerSha1 = "71b2ff57ef608d61ab3d9e8ae15fffd34635325c"
+    ),
     "com.chineseskill" to MicroGAppConfig(
         signerSha1 = "f91ea1a9cfa8adde383a410bb14bcee3a4d5830d"
     ),
