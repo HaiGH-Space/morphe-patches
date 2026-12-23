@@ -4,39 +4,37 @@ import app.morphe.patcher.Fingerprint
 
 /**
  * Target fingerprints for Money Lover (com.bookmark.money) Premium unlock.
+ * Fully dynamic string-anchored fingerprints without hardcoded obfuscated class or method names.
  */
 
 /**
- * Root fingerprint matching preference.a.l0() method (isSubscriptionActive check).
- * Unlocks Premium and No-Ads across the entire app at the root level.
+ * Fingerprint matching root subscription check method (preference.a.l0()).
+ * Unlocks Premium and No-Ads across the entire app dynamically.
+ * Anchored by unique strings: "app_pref.SUBSCRIPTION_EXPIRE_DATE", "KEY_PURCHASE_TYPE", and "subs".
  */
 object MoneyLoverIsSubscriptionActiveFingerprint : Fingerprint(
-    definingClass = "Lcom/zoostudio/moneylover/preference/a;",
-    name = "l0",
     returnType = "Z",
     parameters = emptyList(),
-    strings = listOf("app_pref.SUBSCRIPTION_EXPIRE_DATE", "KEY_PURCHASE_TYPE")
+    strings = listOf("app_pref.SUBSCRIPTION_EXPIRE_DATE", "KEY_PURCHASE_TYPE", "subs")
 )
 
 /**
- * Root fingerprint matching preference.a.e0() method (isSubscriptionLinkWalletActive check).
- * Unlocks Linked Wallet (bank sync) features.
+ * Fingerprint matching linked wallet subscription check method (preference.a.e0()).
+ * Unlocks Linked Wallet (bank sync) features dynamically.
+ * Anchored by unique string: "app_pref.SUBSCRIPTION_LINK_WALLET_EXPIRE_DATE".
  */
 object MoneyLoverIsSubscriptionLinkWalletActiveFingerprint : Fingerprint(
-    definingClass = "Lcom/zoostudio/moneylover/preference/a;",
-    name = "e0",
     returnType = "Z",
     parameters = emptyList(),
     strings = listOf("app_pref.SUBSCRIPTION_LINK_WALLET_EXPIRE_DATE")
 )
 
 /**
- * Root fingerprint matching preference.a.b0() method (isBpActive check).
- * Unlocks BP (Business/Budget Plan) features.
+ * Fingerprint matching BP feature expiration check method (preference.a.b0()).
+ * Unlocks BP (Business/Budget Plan) features dynamically.
+ * Anchored by unique string: "KEY_BP_EXPIRE".
  */
 object MoneyLoverIsBpActiveFingerprint : Fingerprint(
-    definingClass = "Lcom/zoostudio/moneylover/preference/a;",
-    name = "b0",
     returnType = "Z",
     parameters = emptyList(),
     strings = listOf("KEY_BP_EXPIRE")
