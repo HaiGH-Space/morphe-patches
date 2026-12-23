@@ -20,8 +20,8 @@ val payback3RemoveAdsPatch = patch(
             Payback3AdsAllowedFingerprint.method.addInstructions(
                 0,
                 """
-                    const/4 v0, 0x0
-                    return v0
+                    const/4 t0, 0x0
+                    return t0
                 """.trimIndent()
             )
         } catch (_: Throwable) {
