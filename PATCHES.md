@@ -1,6 +1,6 @@
 # 🧩 Patches Reference
 
-> Automatically generated for **v1.16.0-dev.2** from `patches-list.json`. Do not edit by hand.
+> Automatically generated for **v1.16.0** from `patches-list.json`. Do not edit by hand.
 
 ## Universal Patches <img src=".github/assets/universal-icon.svg" width="28" height="28" alt="universal" style="vertical-align: middle;">
 
@@ -190,6 +190,20 @@ Patches that apply to any package.
 
 #### Unlock subscription
 *Unlocks subscription and features for Mealbird.*
+
+- **Default**: `True`
+
+## Money Lover (`com.bookmark.money`) <img src="https://play-lh.googleusercontent.com/W76rhj8gFl_qkHXq8PVGTqIXzOyprtL1xg5yZ2qm-Jf2JdPDDnk3wQxVfY8ZNBR972uxS32OaZOnghiT9FcZh34=s96-rw" width="28" height="28" alt="com.bookmark.money" style="vertical-align: middle;">
+
+### Patches
+
+#### MicroG Support
+*Support login via MicroG RE*
+
+- **Default**: `False`
+
+#### Unlock Premium
+*Unlocks local Premium features (unlimited wallets &amp; budgets, CSV/Excel export, no ads). Online bank sync (Linked Wallet) requires server-side API.*
 
 - **Default**: `True`
 
