@@ -1,3 +1,9 @@
+## [1.16.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.16.0-dev.1...v1.16.0-dev.2) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **Payback 3:** Update infinite money, fix the issue with continuous currency updates in the game ([25c1a6f](https://github.com/HaiGH-Space/morphe-patches/commit/25c1a6f062d5af62b7d293392643160378ab99a2))
+
 ## [1.16.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.15.0...v1.16.0-dev.1) (2026-12-22)
 
 ### ✨ New Features

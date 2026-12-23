@@ -1,6 +1,6 @@
 # 🧩 Patches Reference
 
-> Automatically generated for **v1.16.0-dev.1** from `patches-list.json`. Do not edit by hand.
+> Automatically generated for **v1.16.0-dev.2** from `patches-list.json`. Do not edit by hand.
 
 ## Universal Patches <img src=".github/assets/universal-icon.svg" width="28" height="28" alt="universal" style="vertical-align: middle;">
 
@@ -254,7 +254,7 @@ Patches that apply to any package.
 ### Patches
 
 #### Full Money &amp; Unlocks
-*Unlocks all in-app purchases and grants 999,999 coins on game startup and resume.*
+*Unlocks all in-app purchases and grants 99,999,999 coins directly on game startup.*
 
 - **Default**: `True`
 

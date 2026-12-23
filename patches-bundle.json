@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-22T15:07:04",
-  "description": "## [1.16.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.15.0...v1.16.0-dev.1) (2026-12-22)\n\n### ✨ New Features\n\n* **Payback 3:** add ad removal and get money auto by ads ([2cd6548](https://github.com/HaiGH-Space/morphe-patches/commit/2cd654815d430dc9e76e2dc40f2b60fa1f355209))\n* **Tiimo:** Support login google via MicroG and unlock subscription ([b52fe59](https://github.com/HaiGH-Space/morphe-patches/commit/b52fe59f19e0d91708fe1e6890f80c86517833c6))",
-  "download_url": "https://github.com/HaiGH-Space/morphe-patches/releases/download/v1.16.0-dev.1/patches-1.16.0-dev.1.mpp",
+  "created_at": "2026-12-23T06:12:22",
+  "description": "## [1.16.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.16.0-dev.1...v1.16.0-dev.2) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **Payback 3:** Update infinite money, fix the issue with continuous currency updates in the game ([25c1a6f](https://github.com/HaiGH-Space/morphe-patches/commit/25c1a6f062d5af62b7d293392643160378ab99a2))",
+  "download_url": "https://github.com/HaiGH-Space/morphe-patches/releases/download/v1.16.0-dev.2/patches-1.16.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.16.0-dev.1",
+  "version": "1.16.0-dev.2",
   "public_key": "HUi0BpOmMf/Xc5rHy2EMLRHNWvqAw4p8rPl0aQJkRjw="
 }
