@@ -14,14 +14,22 @@ import app.morphe.patcher.patch.listApkEntries
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
+import app.morphe.patcher.patch.stringOption
 import app.morphe.patcher.util.returnEarly
 import org.w3c.dom.Element
+import java.io.File
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URI
 
 private const val IDENTITY_CRISIS_EXTENSION_CLASS_DESCRIPTOR = "Ltop/madkarma/universal/signature/IdentityCrisis;"
 private val SUPPORTED_ABIS = listOf("arm64-v8a", "armeabi-v7a")
+private const val DEFAULT_DOWNLOAD_BASE_URL = "https://github.com/HaiGH-Space/morphe-patches/releases/download/origin-apk/"
 
-@Suppress("unused")
-val bypassPairipIntegrityPatch: Patch = patch(
+fun bypassPairipIntegrityPatch(
+    originalApkFileName: String = "base.apk",
+    downloadBaseUrl: String = DEFAULT_DOWNLOAD_BASE_URL
+): Patch = patch(
     name = "Bypass PairIP Integrity",
     description = "Redirects PairIP VM raw APK file opens at the native layer using PLT/GOT hooking, disables telemetry collection, and neutralizes PairIP license checks to bypass Play Integrity verification.",
     default = false
@@ -55,12 +63,49 @@ val bypassPairipIntegrityPatch: Patch = patch(
             target.parentFile?.mkdirs()
             stream.use { input -> target.outputStream().use { output -> input.copyTo(output) } }
         }
-        for (assetPath in listOf("assets/IdentityCrisis/base.apk.delta", "assets/IdentityCrisis/base.apk")) {
+
+        val apkFileName = originalApkFileName.ifBlank { "base.apk" }
+        val candidatePaths = listOf(
+            "assets/IdentityCrisis/$apkFileName",
+            "assets/IdentityCrisis/base.apk"
+        ).distinct()
+
+        var streamFound = false
+
+        for (assetPath in candidatePaths) {
             val stream = loader.getResourceAsStream(assetPath) ?: continue
             val target = resourceFile(assetPath, false)
             target.parentFile?.mkdirs()
             stream.use { input -> target.outputStream().use { output -> input.copyTo(output) } }
+
+            val defaultTargetName = "assets/IdentityCrisis/base.apk"
+            if (assetPath != defaultTargetName) {
+                val defaultTarget = resourceFile(defaultTargetName, false)
+                defaultTarget.parentFile?.mkdirs()
+                target.copyTo(defaultTarget, overwrite = true)
+            }
+            streamFound = true
             break
+        }
+
+        if (!streamFound) {
+            val urlString = if (downloadBaseUrl.endsWith("/")) "$downloadBaseUrl$apkFileName" else "$downloadBaseUrl/$apkFileName"
+            try {
+                val target = resourceFile("assets/IdentityCrisis/$apkFileName", false)
+                target.parentFile?.mkdirs()
+                downloadApkFromUrl(urlString, target)
+
+                val defaultTarget = resourceFile("assets/IdentityCrisis/base.apk", false)
+                if (target.absolutePath != defaultTarget.absolutePath) {
+                    defaultTarget.parentFile?.mkdirs()
+                    target.copyTo(defaultTarget, overwrite = true)
+                }
+            } catch (e: Exception) {
+                throw PatchException(
+                    "Original APK '$apkFileName' was not found in patch resources and download from $urlString failed: ${e.message}",
+                    e
+                )
+            }
         }
 
         // 1. Manifest Cleaning & Telemetry Switch Deactivation
@@ -187,4 +232,47 @@ val bypassPairipIntegrityPatch: Patch = patch(
             }
         }
     }
+}
+
+val bypassPairipIntegrityPatch: Patch = bypassPairipIntegrityPatch()
+
+private fun downloadApkFromUrl(urlString: String, outputFile: File) {
+    var currentUrl = urlString
+    var redirects = 0
+    val maxRedirects = 5
+
+    while (redirects < maxRedirects) {
+        val connection = (URI(currentUrl).toURL().openConnection() as HttpURLConnection).apply {
+            requestMethod = "GET"
+            connectTimeout = 15000
+            readTimeout = 60000
+            instanceFollowRedirects = true
+        }
+
+        val code = connection.responseCode
+        if (code == HttpURLConnection.HTTP_MOVED_TEMP ||
+            code == HttpURLConnection.HTTP_MOVED_PERM ||
+            code == 307 || code == 308) {
+            val location = connection.getHeaderField("Location")
+            if (!location.isNullOrBlank()) {
+                currentUrl = location
+                redirects++
+                continue
+            }
+        }
+
+        if (code != HttpURLConnection.HTTP_OK) {
+            throw IOException("HTTP response code $code")
+        }
+
+        outputFile.parentFile?.mkdirs()
+        connection.inputStream.use { input ->
+            outputFile.outputStream().use { output ->
+                input.copyTo(output)
+            }
+        }
+        return
+    }
+
+    throw IOException("Too many redirects downloading from $urlString")
 }
