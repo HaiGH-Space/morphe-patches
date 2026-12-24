@@ -132,3 +132,7 @@ node_modules/
 # Ignore IDEA files
 .idea/
 local.properties
+
+# Built native libraries & CMake build output
+patches/src/main/resources/lib/
+extensions/pairip-vm/src/main/cpp/build/
