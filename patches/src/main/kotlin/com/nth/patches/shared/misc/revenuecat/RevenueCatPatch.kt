@@ -4,7 +4,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
-import com.nth.patches.shared.misc.pairip.removePairipProtectionPatch
+import com.nth.patches.shared.misc.pairip.licensecheck.removePairipProtectionPatch
 
 /**
  * Reusable shared factory function for RevenueCat-based in-app purchase & entitlement unlock patches.

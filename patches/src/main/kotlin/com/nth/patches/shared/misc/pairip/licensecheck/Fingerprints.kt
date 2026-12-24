@@ -8,7 +8,7 @@
  * Commit d3c02d333b9477ec50039093fc3b3641e3f1cbd0 (2026-07-24),
  * patches/src/main/kotlin/hoodles/morphe/patches/shared/misc/pairip/Fingerprints.kt
  */
-package com.nth.patches.shared.misc.pairip
+package com.nth.patches.shared.misc.pairip.licensecheck
 
 import app.morphe.patcher.Fingerprint
 

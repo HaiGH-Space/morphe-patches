@@ -2,7 +2,7 @@
  * Copyright (C) 2026 hxreborn
  * SPDX-License-Identifier: GPL-3.0-only
  */
-package com.nth.patches.shared.misc.pairip
+package com.nth.patches.shared.misc.pairip.licensecheck
 
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.classDefByOrNull
