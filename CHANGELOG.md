@@ -1,3 +1,10 @@
+## [1.17.0-dev.3](https://github.com/HaiGH-Space/morphe-patches/compare/v1.17.0-dev.2...v1.17.0-dev.3) (2026-12-24)
+
+### ✨ New Features
+
+* add automated CMake build task for native libIdentityCrisis libraries and update CI workflow ([0cffbde](https://github.com/HaiGH-Space/morphe-patches/commit/0cffbde456feb25fa4a5da4f4624a956bb96ef6c))
+* **pairip-vm:** add native file redirection, syscall hooking, and process view extensions ([dcc43ba](https://github.com/HaiGH-Space/morphe-patches/commit/dcc43ba631e9c360bd77c52705d3c2c17b3f7acd))
+
 ## [1.17.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.17.0-dev.1...v1.17.0-dev.2) (2026-12-24)
 
 ### 🐛 Bug Fixes
