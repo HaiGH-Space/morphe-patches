@@ -28,13 +28,14 @@
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-### 📦 Patches List (v1.17.0)
+### 📦 Patches List (v1.18.0-dev.1)
 
 For full patch descriptions and options, see [PATCHES.md](PATCHES.md).
 
 | App | Patches | Target Versions |
 | :--- | :---: | :--- |
 | <img src=".github/assets/universal-icon.svg" width="24" height="24" alt="universal" style="vertical-align: middle;"> [**Universal Patches**](#universal-patches) | 3 | ALL |
+| <img src="https://play-lh.googleusercontent.com/koTq5bb_ZNHbO9O8VYa9ZROwDNEluTqUQcOoneNG5ArkHCE3Gz-AceUAU91KxEd6McekmzS3t-vTFb2EYkAo=s96-rw" width="24" height="24" alt="com.niven.translator" style="vertical-align: middle;"> [**Bubble Screen Translate**](#bubble-screen-translate-comniventranslator)<br><code>com.niven.translator</code> | 1 | <code>4.5.9</code> |
 | <img src="https://play-lh.googleusercontent.com/pcsb/AEecphYotbrlZx11f9TDO1rMoryNQSgHf16w0SgEn0xQpx31mei2ZDoo3JnoL4lU1dFcDYf2dSpFGhJw7xDy8zvApa4hIQLSVPg=s96-rw" width="24" height="24" alt="com.chesspatterns.app" style="vertical-align: middle;"> [**Chess Patterns**](#chess-patterns-comchesspatternsapp)<br><code>com.chesspatterns.app</code> | 2 | <code>1.6.0</code> |
 | <img src="https://play-lh.googleusercontent.com/1j9ETKhdM6QH0ZxYFIBgbHB71Wj6dR-xVIGGsUiMYhpiSlfRbEvTowAowptkqMh30WtHnXAWBP1szbvREs71Ow=s96-rw" width="24" height="24" alt="com.chilllive.chillwallpaperproject" style="vertical-align: middle;"> [**Chill Wallpaper**](#chill-wallpaper-comchilllivechillwallpaperproject)<br><code>com.chilllive.chillwallpaperproject</code> | 1 | <code>1.2.7.6</code> |
 | <img src="https://play-lh.googleusercontent.com/N6FzWKwrry0q0mUo_OPpMvxYzbXjsf6a4jygKXBPp41NFgXYL1KWRfuS6-IeJgHgOJfwJhwPOJPwjEzM8uxgfA=s96-rw" width="24" height="24" alt="com.chineseskill" style="vertical-align: middle;"> [**ChineseSkill**](#chineseskill-comchineseskill)<br><code>com.chineseskill</code> | 2 | <code>6.6.84</code> |
