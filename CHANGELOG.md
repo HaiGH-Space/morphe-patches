@@ -1,3 +1,14 @@
+## [1.17.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.16.1...v1.17.0-dev.1) (2026-12-24)
+
+### ✨ New Features
+
+* Add PairIP VM integrity bypass patch and IdentityCrisis native file redirection extension ([045c596](https://github.com/HaiGH-Space/morphe-patches/commit/045c596f91f72df6cad7d4866c7a6799af834ef3))
+* **KLWP:** Add Unlock Pro ([2cc0f01](https://github.com/HaiGH-Space/morphe-patches/commit/2cc0f014cecf71d52044a5575cd5bd79b525c94b))
+* **KWGT:** Add Unlock Pro ([a6cf693](https://github.com/HaiGH-Space/morphe-patches/commit/a6cf6935ca08d444b8e306097af6eccb0dd73060))
+* **KWGT:** Unlock Pro features and bypass license checks ([a14405a](https://github.com/HaiGH-Space/morphe-patches/commit/a14405a316db593d032c9cd1e69f7f7c13be03cc))
+* **PairIP:** Add package-based APK resolution and dynamic fallback download ([a0cf2ad](https://github.com/HaiGH-Space/morphe-patches/commit/a0cf2aded7a53d32f409f860a0c335f358299535))
+* **pairip:** support custom APK filenames and dynamic download fallback in PairIP integrity patch ([ca1388f](https://github.com/HaiGH-Space/morphe-patches/commit/ca1388fd11d0e7030b51716509449f76cbd91920))
+
 ## [1.16.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.16.0...v1.16.1) (2026-12-24)
 
 ### 🐛 Bug Fixes
