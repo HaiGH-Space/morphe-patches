@@ -28,7 +28,7 @@
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-### 📦 Patches List (v1.17.0-dev.5)
+### 📦 Patches List (v1.17.0)
 
 For full patch descriptions and options, see [PATCHES.md](PATCHES.md).
 
@@ -41,6 +41,7 @@ For full patch descriptions and options, see [PATCHES.md](PATCHES.md).
 | <img src="https://play-lh.googleusercontent.com/pqFmHbv3xch90DSVOb5yPXiTSzhRUNeKwayFQog3ljIBfvDGyUBAJv7wX1ympc5mE__G6Mult5pd4siYXsp4Bg=s96-rw" width="24" height="24" alt="com.duolingo" style="vertical-align: middle;"> [**Duolingo**](#duolingo-comduolingo)<br><code>com.duolingo</code> | 2 | <code>6.107.4</code> |
 | <img src="https://play-lh.googleusercontent.com/TwDRIekqMRBFSZef-olqyuq-u4HjhsGs99VjQDw_-fKaM_V-72zfPHV_z7dmUsxAOFOHnQJXsCLhs1jQjoFXeg=s96-rw" width="24" height="24" alt="com.wonder" style="vertical-align: middle;"> [**Elevate - Brain Training**](#elevate---brain-training-comwonder)<br><code>com.wonder</code> | 1 | <code>5.268.0</code> |
 | <img src="https://play-lh.googleusercontent.com/8V5bgOrPvwkDlOaTqH9nuz4J0HWjvIyMCBq8aPP9ow9dfDHRqF-HlQmgW3IZnwXJa3_p-LofZnwQKIcxBw33=s96-rw" width="24" height="24" alt="app.expressiveisland" style="vertical-align: middle;"> [**Expressive Island**](#expressive-island-appexpressiveisland)<br><code>app.expressiveisland</code> | 1 | <code>0.1.29</code> ... <code>0.1.46</code> |
+| <img src="https://play-lh.googleusercontent.com/P2RTfxoz2j2QxjhclQNlwyF3faIpSZnaXW9l16sTzr17rdf2n6PtnzRBYbwQJpPy9_JTTS_nX0LtmG4Z3bDJ=s96-rw" width="24" height="24" alt="co.thefabulous.app" style="vertical-align: middle;"> [**Fabulous: Daily Habit Tracker**](#fabulous-daily-habit-tracker-cothefabulousapp)<br><code>co.thefabulous.app</code> | 1 | <code>25.1</code> |
 | <img src="https://play-lh.googleusercontent.com/FlxJ1nPxOLWPqiNAVh54NWHT0J7lxizvtYgtNyHQOjjV15rIcxm53eAfE6kOQMAcvfI76l0BFcPwEdXkbkT1qA=s96-rw" width="24" height="24" alt="com.foxit.mobile.pdf.lite" style="vertical-align: middle;"> [**Foxit PDF Editor**](#foxit-pdf-editor-comfoxitmobilepdflite)<br><code>com.foxit.mobile.pdf.lite</code> | 3 | <code>2026.6.0.1026.0325</code> |
 | <img src="https://play-lh.googleusercontent.com/QFkl81Gm2q1J6FOlkRcDgN8W2ztVead5IBE35egJRo9RiVN4rybhj_fkk6rpxhlJd8InKaTJW8nS_0CLF7Qxzw=s96-rw" width="24" height="24" alt="com.gaminik.i18n" style="vertical-align: middle;"> [**Gaminik**](#gaminik-comgaminiki18n)<br><code>com.gaminik.i18n</code> | 4 | <code>6.1.1</code> |
 | <img src="https://play-lh.googleusercontent.com/Pll4Y9Ox-dbIm5WU3o_2IIoatZNEj1ypJcmgblLVor9wilgUothakESjSxopgX7cITaRCGrqX7jou4fEn69Wfts=s96-rw" width="24" height="24" alt="org.kustom.wallpaper" style="vertical-align: middle;"> [**KLWP Live Wallpaper Maker**](#klwp-live-wallpaper-maker-orgkustomwallpaper)<br><code>org.kustom.wallpaper</code> | 1 | <code>3.83b635712</code> |

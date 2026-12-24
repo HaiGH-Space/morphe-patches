@@ -1,6 +1,6 @@
 # 🧩 Patches Reference
 
-> Automatically generated for **v1.17.0-dev.5** from `patches-list.json`. Do not edit by hand.
+> Automatically generated for **v1.17.0** from `patches-list.json`. Do not edit by hand.
 
 ## Universal Patches <img src=".github/assets/universal-icon.svg" width="28" height="28" alt="universal" style="vertical-align: middle;">
 
@@ -99,6 +99,17 @@ Patches that apply to any package.
 
 #### Unlock Pro
 *Unlocks Expressive Island Pro features, lifetime subscription status, and all premium integrations permanently.*
+
+- **Default**: `True`
+
+## Fabulous: Daily Habit Tracker (`co.thefabulous.app`) <img src="https://play-lh.googleusercontent.com/P2RTfxoz2j2QxjhclQNlwyF3faIpSZnaXW9l16sTzr17rdf2n6PtnzRBYbwQJpPy9_JTTS_nX0LtmG4Z3bDJ=s96-rw" width="28" height="28" alt="co.thefabulous.app" style="vertical-align: middle;">
+
+**Supported Versions**: `25.1`
+
+### Patches
+
+#### Unlock Premium &amp; Journeys
+*Unlocks Fabulous premium status and lifetime entitlement across the app and rule engine, and bypasses PairIP integrity and virtualization.*
 
 - **Default**: `True`
 

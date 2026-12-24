@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.17.0-dev.5",
+  "version": "1.17.0",
   "patches": [
     {
       "name": "Ad & Tracker Removal",
@@ -1135,6 +1135,38 @@
             {
               "version": null,
               "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Premium & Journeys",
+      "description": "Unlocks Fabulous premium status and lifetime entitlement across the app and rule engine, and bypasses PairIP integrity and virtualization.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "co.thefabulous.app",
+          "name": "Fabulous: Daily Habit Tracker",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#3F51B5",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "25.1",
+              "versionCodes": {
+                "ARM64_V8A": 250101,
+                "ARMEABI_V7A": 250101,
+                "X86_64": 250101,
+                "X86": 250101
+              },
               "isExperimental": false,
               "minSdk": null,
               "description": null
