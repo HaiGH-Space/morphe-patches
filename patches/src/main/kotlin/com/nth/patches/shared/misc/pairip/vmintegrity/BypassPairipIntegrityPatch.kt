@@ -20,6 +20,12 @@ import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URI
+import javax.net.ssl.HttpsURLConnection
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManagerFactory
+import java.security.KeyStore
+import java.security.SecureRandom
 
 private const val IDENTITY_CRISIS_EXTENSION_CLASS_DESCRIPTOR = "Ltop/madkarma/universal/signature/IdentityCrisis;"
 private val SUPPORTED_ABIS = listOf("arm64-v8a", "armeabi-v7a")
@@ -253,42 +259,64 @@ fun bypassPairipIntegrityPatch(
 
 val bypassPairipIntegrityPatch: Patch = bypassPairipIntegrityPatch()
 
+private fun createAndroidSslSocketFactoryOrNull(): SSLSocketFactory? = try {
+    val keyStore = KeyStore.getInstance("AndroidCAStore").apply { load(null) }
+    val tmf = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm()).apply {
+        init(keyStore)
+    }
+    SSLContext.getInstance("TLS").apply {
+        init(null, tmf.trustManagers, SecureRandom())
+    }.socketFactory
+} catch (_: Exception) {
+    null
+}
+
 private fun downloadApkFromUrl(urlString: String, outputFile: File) {
+    val androidSslSocketFactory = createAndroidSslSocketFactoryOrNull()
     var currentUrl = urlString
     var redirects = 0
     val maxRedirects = 5
 
     while (redirects < maxRedirects) {
-        val connection = (URI(currentUrl).toURL().openConnection() as HttpURLConnection).apply {
+        val url = URI(currentUrl).toURL()
+        val connection = (url.openConnection() as HttpURLConnection).apply {
+            if (this is HttpsURLConnection && androidSslSocketFactory != null) {
+                sslSocketFactory = androidSslSocketFactory
+            }
             requestMethod = "GET"
             connectTimeout = 15000
             readTimeout = 60000
-            instanceFollowRedirects = true
+            instanceFollowRedirects = false
         }
 
-        val code = connection.responseCode
-        if (code == HttpURLConnection.HTTP_MOVED_TEMP ||
-            code == HttpURLConnection.HTTP_MOVED_PERM ||
-            code == 307 || code == 308) {
-            val location = connection.getHeaderField("Location")
-            if (!location.isNullOrBlank()) {
-                currentUrl = location
-                redirects++
-                continue
+        try {
+            val code = connection.responseCode
+            if (code == HttpURLConnection.HTTP_MOVED_TEMP ||
+                code == HttpURLConnection.HTTP_MOVED_PERM ||
+                code == 307 || code == 308
+            ) {
+                val location = connection.getHeaderField("Location")
+                if (!location.isNullOrBlank()) {
+                    currentUrl = URI(currentUrl).resolve(location).toString()
+                    redirects++
+                    continue
+                }
             }
-        }
 
-        if (code != HttpURLConnection.HTTP_OK) {
-            throw IOException("HTTP response code $code")
-        }
-
-        outputFile.parentFile?.mkdirs()
-        connection.inputStream.use { input ->
-            outputFile.outputStream().use { output ->
-                input.copyTo(output)
+            if (code != HttpURLConnection.HTTP_OK) {
+                throw IOException("HTTP response code $code")
             }
+
+            outputFile.parentFile?.mkdirs()
+            connection.inputStream.use { input ->
+                outputFile.outputStream().use { output ->
+                    input.copyTo(output)
+                }
+            }
+            return
+        } finally {
+            connection.disconnect()
         }
-        return
     }
 
     throw IOException("Too many redirects downloading from $urlString")
