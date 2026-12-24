@@ -1,3 +1,9 @@
+## [1.17.0-dev.4](https://github.com/HaiGH-Space/morphe-patches/compare/v1.17.0-dev.3...v1.17.0-dev.4) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* **KLWP:** update signature fingerprint ([f3a312f](https://github.com/HaiGH-Space/morphe-patches/commit/f3a312fae464055512abfa57a4a7e0f1a6cb7bb1))
+
 ## [1.17.0-dev.3](https://github.com/HaiGH-Space/morphe-patches/compare/v1.17.0-dev.2...v1.17.0-dev.3) (2026-12-24)
 
 ### ✨ New Features
