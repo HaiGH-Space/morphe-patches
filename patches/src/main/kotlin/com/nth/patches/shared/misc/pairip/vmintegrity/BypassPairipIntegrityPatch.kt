@@ -14,7 +14,6 @@ import app.morphe.patcher.patch.listApkEntries
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
-import app.morphe.patcher.patch.stringOption
 import app.morphe.patcher.util.returnEarly
 import org.w3c.dom.Element
 import java.io.File
@@ -43,72 +42,7 @@ fun bypassPairipIntegrityPatch(
             throw PatchException("PairIP Play Keystore VM encryption is active in target APK and cannot be bypassed dynamically.")
         }
 
-        // 0. Embed libIdentityCrisis.so only for ABIs present in the target APK (to avoid
-        //    breaking Android's native library extraction), plus optional original APK asset.
-        val loader = object {}.javaClass.classLoader
-        val appNativeLibs = listApkEntries("lib/").filter { it.endsWith(".so") }
-        val targetAbis = if (appNativeLibs.isEmpty()) {
-            SUPPORTED_ABIS
-        } else {
-            SUPPORTED_ABIS.filter { abi -> appNativeLibs.any { it.startsWith("lib/$abi/") } }
-        }
-        if (targetAbis.isEmpty()) {
-            throw PatchException("No supported native ABI found in target APK (supported: ${SUPPORTED_ABIS.joinToString()}).")
-        }
-
-        for (abi in targetAbis) {
-            val resPath = "lib/$abi/libIdentityCrisis.so"
-            val stream = loader.getResourceAsStream(resPath) ?: continue
-            val target = resourceFile(resPath, false)
-            target.parentFile?.mkdirs()
-            stream.use { input -> target.outputStream().use { output -> input.copyTo(output) } }
-        }
-
-        val apkFileName = originalApkFileName.ifBlank { "base.apk" }
-        val candidatePaths = listOf(
-            "assets/IdentityCrisis/$apkFileName",
-            "assets/IdentityCrisis/base.apk"
-        ).distinct()
-
-        var streamFound = false
-
-        for (assetPath in candidatePaths) {
-            val stream = loader.getResourceAsStream(assetPath) ?: continue
-            val target = resourceFile(assetPath, false)
-            target.parentFile?.mkdirs()
-            stream.use { input -> target.outputStream().use { output -> input.copyTo(output) } }
-
-            val defaultTargetName = "assets/IdentityCrisis/base.apk"
-            if (assetPath != defaultTargetName) {
-                val defaultTarget = resourceFile(defaultTargetName, false)
-                defaultTarget.parentFile?.mkdirs()
-                target.copyTo(defaultTarget, overwrite = true)
-            }
-            streamFound = true
-            break
-        }
-
-        if (!streamFound) {
-            val urlString = if (downloadBaseUrl.endsWith("/")) "$downloadBaseUrl$apkFileName" else "$downloadBaseUrl/$apkFileName"
-            try {
-                val target = resourceFile("assets/IdentityCrisis/$apkFileName", false)
-                target.parentFile?.mkdirs()
-                downloadApkFromUrl(urlString, target)
-
-                val defaultTarget = resourceFile("assets/IdentityCrisis/base.apk", false)
-                if (target.absolutePath != defaultTarget.absolutePath) {
-                    defaultTarget.parentFile?.mkdirs()
-                    target.copyTo(defaultTarget, overwrite = true)
-                }
-            } catch (e: Exception) {
-                throw PatchException(
-                    "Original APK '$apkFileName' was not found in patch resources and download from $urlString failed: ${e.message}",
-                    e
-                )
-            }
-        }
-
-        // 1. Manifest Cleaning & Telemetry Switch Deactivation
+        // 1. Manifest Cleaning & Telemetry Switch Deactivation & Package Name Extraction
         val packageName = document("AndroidManifest.xml").use { doc ->
             val pkg = doc.documentElement.getAttribute("package")
             val appList = doc.getElementsByTagName("application")
@@ -162,7 +96,90 @@ fun bypassPairipIntegrityPatch(
             pkg
         }
 
-        // 2. LicenseClient Neutralization (initializeLicenseCheck is handled by removePairipProtectionPatch)
+        // 0. Embed libIdentityCrisis.so only for ABIs present in the target APK (to avoid
+        //    breaking Android's native library extraction), plus original APK asset.
+        val loader = object {}.javaClass.classLoader
+        val appNativeLibs = listApkEntries("lib/").filter { it.endsWith(".so") }
+        val targetAbis = if (appNativeLibs.isEmpty()) {
+            SUPPORTED_ABIS
+        } else {
+            SUPPORTED_ABIS.filter { abi -> appNativeLibs.any { it.startsWith("lib/$abi/") } }
+        }
+        if (targetAbis.isEmpty()) {
+            throw PatchException("No supported native ABI found in target APK (supported: ${SUPPORTED_ABIS.joinToString()}).")
+        }
+
+        for (abi in targetAbis) {
+            val resPath = "lib/$abi/libIdentityCrisis.so"
+            val stream = loader.getResourceAsStream(resPath) ?: continue
+            val target = resourceFile(resPath, false)
+            target.parentFile?.mkdirs()
+            stream.use { input -> target.outputStream().use { output -> input.copyTo(output) } }
+        }
+
+        val apkFileName = originalApkFileName.ifBlank { "base.apk" }
+        val candidateNames = buildList {
+            if (apkFileName != "base.apk") {
+                add(apkFileName)
+            }
+            if (!packageName.isNullOrBlank()) {
+                add("$packageName.apk")
+            }
+            add("base.apk")
+        }.distinct()
+
+        var streamFound = false
+
+        // Try local patch resources first
+        for (name in candidateNames) {
+            val assetPath = "assets/IdentityCrisis/$name"
+            val stream = loader.getResourceAsStream(assetPath) ?: continue
+            val target = resourceFile(assetPath, false)
+            target.parentFile?.mkdirs()
+            stream.use { input -> target.outputStream().use { output -> input.copyTo(output) } }
+
+            val defaultTargetName = "assets/IdentityCrisis/base.apk"
+            if (assetPath != defaultTargetName) {
+                val defaultTarget = resourceFile(defaultTargetName, false)
+                defaultTarget.parentFile?.mkdirs()
+                target.copyTo(defaultTarget, overwrite = true)
+            }
+            streamFound = true
+            break
+        }
+
+        // Try downloading online from GitHub Releases if not found locally
+        if (!streamFound) {
+            val downloadErrors = mutableListOf<String>()
+            for (name in candidateNames) {
+                val baseUrl = if (downloadBaseUrl.endsWith("/")) downloadBaseUrl else "$downloadBaseUrl/"
+                val urlString = "$baseUrl$name"
+                try {
+                    val target = resourceFile("assets/IdentityCrisis/$name", false)
+                    target.parentFile?.mkdirs()
+                    downloadApkFromUrl(urlString, target)
+
+                    val defaultTarget = resourceFile("assets/IdentityCrisis/base.apk", false)
+                    if (target.absolutePath != defaultTarget.absolutePath) {
+                        defaultTarget.parentFile?.mkdirs()
+                        target.copyTo(defaultTarget, overwrite = true)
+                    }
+                    streamFound = true
+                    break
+                } catch (e: Exception) {
+                    downloadErrors.add("$urlString (${e.message})")
+                }
+            }
+
+            if (!streamFound) {
+                throw PatchException(
+                    "Original APK was not found in local patch resources, and online download failed for candidate URLs:\n" +
+                            downloadErrors.joinToString("\n")
+                )
+            }
+        }
+
+        // 2. LicenseClient Neutralization
         val licenseClientDef = classDefByOrNull(LICENSE_CLIENT_CLASS)
         if (licenseClientDef != null) {
             val mutableClient = mutableClassDefBy(licenseClientDef)
