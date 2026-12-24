@@ -11,7 +11,7 @@ import com.nth.patches.shared.misc.pairip.vmintegrity.bypassPairipIntegrityPatch
 @Suppress("unused")
 val klwpProPatch = patch(
     name = "Unlock Pro",
-    description = "Unlocks KLWP Pro features and bypasses license checks.",
+    description = "Unlocks KLWP Pro features and bypasses license checks. Automatically downloads the original APK from GitHub Releases during patching.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_KLWP)
