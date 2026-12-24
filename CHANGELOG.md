@@ -1,3 +1,9 @@
+## [1.17.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.17.0-dev.1...v1.17.0-dev.2) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* **KLWP:** Add app signature ([61fa897](https://github.com/HaiGH-Space/morphe-patches/commit/61fa897ef7d83350ee3fc082f3bd8fb25077a206))
+
 ## [1.17.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.16.1...v1.17.0-dev.1) (2026-12-24)
 
 ### ✨ New Features

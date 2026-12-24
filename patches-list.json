@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.17.0-dev.1",
+  "version": "1.17.0-dev.2",
   "patches": [
     {
       "name": "Ad & Tracker Removal",
@@ -1357,7 +1357,9 @@
           "description": null,
           "apkFileType": "APKM",
           "appIconColor": null,
-          "signatures": null,
+          "signatures": [
+            "bfe5cd5ee4f81c5a29cd335b89e9e31208d0289a5e5b4ba2d49bad065b450a4c"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
