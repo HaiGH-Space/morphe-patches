@@ -15,6 +15,9 @@ object KLWPConstants {
         name = "KLWP Live Wallpaper Maker",
         packageName = KLWP_PACKAGE_NAME,
         apkFileType = ApkFileType.APKM,
+        signatures = setOf(
+            "bfe5cd5ee4f81c5a29cd335b89e9e31208d0289a5e5b4ba2d49bad065b450a4c"
+        ),
         targets = listOf(
             AppTarget(
                 version = "3.83b635712",
