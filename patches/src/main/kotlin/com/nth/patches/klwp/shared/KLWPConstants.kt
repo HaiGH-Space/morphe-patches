@@ -16,7 +16,7 @@ object KLWPConstants {
         packageName = KLWP_PACKAGE_NAME,
         apkFileType = ApkFileType.APKM,
         signatures = setOf(
-            "bfe5cd5ee4f81c5a29cd335b89e9e31208d0289a5e5b4ba2d49bad065b450a4c"
+            "62beafc9b4eb12ac6b242b0420f11b4b3c3f7dd3c0eb732e5d791a66776cc274"
         ),
         targets = listOf(
             AppTarget(
