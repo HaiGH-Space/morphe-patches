@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026 HaiGH-Space
+ * SPDX-License-Identifier: GPL-3.0-only
  */
 package com.nth.patches.klwp.pro
 
