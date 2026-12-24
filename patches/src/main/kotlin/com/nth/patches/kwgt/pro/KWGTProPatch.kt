@@ -5,7 +5,7 @@ package com.nth.patches.kwgt.pro
 
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
-import com.nth.patches.kwgt.shared.KwgtConstants.COMPATIBILITY_KWGT
+import com.nth.patches.kwgt.shared.KWGTConstants.COMPATIBILITY_KWGT
 import com.nth.patches.shared.misc.pairip.vmintegrity.bypassPairipIntegrityPatch
 
 @Suppress("unused")
@@ -15,7 +15,7 @@ val kwgtProPatch = patch(
     default = true
 ) {
     compatibleWith(COMPATIBILITY_KWGT)
-    dependsOn(bypassPairipIntegrityPatch("org.kustom.widget.apk"))
+    dependsOn(bypassPairipIntegrityPatch)
 
     execute {
         LicenseStateIsLicensedFingerprint.method.returnEarly(true)

@@ -9,7 +9,7 @@ import app.morphe.patcher.patch.Compatibility
 
 internal const val KWGT_PACKAGE_NAME = "org.kustom.widget"
 
-object KwgtConstants {
+object KWGTConstants {
     val COMPATIBILITY_KWGT = Compatibility(
         name = "KWGT Kustom Widget Maker",
         packageName = KWGT_PACKAGE_NAME,
