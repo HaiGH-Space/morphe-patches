@@ -9,6 +9,16 @@ object MoneyLoverConstants {
         name = "Money Lover",
         packageName = "com.bookmark.money",
         apkFileType = ApkFileType.XAPK,
-        appIconColor = 0x4CAF50
+        appIconColor = 0x4CAF50,
+        targets = listOf(
+            AppTarget(
+                version = "8.98.0.207",
+                versionCode = 7158
+            ),
+            AppTarget(
+                version = "8.79.0.174",
+                versionCode = 7149
+            )
+        )
     )
 }
