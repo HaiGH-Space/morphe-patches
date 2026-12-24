@@ -1,6 +1,6 @@
 # 🧩 Patches Reference
 
-> Automatically generated for **v1.16.0** from `patches-list.json`. Do not edit by hand.
+> Automatically generated for **v1.16.1** from `patches-list.json`. Do not edit by hand.
 
 ## Universal Patches <img src=".github/assets/universal-icon.svg" width="28" height="28" alt="universal" style="vertical-align: middle;">
 
@@ -194,6 +194,8 @@ Patches that apply to any package.
 - **Default**: `True`
 
 ## Money Lover (`com.bookmark.money`) <img src="https://play-lh.googleusercontent.com/W76rhj8gFl_qkHXq8PVGTqIXzOyprtL1xg5yZ2qm-Jf2JdPDDnk3wQxVfY8ZNBR972uxS32OaZOnghiT9FcZh34=s96-rw" width="28" height="28" alt="com.bookmark.money" style="vertical-align: middle;">
+
+**Supported Versions**: `8.98.0.207`, `8.79.0.174`
 
 ### Patches
 

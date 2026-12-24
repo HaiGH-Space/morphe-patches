@@ -1,3 +1,9 @@
+## [1.16.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.16.0...v1.16.1) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* **Money Lover:** Add range for target versions ([ff8b544](https://github.com/HaiGH-Space/morphe-patches/commit/ff8b544e3e1b07d27fbcd9907d21b8f30495d8dc))
+
 ## [1.16.0](https://github.com/HaiGH-Space/morphe-patches/compare/v1.15.0...v1.16.0) (2026-12-23)
 
 ### ✨ New Features
