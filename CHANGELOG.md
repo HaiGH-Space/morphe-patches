@@ -1,3 +1,9 @@
+## [1.17.0-dev.5](https://github.com/HaiGH-Space/morphe-patches/compare/v1.17.0-dev.4...v1.17.0-dev.5) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* **pairip:** add SSL socket factory and improve redirect handling in APK downloader ([3566d3a](https://github.com/HaiGH-Space/morphe-patches/commit/3566d3ab63a4723b9ec7c036e888ffc5df40ba46))
+
 ## [1.17.0-dev.4](https://github.com/HaiGH-Space/morphe-patches/compare/v1.17.0-dev.3...v1.17.0-dev.4) (2026-12-24)
 
 ### 🐛 Bug Fixes
