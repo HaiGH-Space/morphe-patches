@@ -1,6 +1,6 @@
 # 🧩 Patches Reference
 
-> Automatically generated for **v1.18.0-dev.1** from `patches-list.json`. Do not edit by hand.
+> Automatically generated for **v1.18.0** from `patches-list.json`. Do not edit by hand.
 
 ## Universal Patches <img src=".github/assets/universal-icon.svg" width="28" height="28" alt="universal" style="vertical-align: middle;">
 
@@ -255,6 +255,17 @@ Patches that apply to any package.
 
 #### Unlock Premium
 *Unlocks local Premium features (unlimited wallets &amp; budgets, CSV/Excel export, no ads). Online bank sync (Linked Wallet) requires server-side API.*
+
+- **Default**: `True`
+
+## Music Speed Changer (`com.smp.musicspeed`) <img src="https://play-lh.googleusercontent.com/EurNPPjzcsQB20SWlNBUFUi3L6l-5MHNcAQSorO1VxGB6dRnjkf3Gv23U7l5JyqqhY_nhOTx71xEuFyOY_K6kw=s96-rw" width="28" height="28" alt="com.smp.musicspeed" style="vertical-align: middle;">
+
+**Supported Versions**: `14.2.1-pl`
+
+### Patches
+
+#### Unlock Pro
+*Unlocks Pro features, removes ads, and bypasses PairIP integrity and virtualization in Music Speed Changer.*
 
 - **Default**: `True`
 

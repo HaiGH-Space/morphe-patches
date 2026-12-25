@@ -28,7 +28,7 @@
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-### 📦 Patches List (v1.18.0-dev.1)
+### 📦 Patches List (v1.18.0)
 
 For full patch descriptions and options, see [PATCHES.md](PATCHES.md).
 
@@ -52,6 +52,7 @@ For full patch descriptions and options, see [PATCHES.md](PATCHES.md).
 | <img src="https://play-lh.googleusercontent.com/5hxv4Qjfr3i_vZW3Ex9Slvv56U7IgksXjnMFnprTMAJ_BFu_zCUKzUUPlsMuRqRsVItqXlye9Kt1K1QG1Rhmvw=s96-rw" width="24" height="24" alt="com.mapswithme.maps.pro" style="vertical-align: middle;"> [**MAPS.ME**](#mapsme-commapswithmemapspro)<br><code>com.mapswithme.maps.pro</code> | 2 | <code>v18.0.72060-googleRelease</code> |
 | <img src="https://play-lh.googleusercontent.com/tai75Z_AKAlpEacz5dTM_JwsROMTQEFBb5vA_QExlyZollSCz5BIJkDvIPw4tW2PqpzE1z-pWMtXY6KtvGVY=s96-rw" width="24" height="24" alt="app.mealbird" style="vertical-align: middle;"> [**Mealbird**](#mealbird-appmealbird)<br><code>app.mealbird</code> | 1 | ALL |
 | <img src="https://play-lh.googleusercontent.com/W76rhj8gFl_qkHXq8PVGTqIXzOyprtL1xg5yZ2qm-Jf2JdPDDnk3wQxVfY8ZNBR972uxS32OaZOnghiT9FcZh34=s96-rw" width="24" height="24" alt="com.bookmark.money" style="vertical-align: middle;"> [**Money Lover**](#money-lover-combookmarkmoney)<br><code>com.bookmark.money</code> | 2 | <code>8.98.0.207</code> ... <code>8.79.0.174</code> |
+| <img src="https://play-lh.googleusercontent.com/EurNPPjzcsQB20SWlNBUFUi3L6l-5MHNcAQSorO1VxGB6dRnjkf3Gv23U7l5JyqqhY_nhOTx71xEuFyOY_K6kw=s96-rw" width="24" height="24" alt="com.smp.musicspeed" style="vertical-align: middle;"> [**Music Speed Changer**](#music-speed-changer-comsmpmusicspeed)<br><code>com.smp.musicspeed</code> | 1 | <code>14.2.1-pl</code> |
 | <img src="https://play-lh.googleusercontent.com/JlMECY2mkbb_OHc8BJhK4jkkGEcAuvRTKcO7DG3lIAfCBpucicYnPdMkHIQnhD3TbMFBstVuXPOjU74X56gxcg=s96-rw" width="24" height="24" alt="com.sparkine.muvizedge" style="vertical-align: middle;"> [**Muviz Edge**](#muviz-edge-comsparkinemuvizedge)<br><code>com.sparkine.muvizedge</code> | 1 | ALL |
 | <img src="https://play-lh.googleusercontent.com/ICu0sx5FFQHp03c1DS8L48ULnXDUDDyqSWwi62VktysMO4ZFwVaGSqFKjZ9Iv-1Mu1plJVSB2CvIrdygkKtRFg=s96-rw" width="24" height="24" alt="bitpit.launcher" style="vertical-align: middle;"> [**Niagara Launcher**](#niagara-launcher-bitpitlauncher)<br><code>bitpit.launcher</code> | 1 | <code>1.16.41</code> |
 | <img src="https://play-lh.googleusercontent.com/EjZ_GvtqfnMOzFh9X-WB3FnuNeqCuBKPC9Hc6UOWGKN8gniMN-Mebc89UE-sfFfD4286t_oIZr28RV0Yy99uAWM=s96-rw" width="24" height="24" alt="com.shallwaystudio.nodemotion" style="vertical-align: middle;"> [**NodeMotion**](#nodemotion-comshallwaystudionodemotion)<br><code>com.shallwaystudio.nodemotion</code> | 1 | ALL |
