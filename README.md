@@ -28,7 +28,7 @@
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-### 📦 Patches List (v1.18.0)
+### 📦 Patches List (v1.19.0-dev.1)
 
 For full patch descriptions and options, see [PATCHES.md](PATCHES.md).
 
@@ -56,6 +56,7 @@ For full patch descriptions and options, see [PATCHES.md](PATCHES.md).
 | <img src="https://play-lh.googleusercontent.com/JlMECY2mkbb_OHc8BJhK4jkkGEcAuvRTKcO7DG3lIAfCBpucicYnPdMkHIQnhD3TbMFBstVuXPOjU74X56gxcg=s96-rw" width="24" height="24" alt="com.sparkine.muvizedge" style="vertical-align: middle;"> [**Muviz Edge**](#muviz-edge-comsparkinemuvizedge)<br><code>com.sparkine.muvizedge</code> | 1 | ALL |
 | <img src="https://play-lh.googleusercontent.com/ICu0sx5FFQHp03c1DS8L48ULnXDUDDyqSWwi62VktysMO4ZFwVaGSqFKjZ9Iv-1Mu1plJVSB2CvIrdygkKtRFg=s96-rw" width="24" height="24" alt="bitpit.launcher" style="vertical-align: middle;"> [**Niagara Launcher**](#niagara-launcher-bitpitlauncher)<br><code>bitpit.launcher</code> | 1 | <code>1.16.41</code> |
 | <img src="https://play-lh.googleusercontent.com/EjZ_GvtqfnMOzFh9X-WB3FnuNeqCuBKPC9Hc6UOWGKN8gniMN-Mebc89UE-sfFfD4286t_oIZr28RV0Yy99uAWM=s96-rw" width="24" height="24" alt="com.shallwaystudio.nodemotion" style="vertical-align: middle;"> [**NodeMotion**](#nodemotion-comshallwaystudionodemotion)<br><code>com.shallwaystudio.nodemotion</code> | 1 | ALL |
+| <img src="https://play-lh.googleusercontent.com/n02E6svYbvfjEuh1mYtRqDxbU0PUGUbduPH2VEh0vbh6cs-Dwb-nB2vwDlz92XOG0N8RxUhKQ1-8XO19XcjAa1s=s96-rw" width="24" height="24" alt="com.notebloc.app" style="vertical-align: middle;"> [**Notebloc Scanner: PDF &amp; OCR**](#notebloc-scanner-pdf-ocr-comnoteblocapp)<br><code>com.notebloc.app</code> | 1 | <code>6.0.3</code> |
 | <img src="https://play-lh.googleusercontent.com/EihoqDPSzditTLnmP-N0GjXmbvNdnZyW7YZKxRocA_kVIsaXhM9lBlfPrJmhBcSQmiydPXgise1ZTAlOOH7ZsQ=s96-rw" width="24" height="24" alt="com.teslacoilsw.launcher" style="vertical-align: middle;"> [**Nova Launcher**](#nova-launcher-comteslacoilswlauncher)<br><code>com.teslacoilsw.launcher</code> | 2 | <code>90100 (9.0.1)</code> ... <code>90400 (9.0.4)</code> |
 | <img src="https://play-lh.googleusercontent.com/yr6t6JVOX2JU4iKPMWqhyY-K7A8aLkauXWocjBs_x7Izt1HP6SkXx-XAZa58pZfTNEeNI8w7fYsGMGxWqNqIVA=s96-rw" width="24" height="24" alt="widget.dd.com.overdrop.free" style="vertical-align: middle;"> [**Overdrop - Weather &amp; Widgets**](#overdrop---weather-widgets-widgetddcomoverdropfree)<br><code>widget.dd.com.overdrop.free</code> | 1 | ALL |
 | <img src="https://play-lh.googleusercontent.com/pcsb/AEecphbHgDfJdrPIIgLoY5rOzSqES6KBUABsUMbew-82Fq0Ld9I9Tmx9JRS7UuCzFnEmuo50OXnS-t3kAs0qocCVOpee9vUWtg=s96-rw" width="24" height="24" alt="net.apex_designs.pb3" style="vertical-align: middle;"> [**Payback 3**](#payback-3-netapex-designspb3)<br><code>net.apex_designs.pb3</code> | 2 | <code>3.0.5</code> |

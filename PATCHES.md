@@ -1,6 +1,6 @@
 # 🧩 Patches Reference
 
-> Automatically generated for **v1.18.0** from `patches-list.json`. Do not edit by hand.
+> Automatically generated for **v1.19.0-dev.1** from `patches-list.json`. Do not edit by hand.
 
 ## Universal Patches <img src=".github/assets/universal-icon.svg" width="28" height="28" alt="universal" style="vertical-align: middle;">
 
@@ -41,7 +41,7 @@ Patches that apply to any package.
 #### MicroG Support
 *Support login via MicroG RE*
 
-- **Default**: `False`
+- **Default**: `True`
 
 #### Unlock Pro
 *Unlocks Chess Patterns Pro features by injecting active subscription data into RevenueCat CustomerInfoFactory and removing PairIP protection.*
@@ -68,7 +68,7 @@ Patches that apply to any package.
 #### MicroG Support
 *Support login via MicroG RE*
 
-- **Default**: `False`
+- **Default**: `True`
 
 #### Unlock Premium
 *Unlocks Premium features in ChineseSkill (Some features may not work )*
@@ -231,7 +231,7 @@ Patches that apply to any package.
 #### MicroG Support
 *Support login via MicroG RE*
 
-- **Default**: `False`
+- **Default**: `True`
 
 ## Mealbird (`app.mealbird`) <img src="https://play-lh.googleusercontent.com/tai75Z_AKAlpEacz5dTM_JwsROMTQEFBb5vA_QExlyZollSCz5BIJkDvIPw4tW2PqpzE1z-pWMtXY6KtvGVY=s96-rw" width="28" height="28" alt="app.mealbird" style="vertical-align: middle;">
 
@@ -251,7 +251,7 @@ Patches that apply to any package.
 #### MicroG Support
 *Support login via MicroG RE*
 
-- **Default**: `False`
+- **Default**: `True`
 
 #### Unlock Premium
 *Unlocks local Premium features (unlimited wallets &amp; budgets, CSV/Excel export, no ads). Online bank sync (Linked Wallet) requires server-side API.*
@@ -295,6 +295,17 @@ Patches that apply to any package.
 
 #### Unlock NodeMotion Membership
 *Unlocks full membership and yearly subscription features in NodeMotion.*
+
+- **Default**: `True`
+
+## Notebloc Scanner: PDF &amp; OCR (`com.notebloc.app`) <img src="https://play-lh.googleusercontent.com/n02E6svYbvfjEuh1mYtRqDxbU0PUGUbduPH2VEh0vbh6cs-Dwb-nB2vwDlz92XOG0N8RxUhKQ1-8XO19XcjAa1s=s96-rw" width="28" height="28" alt="com.notebloc.app" style="vertical-align: middle;">
+
+**Supported Versions**: `6.0.3`
+
+### Patches
+
+#### Unlock Pro
+*Unlocks Pro features and bypasses PairIP integrity and virtualization in Notebloc.*
 
 - **Default**: `True`
 
@@ -348,7 +359,7 @@ Patches that apply to any package.
 #### MicroG Support
 *Support login via MicroG RE*
 
-- **Default**: `False`
+- **Default**: `True`
 
 #### Unlock Premium
 *Unlocks Premium features and exercises by forcing RevenueCat entitlement status and active subscriptions.*
@@ -375,7 +386,7 @@ Patches that apply to any package.
 #### MicroG Support
 *Support login via MicroG RE*
 
-- **Default**: `False`
+- **Default**: `True`
 
 #### Unlock Simply Piano Premium
 *Unlocks Pro / Premium subscription status, courses, and journey items without requiring an active subscription.*
@@ -400,7 +411,7 @@ Patches that apply to any package.
 #### MicroG Support
 *Support login via MicroG RE*
 
-- **Default**: `False`
+- **Default**: `True`
 
 #### Unlock Premium
 *Unlocks premium subscription features and entitlements via RevenueCat.*
@@ -416,7 +427,7 @@ Patches that apply to any package.
 #### MicroG Support
 *Support login via MicroG RE*
 
-- **Default**: `False`
+- **Default**: `True`
 
 #### Unlock Pro
 *Unlocks Pro / Premium features and removes restrictions in Video Converter.*
@@ -443,7 +454,7 @@ Patches that apply to any package.
 #### MicroG Support
 *Support login via MicroG RE*
 
-- **Default**: `False`
+- **Default**: `True`
 
 #### Unlock Premium &amp; VIP
 *Bypasses WPS Office premium and VIP checks to unlock all premium features.*
