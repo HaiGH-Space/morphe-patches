@@ -63,6 +63,7 @@
     if (s === "CLEAN") html = '<span class="badge badge-clean">Pure Clean</span>';
     else if (s === "CLEAN_PAIRIP_LOW") html = '<span class="badge badge-pairip-low">PairIP Low</span>';
     else if (s === "NOT_FOUND") html = '<span class="badge badge-not-found">Not Found</span>';
+    else if (app.pairip_level === "MEDIUM" || (s && s.includes("PairIP_KeyStoreVM"))) html = '<span class="badge badge-pairip-medium">PairIP Medium</span>';
     else if (app.pairip_level === "HIGH" || s === "PAIRIP_HIGH") html = '<span class="badge badge-pairip-high">PairIP High</span>';
     else if (app.is_flutter || s === "FLUTTER") html = '<span class="badge badge-flutter">Flutter</span>';
     else html = `<span class="badge badge-not-found">${escapeHtml(s || "Unknown")}</span>`;
@@ -79,6 +80,7 @@
       { label: "Total Open", value: summary.total, color: "var(--text)" },
       { label: "Pure Clean", value: summary.pure_clean, color: "var(--green)" },
       { label: "PairIP Low", value: summary.pairip_low, color: "var(--yellow)" },
+      { label: "PairIP Medium", value: summary.pairip_medium, color: "var(--orange)" },
       { label: "React Native (Clean)", value: summary.react_native, color: "var(--cyan)" },
       { label: "Flutter", value: summary.flutter, color: "var(--purple)" },
       { label: "PairIP High", value: summary.pairip_high, color: "var(--red)" },
@@ -99,7 +101,8 @@
     if (filter === "all") return true;
     if (filter === "clean") return app.status === "CLEAN";
     if (filter === "pairip_low") return app.status === "CLEAN_PAIRIP_LOW";
-    if (filter === "rn") return app.is_react_native && (app.status === "CLEAN" || app.status === "CLEAN_PAIRIP_LOW");
+    if (filter === "pairip_medium") return app.status === "CLEAN_PAIRIP_MEDIUM" || app.pairip_level === "MEDIUM";
+    if (filter === "rn") return app.is_react_native && (app.status === "CLEAN" || app.status === "CLEAN_PAIRIP_LOW" || app.status === "CLEAN_PAIRIP_MEDIUM");
     if (filter === "flutter") return app.is_flutter;
     if (filter === "pairip_high") return app.pairip_level === "HIGH";
     if (filter === "not_found") return app.status === "NOT_FOUND";
@@ -111,6 +114,7 @@
       { id: "all", label: "All Open" },
       { id: "clean", label: "Pure Clean" },
       { id: "pairip_low", label: "PairIP Low" },
+      { id: "pairip_medium", label: "PairIP Medium" },
       { id: "rn", label: "React Native" },
       { id: "flutter", label: "Flutter" },
       { id: "pairip_high", label: "PairIP High" },
@@ -226,6 +230,7 @@
     const series = [
       { key: "pure_clean", label: "Pure Clean", color: "#3fb950" },
       { key: "pairip_low", label: "PairIP Low", color: "#d29922" },
+      { key: "pairip_medium", label: "PairIP Medium", color: "#f0883e" },
       { key: "react_native", label: "React Native", color: "#39c5cf" },
       { key: "flutter", label: "Flutter", color: "#a371f7" },
       { key: "pairip_high", label: "PairIP High", color: "#f85149" },

@@ -8,6 +8,7 @@
   --accent: #58a6ff;
   --green: #3fb950;
   --yellow: #d29922;
+  --orange: #f0883e;
   --red: #f85149;
   --purple: #a371f7;
   --cyan: #39c5cf;
@@ -344,6 +345,7 @@ body {
 
 .badge-clean { background: rgba(63, 185, 80, 0.16); color: var(--green); }
 .badge-pairip-low { background: rgba(210, 153, 34, 0.18); color: var(--yellow); }
+.badge-pairip-medium { background: rgba(240, 136, 62, 0.18); color: var(--orange); }
 .badge-pairip-high { background: rgba(248, 81, 73, 0.16); color: var(--red); }
 .badge-flutter { background: rgba(163, 113, 247, 0.16); color: var(--purple); }
 .badge-not-found { background: rgba(139, 148, 158, 0.18); color: var(--muted); }

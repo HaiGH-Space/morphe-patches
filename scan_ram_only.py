@@ -59,7 +59,7 @@ def log_to_csv(data):
             writer.writerow(data)
 
 def scan_apk_zip(zip_obj, result):
-    """Phân loại Flutter và phân cấp PairIP (HIGH: VMRunner/libpairipcore | LOW: LicenseCheck)"""
+    """Phân loại Flutter và phân cấp PairIP (HIGH: KeyStoreManager/VMRunner/libpairipcore | MEDIUM: Other PairIP | LOW: LicenseCheck)"""
     for file_path in zip_obj.namelist():
         lower_path = file_path.lower()
 
@@ -82,8 +82,12 @@ def scan_apk_zip(zip_obj, result):
         # 2. PairIP MỨC CAO (libpairipcore.so trong split config.<arch>.apk)
         if "libpairipcore.so" in lower_path:
             result["pairip_high"] = True
+            result["pairip_vmrunner"] = True
         elif "pairip" in lower_path:
-            result["pairip_low"] = True
+            if "licensecheck" in lower_path:
+                result["pairip_low"] = True
+            else:
+                result["pairip_medium"] = True
 
         # 3. PairIP trong AndroidManifest.xml (thường là LicenseCheck -> mức thấp)
         if file_path == "AndroidManifest.xml":
@@ -91,22 +95,37 @@ def scan_apk_zip(zip_obj, result):
             if b"pairip" in manifest_bytes or "pairip".encode("utf-16le") in manifest_bytes:
                 result["pairip_low"] = True
 
-        # 4. Quét classes*.dex để phân biệt VMRunner (HIGH) vs LicenseCheck (LOW)
+        # 4. Quét classes*.dex để phân biệt HIGH (KeyStoreManager/VMRunner) vs LOW (LicenseCheck) vs MEDIUM (Khác)
         if file_path.startswith("classes") and file_path.endswith(".dex"):
             dex_bytes = zip_obj.read(file_path)
             
-            # Chỉ sợ com.pairip.VMRunner hoặc libpairipcore
+            # HIGH: KeyStoreManager (Play Keystore VM Encryption) hoặc VMRunner / libpairipcore
             if (
+                b"com/pairip/vmencryption/KeyStoreManager" in dex_bytes
+                or b"Lcom/pairip/vmencryption/KeyStoreManager;" in dex_bytes
+                or b"com/pairip/vmencryption/" in dex_bytes
+                or (b"KeyStoreManager" in dex_bytes and b"isEncryptionKeyPresent" in dex_bytes)
+            ):
+                result["pairip_high"] = True
+                result["pairip_keystore_vm"] = True
+            elif (
                 b"com/pairip/VMRunner" in dex_bytes
                 or b"Lcom/pairip/VMRunner;" in dex_bytes
                 or b"pairipcore" in dex_bytes
             ):
                 result["pairip_high"] = True
+                result["pairip_vmrunner"] = True
+            elif (
+                b"com/pairip/licensecheck/" in dex_bytes
+                or b"Lcom/pairip/licensecheck/" in dex_bytes
+                or b"LicenseCheck" in dex_bytes
+            ):
+                result["pairip_low"] = True
             elif (
                 b"com/pairip/" in dex_bytes
                 or b"Lcom/pairip/" in dex_bytes
             ):
-                result["pairip_low"] = True
+                result["pairip_medium"] = True
 
             if not result["is_flutter"] and b"io/flutter/embedding/" in dex_bytes:
                 result["is_flutter"] = True
@@ -119,7 +138,10 @@ def check_bytes_in_ram(file_bytes):
         "is_flutter": False,
         "is_react_native": False,
         "pairip_high": False,
+        "pairip_medium": False,
         "pairip_low": False,
+        "pairip_keystore_vm": False,
+        "pairip_vmrunner": False,
         "pairip_level": "NONE",
         "should_skip": False,
     }
@@ -140,10 +162,22 @@ def check_bytes_in_ram(file_bytes):
         return None
 
     # Quét bổ sung trực tiếp trên raw bytes của toàn bộ gói (bắt dính tên file/chuỗi chưa nén)
-    if b"libpairipcore.so" in file_bytes or b"com/pairip/VMRunner" in file_bytes:
+    if (
+        b"com/pairip/vmencryption/KeyStoreManager" in file_bytes
+        or b"Lcom/pairip/vmencryption/KeyStoreManager;" in file_bytes
+        or b"com/pairip/vmencryption/" in file_bytes
+        or b"isEncryptionKeyPresent" in file_bytes
+    ):
         result["pairip_high"] = True
+        result["pairip_keystore_vm"] = True
+    elif b"libpairipcore.so" in file_bytes or b"com/pairip/VMRunner" in file_bytes:
+        result["pairip_high"] = True
+        result["pairip_vmrunner"] = True
     elif b"pairip" in file_bytes and not result["pairip_high"]:
-        result["pairip_low"] = True
+        if b"licensecheck" in file_bytes or b"LicenseCheck" in file_bytes:
+            result["pairip_low"] = True
+        else:
+            result["pairip_medium"] = True
 
     if b"libflutter.so" in file_bytes or b"libapp.so" in file_bytes:
         result["is_flutter"] = True
@@ -153,6 +187,8 @@ def check_bytes_in_ram(file_bytes):
 
     if result["pairip_high"]:
         result["pairip_level"] = "HIGH"
+    elif result["pairip_medium"]:
+        result["pairip_level"] = "MEDIUM"
     elif result["pairip_low"]:
         result["pairip_level"] = "LOW"
     else:
@@ -252,11 +288,17 @@ def process_single_item(item):
         if scan_result["is_flutter"]:
             reasons.append("Flutter")
         if scan_result["pairip_high"]:
-            reasons.append("PairIP_VMRunner")
+            if scan_result.get("pairip_keystore_vm"):
+                reasons.append("PairIP_KeyStoreVM")
+            else:
+                reasons.append("PairIP_VMRunner")
         row_data["status"] = f"SKIPPED ({'+'.join(reasons)})"
         print(f"[X] SKIPPED ({'+'.join(reasons)}): {pkg}", flush=True)
     else:
-        if scan_result["pairip_level"] == "LOW":
+        if scan_result["pairip_level"] == "MEDIUM":
+            row_data["status"] = "CLEAN_PAIRIP_MEDIUM"
+            print(f"[V] CLEAN (PairIP Medium): {pkg} ({source})", flush=True)
+        elif scan_result["pairip_level"] == "LOW":
             row_data["status"] = "CLEAN_PAIRIP_LOW"
             print(f"[V] CLEAN (PairIP Low): {pkg} ({source})", flush=True)
         else:
@@ -278,10 +320,11 @@ def generate_markdown_reports():
     total = len(rows)
     pure_clean_apps = [r for r in rows if r.get("status") == "CLEAN"]
     pairip_low_apps = [r for r in rows if r.get("status") == "CLEAN_PAIRIP_LOW"]
-    react_native_apps = [r for r in rows if r.get("is_react_native") == "True"]
-    clean_rn_apps = [r for r in react_native_apps if r.get("status") in ("CLEAN", "CLEAN_PAIRIP_LOW")]
-    flutter_apps = [r for r in rows if r.get("is_flutter") == "True"]
+    pairip_medium_apps = [r for r in rows if r.get("status") == "CLEAN_PAIRIP_MEDIUM" or r.get("pairip_level") == "MEDIUM"]
     pairip_high_apps = [r for r in rows if r.get("pairip_level") == "HIGH"]
+    react_native_apps = [r for r in rows if r.get("is_react_native") == "True"]
+    clean_rn_apps = [r for r in react_native_apps if r.get("status") in ("CLEAN", "CLEAN_PAIRIP_LOW", "CLEAN_PAIRIP_MEDIUM")]
+    flutter_apps = [r for r in rows if r.get("is_flutter") == "True"]
     not_found_apps = [r for r in rows if r.get("status") == "NOT_FOUND"]
 
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
@@ -303,10 +346,11 @@ def generate_markdown_reports():
         "| :--- | :---: | :--- |",
         f"| **Total Scanned Apps** | **{total}** | Filtered by `doneAt == null` & `category == null` |",
         f"| ✅ **Pure Clean (No PairIP)** | **{len(pure_clean_apps)}** | Free of Flutter & PairIP |",
-        f"| 🟡 **Clean (PairIP Low)** | **{len(pairip_low_apps)}** | Basic `com.pairip` references only (No `VMRunner` / `libpairipcore.so`) |",
+        f"| 🟡 **Clean (PairIP Low)** | **{len(pairip_low_apps)}** | Basic `com.pairip` LicenseCheck references |",
+        f"| 🟠 **Clean (PairIP Medium)** | **{len(pairip_medium_apps)}** | Other `com.pairip` references (No `KeyStoreManager` / `VMRunner` / `libpairipcore.so`) |",
         f"| ⚛️ **React Native** | **{len(clean_rn_apps)}** | Contains `index.android.bundle` / `libreactnativejni.so` / `libhermes.so` |",
         f"| 🐦 **Skipped (Flutter)** | **{len(flutter_apps)}** | Contains `libflutter.so` / `flutter_assets` |",
-        f"| 🛡️ **Skipped (PairIP High)** | **{len(pairip_high_apps)}** | Contains `com.pairip.VMRunner` / `libpairipcore.so` |",
+        f"| 🛡️ **Skipped (PairIP High)** | **{len(pairip_high_apps)}** | Contains `KeyStoreManager` (Play Keystore VM) / `VMRunner` / `libpairipcore.so` |",
         f"| ❓ **Not Found** | **{len(not_found_apps)}** | Not available on automated APKPure / Aptoide endpoints |",
         "",
         "---",
@@ -346,7 +390,7 @@ def test_specific_packages(pkg_list):
 
         print(f"    -> Is Flutter:   {res['is_flutter']}")
         print(f"    -> Is React Native: {res['is_react_native']}")
-        print(f"    -> PairIP Level: {res['pairip_level']} (High={res['pairip_high']}, Low={res['pairip_low']})")
+        print(f"    -> PairIP Level: {res['pairip_level']} (High={res['pairip_high']} [KeyStoreVM={res.get('pairip_keystore_vm')}, VMRunner={res.get('pairip_vmrunner')}], Medium={res['pairip_medium']}, Low={res['pairip_low']})")
         print(f"    -> Final Action: {'SKIP (NÉ)' if res['should_skip'] else 'KEEP (SẠCH)'}")
 
 def load_existing_cache():

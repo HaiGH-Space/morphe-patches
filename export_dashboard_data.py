@@ -107,9 +107,10 @@ def compute_summary(apps):
         "total": len(apps),
         "pure_clean": sum(1 for a in apps if a["status"] == "CLEAN"),
         "pairip_low": sum(1 for a in apps if a["status"] == "CLEAN_PAIRIP_LOW"),
+        "pairip_medium": sum(1 for a in apps if a["status"] == "CLEAN_PAIRIP_MEDIUM" or a["pairip_level"] == "MEDIUM"),
         "react_native": sum(
             1 for a in apps
-            if a["is_react_native"] and a["status"] in ("CLEAN", "CLEAN_PAIRIP_LOW")
+            if a["is_react_native"] and a["status"] in ("CLEAN", "CLEAN_PAIRIP_LOW", "CLEAN_PAIRIP_MEDIUM")
         ),
         "flutter": sum(1 for a in apps if a["is_flutter"]),
         "pairip_high": sum(1 for a in apps if a["pairip_level"] == "HIGH"),
