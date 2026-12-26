@@ -59,7 +59,7 @@ def log_to_csv(data):
             writer.writerow(data)
 
 def scan_apk_zip(zip_obj, result):
-    """Phân loại Flutter và phân cấp PairIP (HIGH: KeyStoreManager/VMRunner/libpairipcore | MEDIUM: Other PairIP | LOW: LicenseCheck)"""
+    """Phân loại Flutter và phân cấp PairIP (HIGH: KeyStoreManager | MEDIUM: VMRunner/libpairipcore/Khác | LOW: LicenseCheck)"""
     for file_path in zip_obj.namelist():
         lower_path = file_path.lower()
 
@@ -79,9 +79,9 @@ def scan_apk_zip(zip_obj, result):
         ):
             result["is_react_native"] = True
 
-        # 2. PairIP MỨC CAO (libpairipcore.so trong split config.<arch>.apk)
-        if "libpairipcore.so" in lower_path:
-            result["pairip_high"] = True
+        # 2. PairIP MỨC MEDIUM (libpairipcore.so / VMRunner)
+        if "libpairipcore.so" in lower_path or "pairipcore" in lower_path:
+            result["pairip_medium"] = True
             result["pairip_vmrunner"] = True
         elif "pairip" in lower_path:
             if "licensecheck" in lower_path:
@@ -95,11 +95,11 @@ def scan_apk_zip(zip_obj, result):
             if b"pairip" in manifest_bytes or "pairip".encode("utf-16le") in manifest_bytes:
                 result["pairip_low"] = True
 
-        # 4. Quét classes*.dex để phân biệt HIGH (KeyStoreManager/VMRunner) vs LOW (LicenseCheck) vs MEDIUM (Khác)
+        # 4. Quét classes*.dex để phân biệt HIGH (KeyStoreManager) vs MEDIUM (VMRunner/Khác) vs LOW (LicenseCheck)
         if file_path.startswith("classes") and file_path.endswith(".dex"):
             dex_bytes = zip_obj.read(file_path)
             
-            # HIGH: KeyStoreManager (Play Keystore VM Encryption) hoặc VMRunner / libpairipcore
+            # HIGH: Duy nhất KeyStoreManager (Play Keystore VM Encryption)
             if (
                 b"com/pairip/vmencryption/KeyStoreManager" in dex_bytes
                 or b"Lcom/pairip/vmencryption/KeyStoreManager;" in dex_bytes
@@ -108,12 +108,14 @@ def scan_apk_zip(zip_obj, result):
             ):
                 result["pairip_high"] = True
                 result["pairip_keystore_vm"] = True
+
+            # MEDIUM: VMRunner / libpairipcore hoặc com/pairip/ khác
             elif (
                 b"com/pairip/VMRunner" in dex_bytes
                 or b"Lcom/pairip/VMRunner;" in dex_bytes
                 or b"pairipcore" in dex_bytes
             ):
-                result["pairip_high"] = True
+                result["pairip_medium"] = True
                 result["pairip_vmrunner"] = True
             elif (
                 b"com/pairip/licensecheck/" in dex_bytes
@@ -170,10 +172,14 @@ def check_bytes_in_ram(file_bytes):
     ):
         result["pairip_high"] = True
         result["pairip_keystore_vm"] = True
-    elif b"libpairipcore.so" in file_bytes or b"com/pairip/VMRunner" in file_bytes:
-        result["pairip_high"] = True
+    elif (
+        b"libpairipcore.so" in file_bytes
+        or b"com/pairip/VMRunner" in file_bytes
+        or b"pairipcore" in file_bytes
+    ):
+        result["pairip_medium"] = True
         result["pairip_vmrunner"] = True
-    elif b"pairip" in file_bytes and not result["pairip_high"]:
+    elif b"pairip" in file_bytes and not result["pairip_high"] and not result["pairip_medium"]:
         if b"licensecheck" in file_bytes or b"LicenseCheck" in file_bytes:
             result["pairip_low"] = True
         else:
