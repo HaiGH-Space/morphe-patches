@@ -3,7 +3,7 @@
 [![Web Dashboard](https://img.shields.io/badge/Web_Dashboard-Live-brightgreen?style=for-the-badge&logo=github)](https://haigh-space.github.io/morphe-patches/)
 
 > **Live Dashboard:** [https://haigh-space.github.io/morphe-patches/](https://haigh-space.github.io/morphe-patches/)  
-> **Last Updated:** `2026-12-26 03:10:49 UTC`  
+> **Last Updated:** `2026-12-26 03:18:56 UTC`  
 > **Data Source:** `morphe-patches.software` | **Full CSV:** [`report.csv`](./report.csv)
 
 Automated scanner for analyzing Morphe open requests to detect **Flutter**, **React Native**, and **PairIP** protection levels in Android APKs.
@@ -12,14 +12,14 @@ Automated scanner for analyzing Morphe open requests to detect **Flutter**, **Re
 
 | Category | Count | Description / Notes |
 | :--- | :---: | :--- |
-| **Total Scanned Apps** | **1000** | Filtered by `doneAt == null` & `category == null` |
-| ✅ **Pure Clean (No PairIP)** | **433** | Free of Flutter & PairIP |
-| 🟡 **Clean (PairIP Low)** | **199** | Basic `com.pairip` LicenseCheck references |
-| 🟠 **Clean (PairIP Medium)** | **70** | Other `com.pairip` references (No `KeyStoreManager` / `VMRunner` / `libpairipcore.so`) |
-| ⚛️ **React Native** | **115** | Contains `index.android.bundle` / `libreactnativejni.so` / `libhermes.so` |
-| 🐦 **Skipped (Flutter)** | **210** | Contains `libflutter.so` / `flutter_assets` |
-| 🛡️ **Skipped (PairIP High)** | **12** | Contains `KeyStoreManager` (Play Keystore VM) / `VMRunner` / `libpairipcore.so` |
-| ❓ **Not Found** | **111** | Not available on automated APKPure / Aptoide endpoints |
+| **Total Scanned Apps** | **1499** | Filtered by `doneAt == null` & `category == null` |
+| ✅ **Pure Clean (No PairIP)** | **626** | Free of Flutter & PairIP |
+| 🟡 **Clean (PairIP Low)** | **318** | Basic `com.pairip` LicenseCheck references |
+| 🟠 **Clean (PairIP Medium)** | **99** | Other `com.pairip` references (No `KeyStoreManager` / `VMRunner` / `libpairipcore.so`) |
+| ⚛️ **React Native** | **168** | Contains `index.android.bundle` / `libreactnativejni.so` / `libhermes.so` |
+| 🐦 **Skipped (Flutter)** | **313** | Contains `libflutter.so` / `flutter_assets` |
+| 🛡️ **Skipped (PairIP High)** | **16** | Contains `KeyStoreManager` (Play Keystore VM) / `VMRunner` / `libpairipcore.so` |
+| ❓ **Not Found** | **170** | Not available on automated APKPure / Aptoide endpoints |
 
 ---
 👉 **Explore the full interactive dashboard, search apps, and view history trends at [haigh-space.github.io/morphe-patches](https://haigh-space.github.io/morphe-patches/)**
