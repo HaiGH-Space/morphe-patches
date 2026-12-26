@@ -1,3 +1,9 @@
+## [1.20.1-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.20.0...v1.20.1-dev.1) (2026-12-26)
+
+### 🚀 Updated App Support
+
+* **Chill Wallpaper:** Support new version 2.1.2+ ([630ee77](https://github.com/HaiGH-Space/morphe-patches/commit/630ee778e7070655d2c9d95ea7b97f5d75f0ce8f))
+
 ## [1.20.0](https://github.com/HaiGH-Space/morphe-patches/compare/v1.19.0...v1.20.0) (2026-12-26)
 
 ### ✨ New Features

@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-26T10:49:27",
-  "description": "## [1.20.0](https://github.com/HaiGH-Space/morphe-patches/compare/v1.19.0...v1.20.0) (2026-12-26)\n\n### ✨ New Features\n\n* **Wikiloc - Trails of the World:** Unlock premium and login google via MicroG RE is required ([1186125](https://github.com/HaiGH-Space/morphe-patches/commit/11861258db4ce1a2a4ee62ba15e66f2939ef6b10))",
-  "download_url": "https://github.com/HaiGH-Space/morphe-patches/releases/download/v1.20.0/patches-1.20.0.mpp",
+  "created_at": "2026-12-26T14:19:54",
+  "description": "## [1.20.1-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.20.0...v1.20.1-dev.1) (2026-12-26)\n\n### 🚀 Updated App Support\n\n* **Chill Wallpaper:** Support new version 2.1.2+ ([630ee77](https://github.com/HaiGH-Space/morphe-patches/commit/630ee778e7070655d2c9d95ea7b97f5d75f0ce8f))",
+  "download_url": "https://github.com/HaiGH-Space/morphe-patches/releases/download/v1.20.1-dev.1/patches-1.20.1-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.20.0",
+  "version": "1.20.1-dev.1",
   "public_key": "HUi0BpOmMf/Xc5rHy2EMLRHNWvqAw4p8rPl0aQJkRjw="
 }
