@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.19.0-dev.1",
+  "version": "1.19.0-dev.2",
   "patches": [
     {
       "name": "Ad & Tracker Removal",
@@ -1592,6 +1592,38 @@
                 "ARMEABI_V7A": 6000363,
                 "X86_64": 6000363,
                 "X86": 6000363
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Pro",
+      "description": "Unlocks Pro features in Windy.app and bypasses PairIP integrity protection.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "co.windyapp.android",
+          "name": "Windy.app - Enhanced forecast",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#0080FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "102.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 900,
+                "ARMEABI_V7A": 900,
+                "X86_64": 900,
+                "X86": 900
               },
               "isExperimental": false,
               "minSdk": null,

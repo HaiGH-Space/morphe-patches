@@ -1,3 +1,9 @@
+## [1.19.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.19.0-dev.1...v1.19.0-dev.2) (2026-12-26)
+
+### ✨ New Features
+
+* **Windy.app - Enhanced forecast:** Unlock pro features ([caa934d](https://github.com/HaiGH-Space/morphe-patches/commit/caa934dc33f8cc55205dcc0feab441881eab9714))
+
 ## [1.19.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.18.0...v1.19.0-dev.1) (2026-12-25)
 
 ### ✨ New Features
