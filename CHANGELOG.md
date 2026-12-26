@@ -1,3 +1,9 @@
+## [1.19.0-dev.3](https://github.com/HaiGH-Space/morphe-patches/compare/v1.19.0-dev.2...v1.19.0-dev.3) (2026-12-26)
+
+### ✨ New Features
+
+* **Wikiloc - Trails of the World:** Unlock premium and login google via MicroG RE is required ([1186125](https://github.com/HaiGH-Space/morphe-patches/commit/11861258db4ce1a2a4ee62ba15e66f2939ef6b10))
+
 ## [1.19.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.19.0-dev.1...v1.19.0-dev.2) (2026-12-26)
 
 ### ✨ New Features
