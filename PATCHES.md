@@ -1,6 +1,6 @@
 # 🧩 Patches Reference
 
-> Automatically generated for **v1.19.0-dev.1** from `patches-list.json`. Do not edit by hand.
+> Automatically generated for **v1.19.0** from `patches-list.json`. Do not edit by hand.
 
 ## Universal Patches <img src=".github/assets/universal-icon.svg" width="28" height="28" alt="universal" style="vertical-align: middle;">
 
@@ -431,6 +431,17 @@ Patches that apply to any package.
 
 #### Unlock Pro
 *Unlocks Pro / Premium features and removes restrictions in Video Converter.*
+
+- **Default**: `True`
+
+## Windy.app - Enhanced forecast (`co.windyapp.android`) <img src="https://play-lh.googleusercontent.com/HQBjNjRdqgC6Q1rMuJk4at4u1gV3_r_zYDwMKuFbG8nbBi9VGWsoBhgyD0O8-A-LQ4zjO296VxiPf1fgzdRbJA=s96-rw" width="28" height="28" alt="co.windyapp.android" style="vertical-align: middle;">
+
+**Supported Versions**: `102.0.0`
+
+### Patches
+
+#### Unlock Pro
+*Unlocks Pro features in Windy.app and bypasses PairIP integrity protection.*
 
 - **Default**: `True`
 
