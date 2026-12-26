@@ -1,14 +1,13 @@
-## [1.19.0-dev.3](https://github.com/HaiGH-Space/morphe-patches/compare/v1.19.0-dev.2...v1.19.0-dev.3) (2026-12-26)
+## [1.19.0](https://github.com/HaiGH-Space/morphe-patches/compare/v1.18.0...v1.19.0) (2026-12-26)
 
 ### ✨ New Features
 
-* **Wikiloc - Trails of the World:** Unlock premium and login google via MicroG RE is required ([1186125](https://github.com/HaiGH-Space/morphe-patches/commit/11861258db4ce1a2a4ee62ba15e66f2939ef6b10))
-
-## [1.19.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.19.0-dev.1...v1.19.0-dev.2) (2026-12-26)
-
-### ✨ New Features
-
+* **Notebloc Scanner: PDF & OCR:** Unlock pro ([fed652b](https://github.com/HaiGH-Space/morphe-patches/commit/fed652bdad69433411bc21ec58fd7eeb15028a56))
 * **Windy.app - Enhanced forecast:** Unlock pro features ([caa934d](https://github.com/HaiGH-Space/morphe-patches/commit/caa934dc33f8cc55205dcc0feab441881eab9714))
+
+### 🐛 Bug Fixes
+
+* **MicroG RE:** Enable MicroG auth patch by default ([7541d8d](https://github.com/HaiGH-Space/morphe-patches/commit/7541d8d3d092eea567e4a17a2a9b6f7961561e58))
 
 ## [1.19.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.18.0...v1.19.0-dev.1) (2026-12-25)
 

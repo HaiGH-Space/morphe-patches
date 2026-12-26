@@ -28,7 +28,7 @@
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-### 📦 Patches List (v1.19.0-dev.3)
+### 📦 Patches List (v1.19.0)
 
 For full patch descriptions and options, see [PATCHES.md](PATCHES.md).
 
@@ -66,7 +66,6 @@ For full patch descriptions and options, see [PATCHES.md](PATCHES.md).
 | <img src="https://play-lh.googleusercontent.com/harkQsLsZBrXUHlbbq7ZMVbWffu_wlx6KiK3wWMd_TI9n9PW95P4lh3UrcPLT4MHEOSpga4IsScuHFS2C6Mv=s96-rw" width="24" height="24" alt="com.tap_to_translate.snap_translate" style="vertical-align: middle;"> [**Tap Translate Screen - EZ Screen Translator**](#tap-translate-screen---ez-screen-translator-comtap-to-translatesnap-translate)<br><code>com.tap_to_translate.snap_translate</code> | 1 | <code>1.127</code> |
 | <img src="https://play-lh.googleusercontent.com/MlCVeUos4xPBG6rBy4mcTJt4BuQ2ddTE9GVCbZJ6bq5-NlcHatujDaHOcaVkpDfK5CzJEkYnjE-4tuLK3biQ2g=s96-rw" width="24" height="24" alt="com.tiimo.androidappreactnative" style="vertical-align: middle;"> [**Tiimo**](#tiimo-comtiimoandroidappreactnative)<br><code>com.tiimo.androidappreactnative</code> | 2 | ALL |
 | <img src="https://play-lh.googleusercontent.com/MXa_SjB_z2mVWNDByY4RdKi0B2wf1RF4Hmdt4nHG6GQF6tSYEW3aK5ORcH3ioFoTYh_b1gV2wnlH6n8LCv4VRQ=s96-rw" width="24" height="24" alt="com.inverseai.video_converter" style="vertical-align: middle;"> [**Video Converter**](#video-converter-cominverseaivideo-converter)<br><code>com.inverseai.video_converter</code> | 2 | <code>20.19.0</code> |
-| <img src="https://play-lh.googleusercontent.com/wp-oweR68X-C0E0nH3un6RUh51Cv1UP5qeEpBzIXdW4KAkpJnUDVIKvtreWwNw3rqXZMlBkzUNZ-j6WScG3OpA=s96-rw" width="24" height="24" alt="com.wikiloc.wikilocandroid" style="vertical-align: middle;"> [**Wikiloc - Trails of the World**](#wikiloc---trails-of-the-world-comwikilocwikilocandroid)<br><code>com.wikiloc.wikilocandroid</code> | 2 | <code>3.66.13</code> |
 | <img src="https://play-lh.googleusercontent.com/HQBjNjRdqgC6Q1rMuJk4at4u1gV3_r_zYDwMKuFbG8nbBi9VGWsoBhgyD0O8-A-LQ4zjO296VxiPf1fgzdRbJA=s96-rw" width="24" height="24" alt="co.windyapp.android" style="vertical-align: middle;"> [**Windy.app - Enhanced forecast**](#windyapp---enhanced-forecast-cowindyappandroid)<br><code>co.windyapp.android</code> | 1 | <code>102.0.0</code> |
 | <img src="https://play-lh.googleusercontent.com/vljCNuTpkSWuUx4jxZjI3x4ACZgekxp5VHwQequQ-J30bAPKgHACqMtz8dyKom_DFXFj8jQ3kGTWsS4n7yXe=s96-rw" width="24" height="24" alt="com.habits.todolist.plan.wish" style="vertical-align: middle;"> [**Wish - Habit &amp; Todo**](#wish---habit-todo-comhabitstodolistplanwish)<br><code>com.habits.todolist.plan.wish</code> | 1 | <code>3.0.21</code> |
 | <img src="https://play-lh.googleusercontent.com/IrviqpGmCduI8CYHUyUVPa2V4a8e1FOxO8tYCUUvaYSHGhih4BdPyjtInBf8SZokbpT6-NImQP6-BM2rQu_UgA=s96-rw" width="24" height="24" alt="cn.wps.moffice_eng" style="vertical-align: middle;"> [**WPS Office**](#wps-office-cnwpsmoffice-eng)<br><code>cn.wps.moffice_eng</code> | 2 | <code>26.11.2</code> |
