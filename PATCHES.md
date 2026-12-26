@@ -1,6 +1,6 @@
 # 🧩 Patches Reference
 
-> Automatically generated for **v1.19.0** from `patches-list.json`. Do not edit by hand.
+> Automatically generated for **v1.20.0-dev.1** from `patches-list.json`. Do not edit by hand.
 
 ## Universal Patches <img src=".github/assets/universal-icon.svg" width="28" height="28" alt="universal" style="vertical-align: middle;">
 
@@ -431,6 +431,22 @@ Patches that apply to any package.
 
 #### Unlock Pro
 *Unlocks Pro / Premium features and removes restrictions in Video Converter.*
+
+- **Default**: `True`
+
+## Wikiloc - Trails of the World (`com.wikiloc.wikilocandroid`) <img src="https://play-lh.googleusercontent.com/wp-oweR68X-C0E0nH3un6RUh51Cv1UP5qeEpBzIXdW4KAkpJnUDVIKvtreWwNw3rqXZMlBkzUNZ-j6WScG3OpA=s96-rw" width="28" height="28" alt="com.wikiloc.wikilocandroid" style="vertical-align: middle;">
+
+**Supported Versions**: `3.66.13`
+
+### Patches
+
+#### MicroG Support
+*Support login via MicroG RE*
+
+- **Default**: `True`
+
+#### Unlock Premium
+*Unlocks Wikiloc Premium membership features and integrates MicroG support.*
 
 - **Default**: `True`
 
