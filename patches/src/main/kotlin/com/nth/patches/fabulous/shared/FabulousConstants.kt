@@ -21,4 +21,30 @@ object FabulousConstants {
             )
         )
     )
+
+    val COMPATIBILITY_FABULOUS_TM = Compatibility(
+        name = "Clarify: Focus & Task Manager",
+        packageName = "co.thefab.tm",
+        apkFileType = ApkFileType.XAPK,
+        appIconColor = 0x3F51B5,
+        targets = listOf(
+            AppTarget(
+                version = "25.1",
+                versionCode = 250101
+            )
+        )
+    )
+
+    val COMPATIBILITY_FABULOUS_AMBIANCE = Compatibility(
+        name = "Ambiance",
+        packageName = "co.thefab.ambiance",
+        apkFileType = ApkFileType.XAPK,
+        appIconColor = 0x3F51B5,
+        targets = listOf(
+            AppTarget(
+                version = "25.1",
+                versionCode = 250101
+            )
+        )
+    )
 }
