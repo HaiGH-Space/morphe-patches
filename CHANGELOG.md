@@ -1,3 +1,9 @@
+## [1.21.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.20.1...v1.21.0-dev.1) (2026-12-27)
+
+### ✨ New Features
+
+* **Fabulous Clarify Task Manager and Ambiance:** Add compatibility ([1020d31](https://github.com/HaiGH-Space/morphe-patches/commit/1020d3102980d711154a3d01ba4336f1b8ade2b8))
+
 ## [1.20.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.20.0...v1.20.1) (2026-12-27)
 
 ### 🚀 Updated App Support
