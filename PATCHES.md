@@ -1,6 +1,6 @@
 # 🧩 Patches Reference
 
-> Automatically generated for **v1.20.0** from `patches-list.json`. Do not edit by hand.
+> Automatically generated for **v1.20.1-dev.1** from `patches-list.json`. Do not edit by hand.
 
 ## Universal Patches <img src=".github/assets/universal-icon.svg" width="28" height="28" alt="universal" style="vertical-align: middle;">
 
@@ -50,7 +50,7 @@ Patches that apply to any package.
 
 ## Chill Wallpaper (`com.chilllive.chillwallpaperproject`) <img src="https://play-lh.googleusercontent.com/1j9ETKhdM6QH0ZxYFIBgbHB71Wj6dR-xVIGGsUiMYhpiSlfRbEvTowAowptkqMh30WtHnXAWBP1szbvREs71Ow=s96-rw" width="28" height="28" alt="com.chilllive.chillwallpaperproject" style="vertical-align: middle;">
 
-**Supported Versions**: `1.2.7.6`
+**Supported Versions**: `2.1.2`
 
 ### Patches
 
