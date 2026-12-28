@@ -1,3 +1,9 @@
+## [1.21.0-dev.3](https://github.com/HaiGH-Space/morphe-patches/compare/v1.21.0-dev.2...v1.21.0-dev.3) (2026-12-28)
+
+### ✨ New Features
+
+* Add gaminik security bypass and microg authentication extensions ([527a0e3](https://github.com/HaiGH-Space/morphe-patches/commit/527a0e3cc00ec60c1b2f672cadb55e190562fb4b))
+
 ## [1.21.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.21.0-dev.1...v1.21.0-dev.2) (2026-12-28)
 
 ### ✨ New Features
