@@ -1,6 +1,6 @@
 # 🧩 Patches Reference
 
-> Automatically generated for **v1.20.1** from `patches-list.json`. Do not edit by hand.
+> Automatically generated for **v1.21.0-dev.1** from `patches-list.json`. Do not edit by hand.
 
 ## Universal Patches <img src=".github/assets/universal-icon.svg" width="28" height="28" alt="universal" style="vertical-align: middle;">
 
@@ -20,6 +20,17 @@ Patches that apply to any package.
 *Removes Google PairIP license verification checks and prevents startup paywall/error triggers.*
 
 - **Default**: `False`
+
+## Ambiance (`co.thefab.ambiance`) <img src="https://play-lh.googleusercontent.com/U5QKuxUMFOVk_q_rK417N61alCW8DwM_mBRvVPEUnji-1uaMUUqTBDZbXShJyKOmZQVxB6ZDr2JxUHcuhHL1nA=s96-rw" width="28" height="28" alt="co.thefab.ambiance" style="vertical-align: middle;">
+
+**Supported Versions**: `25.1`
+
+### Patches
+
+#### Unlock Premium &amp; Journeys
+*Unlocks Fabulous premium status and lifetime entitlement across the app and rule engine, and bypasses PairIP integrity and virtualization.*
+
+- **Default**: `True`
 
 ## Bubble Screen Translate (`com.niven.translator`) <img src="https://play-lh.googleusercontent.com/koTq5bb_ZNHbO9O8VYa9ZROwDNEluTqUQcOoneNG5ArkHCE3Gz-AceUAU91KxEd6McekmzS3t-vTFb2EYkAo=s96-rw" width="28" height="28" alt="com.niven.translator" style="vertical-align: middle;">
 
@@ -72,6 +83,17 @@ Patches that apply to any package.
 
 #### Unlock Premium
 *Unlocks Premium features in ChineseSkill (Some features may not work )*
+
+- **Default**: `True`
+
+## Clarify: Focus &amp; Task Manager (`co.thefab.tm`) <img src="https://play-lh.googleusercontent.com/WCRi55UJjK2TZRBCwAgRfeUghpBuFpl60hAdYRtKW5GEGy6l4roN0uivzBVtocFOY3GOjkNhICTZsVDfdVrl=s96-rw" width="28" height="28" alt="co.thefab.tm" style="vertical-align: middle;">
+
+**Supported Versions**: `25.1`
+
+### Patches
+
+#### Unlock Premium &amp; Journeys
+*Unlocks Fabulous premium status and lifetime entitlement across the app and rule engine, and bypasses PairIP integrity and virtualization.*
 
 - **Default**: `True`
 
