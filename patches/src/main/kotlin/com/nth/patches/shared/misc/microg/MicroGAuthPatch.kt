@@ -38,7 +38,7 @@ private const val MICROG_EXTENSION_CLASS = "Lcom/nth/patches/extension/microg/Mi
 private const val MICROG_STARTUP_PROVIDER = "com.nth.patches.extension.microg.MicroGStartupProvider"
 
 internal val microGExtensionPatch = patch {
-    extendWith("extensions/extension.mpe")
+    extendWith("extensions/microg.mpe")
 
     execute {
         val microG = selectedMicroG
