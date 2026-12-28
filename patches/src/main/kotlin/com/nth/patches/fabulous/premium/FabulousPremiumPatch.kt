@@ -11,6 +11,8 @@ import app.morphe.patcher.util.returnEarly
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.nth.patches.fabulous.shared.FabulousConstants.COMPATIBILITY_FABULOUS
+import com.nth.patches.fabulous.shared.FabulousConstants.COMPATIBILITY_FABULOUS_AMBIANCE
+import com.nth.patches.fabulous.shared.FabulousConstants.COMPATIBILITY_FABULOUS_TM
 import com.nth.patches.shared.misc.pairip.vmintegrity.bypassPairipIntegrityPatch
 
 @Suppress("unused")
@@ -20,6 +22,8 @@ val fabulousPremiumPatch = patch(
     default = true
 ) {
     compatibleWith(COMPATIBILITY_FABULOUS)
+    compatibleWith(COMPATIBILITY_FABULOUS_TM)
+    compatibleWith(COMPATIBILITY_FABULOUS_AMBIANCE)
     dependsOn(bypassPairipIntegrityPatch)
 
     execute {
