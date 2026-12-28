@@ -1,6 +1,6 @@
 # 🧩 Patches Reference
 
-> Automatically generated for **v1.21.0-dev.1** from `patches-list.json`. Do not edit by hand.
+> Automatically generated for **v1.21.0-dev.2** from `patches-list.json`. Do not edit by hand.
 
 ## Universal Patches <img src=".github/assets/universal-icon.svg" width="28" height="28" alt="universal" style="vertical-align: middle;">
 
@@ -12,7 +12,7 @@ Patches that apply to any package.
 - **Default**: `False`
 
 ### MicroG Auth &amp; Play Services Bypass
-*Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In.*
+*Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE (v8+ and v7) for Google Sign-In.*
 
 - **Default**: `False`
 
@@ -50,9 +50,10 @@ Patches that apply to any package.
 ### Patches
 
 #### MicroG Support
-*Support login via MicroG RE*
+*Support login via MicroG RE instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.*
 
 - **Default**: `True`
+- **Options**: <code>microGVersion</code> (MicroG version) *(required)*
 
 #### Unlock Pro
 *Unlocks Chess Patterns Pro features by injecting active subscription data into RevenueCat CustomerInfoFactory and removing PairIP protection.*
@@ -77,9 +78,10 @@ Patches that apply to any package.
 ### Patches
 
 #### MicroG Support
-*Support login via MicroG RE*
+*Support login via MicroG RE instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.*
 
 - **Default**: `True`
+- **Options**: <code>microGVersion</code> (MicroG version) *(required)*
 
 #### Unlock Premium
 *Unlocks Premium features in ChineseSkill (Some features may not work )*
@@ -251,9 +253,10 @@ Patches that apply to any package.
 - **Default**: `True`
 
 #### MicroG Support
-*Support login via MicroG RE*
+*Support login via MicroG RE instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.*
 
 - **Default**: `True`
+- **Options**: <code>microGVersion</code> (MicroG version) *(required)*
 
 ## Mealbird (`app.mealbird`) <img src="https://play-lh.googleusercontent.com/tai75Z_AKAlpEacz5dTM_JwsROMTQEFBb5vA_QExlyZollSCz5BIJkDvIPw4tW2PqpzE1z-pWMtXY6KtvGVY=s96-rw" width="28" height="28" alt="app.mealbird" style="vertical-align: middle;">
 
@@ -271,9 +274,10 @@ Patches that apply to any package.
 ### Patches
 
 #### MicroG Support
-*Support login via MicroG RE*
+*Support login via MicroG RE instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.*
 
 - **Default**: `True`
+- **Options**: <code>microGVersion</code> (MicroG version) *(required)*
 
 #### Unlock Premium
 *Unlocks local Premium features (unlimited wallets &amp; budgets, CSV/Excel export, no ads). Online bank sync (Linked Wallet) requires server-side API.*
@@ -379,9 +383,10 @@ Patches that apply to any package.
 ### Patches
 
 #### MicroG Support
-*Support login via MicroG RE*
+*Support login via MicroG RE instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.*
 
 - **Default**: `True`
+- **Options**: <code>microGVersion</code> (MicroG version) *(required)*
 
 #### Unlock Premium
 *Unlocks Premium features and exercises by forcing RevenueCat entitlement status and active subscriptions.*
@@ -406,9 +411,10 @@ Patches that apply to any package.
 ### Patches
 
 #### MicroG Support
-*Support login via MicroG RE*
+*Support login via MicroG RE instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.*
 
 - **Default**: `True`
+- **Options**: <code>microGVersion</code> (MicroG version) *(required)*
 
 #### Unlock Simply Piano Premium
 *Unlocks Pro / Premium subscription status, courses, and journey items without requiring an active subscription.*
@@ -431,9 +437,10 @@ Patches that apply to any package.
 ### Patches
 
 #### MicroG Support
-*Support login via MicroG RE*
+*Support login via MicroG RE instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.*
 
 - **Default**: `True`
+- **Options**: <code>microGVersion</code> (MicroG version) *(required)*
 
 #### Unlock Premium
 *Unlocks premium subscription features and entitlements via RevenueCat.*
@@ -447,9 +454,10 @@ Patches that apply to any package.
 ### Patches
 
 #### MicroG Support
-*Support login via MicroG RE*
+*Support login via MicroG RE instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.*
 
 - **Default**: `True`
+- **Options**: <code>microGVersion</code> (MicroG version) *(required)*
 
 #### Unlock Pro
 *Unlocks Pro / Premium features and removes restrictions in Video Converter.*
@@ -463,9 +471,10 @@ Patches that apply to any package.
 ### Patches
 
 #### MicroG Support
-*Support login via MicroG RE*
+*Support login via MicroG RE instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.*
 
 - **Default**: `True`
+- **Options**: <code>microGVersion</code> (MicroG version) *(required)*
 
 #### Unlock Premium
 *Unlocks Wikiloc Premium membership features and integrates MicroG support.*
@@ -501,9 +510,10 @@ Patches that apply to any package.
 ### Patches
 
 #### MicroG Support
-*Support login via MicroG RE*
+*Support login via MicroG RE instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.*
 
 - **Default**: `True`
+- **Options**: <code>microGVersion</code> (MicroG version) *(required)*
 
 #### Unlock Premium &amp; VIP
 *Bypasses WPS Office premium and VIP checks to unlock all premium features.*

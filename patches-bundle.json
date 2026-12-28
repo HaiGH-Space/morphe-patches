@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-27T14:54:10",
-  "description": "## [1.21.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.20.1...v1.21.0-dev.1) (2026-12-27)\n\n### ✨ New Features\n\n* **Fabulous Clarify Task Manager and Ambiance:** Add compatibility ([1020d31](https://github.com/HaiGH-Space/morphe-patches/commit/1020d3102980d711154a3d01ba4336f1b8ade2b8))",
-  "download_url": "https://github.com/HaiGH-Space/morphe-patches/releases/download/v1.21.0-dev.1/patches-1.21.0-dev.1.mpp",
+  "created_at": "2026-12-28T07:15:23",
+  "description": "## [1.21.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.21.0-dev.1...v1.21.0-dev.2) (2026-12-28)\n\n### ✨ New Features\n\n* **MicroG:** Add MicroG v7/v8 option, CredentialManager sign-in, and Maps support ([1c0883c](https://github.com/HaiGH-Space/morphe-patches/commit/1c0883cabf6fe4409b03fc2f539f3819aea27712))",
+  "download_url": "https://github.com/HaiGH-Space/morphe-patches/releases/download/v1.21.0-dev.2/patches-1.21.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.21.0-dev.1",
+  "version": "1.21.0-dev.2",
   "public_key": "HUi0BpOmMf/Xc5rHy2EMLRHNWvqAw4p8rPl0aQJkRjw="
 }

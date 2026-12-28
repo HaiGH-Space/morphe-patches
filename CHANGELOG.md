@@ -1,3 +1,9 @@
+## [1.21.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.21.0-dev.1...v1.21.0-dev.2) (2026-12-28)
+
+### ✨ New Features
+
+* **MicroG:** Add MicroG v7/v8 option, CredentialManager sign-in, and Maps support ([1c0883c](https://github.com/HaiGH-Space/morphe-patches/commit/1c0883cabf6fe4409b03fc2f539f3819aea27712))
+
 ## [1.21.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.20.1...v1.21.0-dev.1) (2026-12-27)
 
 ### ✨ New Features
