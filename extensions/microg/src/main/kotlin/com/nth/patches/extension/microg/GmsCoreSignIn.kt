@@ -100,7 +100,7 @@ object GmsCoreSignIn {
     private fun stringConstructor(type: Class<*>): Constructor<*> {
         for (constructor in type.constructors) {
             val params = constructor.parameterTypes
-            if (params.isNotEmpty() && params.all { it == String::class.java }) {
+            if (params.isNotEmpty() && params.all { it === String::class.java }) {
                 return constructor
             }
         }

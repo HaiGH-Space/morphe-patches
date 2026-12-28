@@ -43,7 +43,7 @@ internal class MissingMicroGNotice : Application.ActivityLifecycleCallbacks {
     }
 
     override fun onActivityPaused(activity: Activity) {
-        if (dialog?.ownerActivity == activity) {
+        if (dialog?.ownerActivity === activity) {
             dialog?.dismiss()
             dialog = null
         }

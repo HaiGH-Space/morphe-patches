@@ -46,7 +46,7 @@ object MicroG {
 
     private fun hasAuthenticator(context: Context, type: String): Boolean {
         for (authenticator in AccountManager.get(context).authenticatorTypes) {
-            if (type == authenticator.type) return true
+            if (type.equals(authenticator.type)) return true
         }
         return false
     }
