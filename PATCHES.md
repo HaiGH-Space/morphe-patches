@@ -1,6 +1,6 @@
 # 🧩 Patches Reference
 
-> Automatically generated for **v1.21.0** from `patches-list.json`. Do not edit by hand.
+> Automatically generated for **v1.22.0-dev.1** from `patches-list.json`. Do not edit by hand.
 
 ## Universal Patches <img src=".github/assets/universal-icon.svg" width="28" height="28" alt="universal" style="vertical-align: middle;">
 
@@ -27,8 +27,8 @@ Patches that apply to any package.
 
 ### Patches
 
-#### Unlock Premium &amp; Journeys
-*Unlocks Fabulous premium status and lifetime entitlement across the app and rule engine, and bypasses PairIP integrity and virtualization.*
+#### Unlock Premium
+*Unlocks Ambiance premium status and lifetime entitlement across the app and rule engine, and bypasses PairIP integrity and virtualization.*
 
 - **Default**: `True`
 
@@ -94,8 +94,8 @@ Patches that apply to any package.
 
 ### Patches
 
-#### Unlock Premium &amp; Journeys
-*Unlocks Fabulous premium status and lifetime entitlement across the app and rule engine, and bypasses PairIP integrity and virtualization.*
+#### Unlock Premium
+*Unlocks Clarify premium status and lifetime entitlement across the app and rule engine, and bypasses PairIP integrity and virtualization.*
 
 - **Default**: `True`
 
@@ -461,6 +461,17 @@ Patches that apply to any package.
 
 #### Unlock Pro
 *Unlocks Pro / Premium features and removes restrictions in Video Converter.*
+
+- **Default**: `True`
+
+## VPN.lat (`com.vpn.lat`) <img src="https://play-lh.googleusercontent.com/0Dz2MhWQWTJ-NLghs4BxGD-C_5PBtPhkUovA16sOaIKHuJRhMwvfJIsevnxAC74zZFGdzN3ZkVJ-N_fsIU633A=s96-rw" width="28" height="28" alt="com.vpn.lat" style="vertical-align: middle;">
+
+**Supported Versions**: `3.9.70`
+
+### Patches
+
+#### Remove Ads
+*Removes ads and bypasses PairIP integrity protection in VPN.lat.*
 
 - **Default**: `True`
 

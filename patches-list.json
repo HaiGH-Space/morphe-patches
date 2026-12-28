@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.21.0",
+  "version": "1.22.0-dev.1",
   "patches": [
     {
       "name": "Ad & Tracker Removal",
@@ -812,6 +812,38 @@
       "options": []
     },
     {
+      "name": "Remove Ads",
+      "description": "Removes ads and bypasses PairIP integrity protection in VPN.lat.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vpn.lat",
+          "name": "VPN.lat",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#2196F3",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.9.70",
+              "versionCodes": {
+                "ARM64_V8A": 7801,
+                "ARMEABI_V7A": 7801,
+                "X86_64": 7801,
+                "X86": 7801
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Remove PairIP Protection",
       "description": "Removes Google PairIP license verification checks and prevents startup paywall/error triggers.",
       "default": false,
@@ -1281,6 +1313,70 @@
     },
     {
       "name": "Unlock Premium",
+      "description": "Unlocks Ambiance premium status and lifetime entitlement across the app and rule engine, and bypasses PairIP integrity and virtualization.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "co.thefab.ambiance",
+          "name": "Ambiance",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#3F51B5",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "25.1",
+              "versionCodes": {
+                "ARM64_V8A": 250101,
+                "ARMEABI_V7A": 250101,
+                "X86_64": 250101,
+                "X86": 250101
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Premium",
+      "description": "Unlocks Clarify premium status and lifetime entitlement across the app and rule engine, and bypasses PairIP integrity and virtualization.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "co.thefab.tm",
+          "name": "Clarify: Focus & Task Manager",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#3F51B5",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "25.1",
+              "versionCodes": {
+                "ARM64_V8A": 250101,
+                "ARMEABI_V7A": 250101,
+                "X86_64": 250101,
+                "X86": 250101
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Premium",
       "description": "Unlocks premium subscription features and entitlements via RevenueCat.",
       "default": true,
       "category": null,
@@ -1349,52 +1445,6 @@
           "name": "Fabulous: Daily Habit Tracker",
           "description": null,
           "apkFileType": "APKM",
-          "appIconColor": "#3F51B5",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "25.1",
-              "versionCodes": {
-                "ARM64_V8A": 250101,
-                "ARMEABI_V7A": 250101,
-                "X86_64": 250101,
-                "X86": 250101
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        },
-        {
-          "packageName": "co.thefab.tm",
-          "name": "Clarify: Focus & Task Manager",
-          "description": null,
-          "apkFileType": "XAPK",
-          "appIconColor": "#3F51B5",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "25.1",
-              "versionCodes": {
-                "ARM64_V8A": 250101,
-                "ARMEABI_V7A": 250101,
-                "X86_64": 250101,
-                "X86": 250101
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        },
-        {
-          "packageName": "co.thefab.ambiance",
-          "name": "Ambiance",
-          "description": null,
-          "apkFileType": "XAPK",
           "appIconColor": "#3F51B5",
           "signatures": null,
           "formFactor": "MOBILE",
