@@ -40,7 +40,7 @@ https://github.com/HaiGH-Space/morphe-patches
 ## 📦 Supported Apps
 
 <!-- PATCHES_START -->
-**37 apps · 58 patches** (`v1.21.0-dev.4`) — [Full patch details & options →](PATCHES.md)
+**37 apps · 58 patches** (`v1.21.0`) — [Full patch details & options →](PATCHES.md)
 
 <details>
 <summary>View all supported apps (37)</summary>
