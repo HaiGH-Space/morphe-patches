@@ -1,3 +1,9 @@
+## [1.21.0-dev.4](https://github.com/HaiGH-Space/morphe-patches/compare/v1.21.0-dev.3...v1.21.0-dev.4) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* **MicroG:** fix microG integration ([ff8877e](https://github.com/HaiGH-Space/morphe-patches/commit/ff8877e32dd6d581c84dbff1ee878ffda7c0a044))
+
 ## [1.21.0-dev.3](https://github.com/HaiGH-Space/morphe-patches/compare/v1.21.0-dev.2...v1.21.0-dev.3) (2026-12-28)
 
 ### ✨ New Features
