@@ -2,28 +2,19 @@
  * Copyright (C) 2026 HaiGH-Space
  * SPDX-License-Identifier: GPL-3.0-only
  */
-package com.nth.patches.fabulous.premium
+package com.nth.patches.thefab.shared.premium
 
+import app.morphe.patcher.patch.Compatibility
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.nth.patches.fabulous.shared.FabulousConstants.COMPATIBILITY_FABULOUS
-import com.nth.patches.fabulous.shared.FabulousConstants.COMPATIBILITY_FABULOUS_AMBIANCE
-import com.nth.patches.fabulous.shared.FabulousConstants.COMPATIBILITY_FABULOUS_TM
 import com.nth.patches.shared.misc.pairip.vmintegrity.bypassPairipIntegrityPatch
 
-@Suppress("unused")
-val fabulousPremiumPatch = patch(
-    name = "Unlock Premium & Journeys",
-    description = "Unlocks Fabulous premium status and lifetime entitlement across the app and rule engine, and bypasses PairIP integrity and virtualization.",
-    default = true
-) {
-    compatibleWith(COMPATIBILITY_FABULOUS)
-    compatibleWith(COMPATIBILITY_FABULOUS_TM)
-    compatibleWith(COMPATIBILITY_FABULOUS_AMBIANCE)
+internal val theFabBasePremiumPatch = patch {
     dependsOn(bypassPairipIntegrityPatch)
 
     execute {
@@ -51,4 +42,22 @@ val fabulousPremiumPatch = patch(
         //    (also makes isHasActiveInAppSubscription() evaluate to true when !isWebSubscription()).
         SubscriptionNamespaceIsLifetimeFingerprint.method.returnEarly(true)
     }
+}
+
+/**
+ * Factory function for co.thefab / co.thefabulous apps sharing the same
+ * SubscriptionNamespace premium entitlement mechanism.
+ */
+fun theFabPremiumPatch(
+    compatibility: Compatibility,
+    name: String = "Unlock Premium",
+    description: String = "Unlocks premium status and lifetime entitlement across the app and rule engine, and bypasses PairIP integrity and virtualization.",
+    default: Boolean = true
+): Patch = patch(
+    name = name,
+    description = description,
+    default = default
+) {
+    compatibleWith(compatibility)
+    dependsOn(theFabBasePremiumPatch)
 }

@@ -2,13 +2,13 @@
  * Copyright (C) 2026 HaiGH-Space
  * SPDX-License-Identifier: GPL-3.0-only
  */
-package com.nth.patches.fabulous.shared
+package com.nth.patches.thefab.shared
 
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 
-object FabulousConstants {
+object TheFabConstants {
     val COMPATIBILITY_FABULOUS = Compatibility(
         name = "Fabulous: Daily Habit Tracker",
         packageName = "co.thefabulous.app",
@@ -22,7 +22,7 @@ object FabulousConstants {
         )
     )
 
-    val COMPATIBILITY_FABULOUS_TM = Compatibility(
+    val COMPATIBILITY_CLARIFY = Compatibility(
         name = "Clarify: Focus & Task Manager",
         packageName = "co.thefab.tm",
         apkFileType = ApkFileType.XAPK,
@@ -35,7 +35,7 @@ object FabulousConstants {
         )
     )
 
-    val COMPATIBILITY_FABULOUS_AMBIANCE = Compatibility(
+    val COMPATIBILITY_AMBIANCE = Compatibility(
         name = "Ambiance",
         packageName = "co.thefab.ambiance",
         apkFileType = ApkFileType.XAPK,
