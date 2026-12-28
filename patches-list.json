@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.21.0-dev.1",
+  "version": "1.21.0-dev.2",
   "patches": [
     {
       "name": "Ad & Tracker Removal",
@@ -278,7 +278,7 @@
     },
     {
       "name": "MicroG Auth & Play Services Bypass",
-      "description": "Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE for Google Sign-In.",
+      "description": "Bypasses Google Play Services availability checks and routes GMS calls to MicroG RE (v8+ and v7) for Google Sign-In.",
       "default": false,
       "category": null,
       "compatiblePackages": null,
@@ -286,7 +286,7 @@
     },
     {
       "name": "MicroG Support",
-      "description": "Support login via MicroG RE",
+      "description": "Support login via MicroG RE instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -316,11 +316,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG RE version to target. MicroG 7 uses app.revanced.android.gms. MicroG 8 uses app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "MicroG Support",
-      "description": "Support login via MicroG RE",
+      "description": "Support login via MicroG RE instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -350,11 +363,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG RE version to target. MicroG 7 uses app.revanced.android.gms. MicroG 8 uses app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "MicroG Support",
-      "description": "Support login via MicroG RE",
+      "description": "Support login via MicroG RE instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -384,11 +410,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG RE version to target. MicroG 7 uses app.revanced.android.gms. MicroG 8 uses app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "MicroG Support",
-      "description": "Support login via MicroG RE",
+      "description": "Support login via MicroG RE instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -428,11 +467,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG RE version to target. MicroG 7 uses app.revanced.android.gms. MicroG 8 uses app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "MicroG Support",
-      "description": "Support login via MicroG RE",
+      "description": "Support login via MicroG RE instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -460,11 +512,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG RE version to target. MicroG 7 uses app.revanced.android.gms. MicroG 8 uses app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "MicroG Support",
-      "description": "Support login via MicroG RE",
+      "description": "Support login via MicroG RE instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -492,11 +557,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG RE version to target. MicroG 7 uses app.revanced.android.gms. MicroG 8 uses app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "MicroG Support",
-      "description": "Support login via MicroG RE",
+      "description": "Support login via MicroG RE instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -519,11 +597,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG RE version to target. MicroG 7 uses app.revanced.android.gms. MicroG 8 uses app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "MicroG Support",
-      "description": "Support login via MicroG RE",
+      "description": "Support login via MicroG RE instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -551,11 +642,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG RE version to target. MicroG 7 uses app.revanced.android.gms. MicroG 8 uses app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "MicroG Support",
-      "description": "Support login via MicroG RE",
+      "description": "Support login via MicroG RE instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -583,11 +687,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG RE version to target. MicroG 7 uses app.revanced.android.gms. MicroG 8 uses app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "MicroG Support",
-      "description": "Support login via MicroG RE",
+      "description": "Support login via MicroG RE instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -615,7 +732,20 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG RE version to target. MicroG 7 uses app.revanced.android.gms. MicroG 8 uses app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "Offline & Local OCR Default",
