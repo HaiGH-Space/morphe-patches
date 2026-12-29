@@ -119,6 +119,9 @@ internal val MICROG_APP_CONFIGS = mapOf(
     ),
     "com.bitsens.daytracker" to MicroGAppConfig(
         signerSha1 = "5b6a5048fcccc3532f8b469492ca6ebcc9a73dc8"
+    ),
+    "com.duocards.app" to MicroGAppConfig(
+        signerSha1 = "ca219a12d06084d34222fd3adecbc4204b3f50ab"
     )
 )
 
