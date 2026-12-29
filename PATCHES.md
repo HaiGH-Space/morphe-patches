@@ -1,6 +1,6 @@
 # 🧩 Patches Reference
 
-> Automatically generated for **v1.22.0-dev.1** from `patches-list.json`. Do not edit by hand.
+> Automatically generated for **v1.22.0-dev.2** from `patches-list.json`. Do not edit by hand.
 
 ## Universal Patches <img src=".github/assets/universal-icon.svg" width="28" height="28" alt="universal" style="vertical-align: middle;">
 
@@ -373,6 +373,23 @@ Patches that apply to any package.
 
 #### Remove Ads
 *Completely removes and disables all interstitial, banner, and rewarded ads in Payback 3.*
+
+- **Default**: `True`
+
+## PhoneWalls (`com.phonewalls.stockwallpapers`) <img src="https://play-lh.googleusercontent.com/HYUDRQiAYrOkDQRFWDuEV4xuPptDpKEgjqqgT-ifhX6DuUEirRNdtojP-CcEKD5cMDv3OGnggZnkwIS_XEerdA=s96-rw" width="28" height="28" alt="com.phonewalls.stockwallpapers" style="vertical-align: middle;">
+
+**Supported Versions**: `3.4.1`
+
+### Patches
+
+#### MicroG Support
+*Support login via MicroG RE instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.*
+
+- **Default**: `True`
+- **Options**: <code>microGVersion</code> (MicroG version) *(required)*
+
+#### Unlock PhoneWalls Premium Lifetime
+*Unlocks Lifetime Premium access at the root BillingEntitlementPrefs store, blocks server/billing resets, unlocks all wallpapers and depth styles, and removes PairIP protection in PhoneWalls.*
 
 - **Default**: `True`
 
