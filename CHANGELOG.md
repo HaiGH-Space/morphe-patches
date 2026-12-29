@@ -1,3 +1,11 @@
+## [1.22.0](https://github.com/HaiGH-Space/morphe-patches/compare/v1.21.0...v1.22.0) (2026-12-29)
+
+### ✨ New Features
+
+* **PhoneWalls:** Add login google via MicroG(v7/8) ([2efd046](https://github.com/HaiGH-Space/morphe-patches/commit/2efd046741896da816e84e0bb2129b9da1129cc5))
+* **PhoneWalls:** Unlock premium ([667dc13](https://github.com/HaiGH-Space/morphe-patches/commit/667dc130ded1e39fd021ee65d9fffca98caaba5b))
+* **VPN.lat:** Add remove ads ([f16b8cb](https://github.com/HaiGH-Space/morphe-patches/commit/f16b8cbfaf4f663523f5df3758772de387e90373))
+
 ## [1.22.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.21.0...v1.22.0-dev.1) (2026-12-28)
 
 ### ✨ New Features

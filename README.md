@@ -40,10 +40,10 @@ https://github.com/HaiGH-Space/morphe-patches
 ## 📦 Supported Apps
 
 <!-- PATCHES_START -->
-**38 apps · 59 patches** (`v1.22.0-dev.1`) — [Full patch details & options →](PATCHES.md)
+**39 apps · 61 patches** (`v1.22.0`) — [Full patch details & options →](PATCHES.md)
 
 <details>
-<summary>View all supported apps (38)</summary>
+<summary>View all supported apps (39)</summary>
 
 | App | Patches |
 | :--- | :---: |
@@ -75,6 +75,7 @@ https://github.com/HaiGH-Space/morphe-patches
 | <img src="https://play-lh.googleusercontent.com/EihoqDPSzditTLnmP-N0GjXmbvNdnZyW7YZKxRocA_kVIsaXhM9lBlfPrJmhBcSQmiydPXgise1ZTAlOOH7ZsQ=s96-rw" width="24" height="24" alt="com.teslacoilsw.launcher" style="vertical-align: middle;"> [**Nova Launcher**](PATCHES.md#nova-launcher-comteslacoilswlauncher) | 2 |
 | <img src="https://play-lh.googleusercontent.com/yr6t6JVOX2JU4iKPMWqhyY-K7A8aLkauXWocjBs_x7Izt1HP6SkXx-XAZa58pZfTNEeNI8w7fYsGMGxWqNqIVA=s96-rw" width="24" height="24" alt="widget.dd.com.overdrop.free" style="vertical-align: middle;"> [**Overdrop - Weather &amp; Widgets**](PATCHES.md#overdrop---weather-widgets-widgetddcomoverdropfree) | 1 |
 | <img src="https://play-lh.googleusercontent.com/pcsb/AEecphbHgDfJdrPIIgLoY5rOzSqES6KBUABsUMbew-82Fq0Ld9I9Tmx9JRS7UuCzFnEmuo50OXnS-t3kAs0qocCVOpee9vUWtg=s96-rw" width="24" height="24" alt="net.apex_designs.pb3" style="vertical-align: middle;"> [**Payback 3**](PATCHES.md#payback-3-netapex-designspb3) | 2 |
+| <img src="https://play-lh.googleusercontent.com/HYUDRQiAYrOkDQRFWDuEV4xuPptDpKEgjqqgT-ifhX6DuUEirRNdtojP-CcEKD5cMDv3OGnggZnkwIS_XEerdA=s96-rw" width="24" height="24" alt="com.phonewalls.stockwallpapers" style="vertical-align: middle;"> [**PhoneWalls**](PATCHES.md#phonewalls-comphonewallsstockwallpapers) | 2 |
 | <img src="https://play-lh.googleusercontent.com/nVet2k0kxF1WjZOSQ1scL6Fn9dHZqy_zBPeFoy97vsCVG4F5rtXDGKnnboKp4aaAwByTYWudFIScutMj4Dzwmw=s96-rw" width="24" height="24" alt="com.eartraining.pitchtrainer" style="vertical-align: middle;"> [**Pitch Trainer**](PATCHES.md#pitch-trainer-comeartrainingpitchtrainer) | 2 |
 | <img src="https://play-lh.googleusercontent.com/TSvFhk5kNnBlYf2epE87NWwQLCFnCcks7_US4l489ctxJG98ONb2Dfzyo6QATrAOzJeOmdsq2_puEqOf2YOgpP0=s96-rw" width="24" height="24" alt="app.playlingo.android" style="vertical-align: middle;"> [**PlayLingo**](PATCHES.md#playlingo-appplaylingoandroid) | 1 |
 | <img src="https://play-lh.googleusercontent.com/rfs0SbXy-yC2IfkSOxpFS-rxP5_8_2zQpFq5WSE8rv37L3Xv2GFZ18BlTFJjy6xXJfKhBg92Z-rQm1ETNZC5tuk=s96-rw" width="24" height="24" alt="com.joytunes.simplypiano" style="vertical-align: middle;"> [**Simply Piano**](PATCHES.md#simply-piano-comjoytunessimplypiano) | 2 |
