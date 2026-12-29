@@ -1,3 +1,10 @@
+## [1.22.0-dev.3](https://github.com/HaiGH-Space/morphe-patches/compare/v1.22.0-dev.2...v1.22.0-dev.3) (2026-12-29)
+
+### ✨ New Features
+
+* **Day Counter:** Add login google via MicroG(v7/8) ([18c9b84](https://github.com/HaiGH-Space/morphe-patches/commit/18c9b84feff3a8d21d48f322a1f0b6ba25f21947))
+* **Day Counter:** Unlock premium ([b9fa2a8](https://github.com/HaiGH-Space/morphe-patches/commit/b9fa2a8f661c47a5a9e99752529d057612d0a76b))
+
 ## [1.22.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.22.0-dev.1...v1.22.0-dev.2) (2026-12-29)
 
 ### ✨ New Features
