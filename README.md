@@ -40,10 +40,10 @@ https://github.com/HaiGH-Space/morphe-patches
 ## 📦 Supported Apps
 
 <!-- PATCHES_START -->
-**40 apps · 63 patches** (`v1.23.0-dev.1`) — [Full patch details & options →](PATCHES.md)
+**41 apps · 65 patches** (`v1.23.0`) — [Full patch details & options →](PATCHES.md)
 
 <details>
-<summary>View all supported apps (40)</summary>
+<summary>View all supported apps (41)</summary>
 
 | App | Patches |
 | :--- | :---: |
@@ -55,6 +55,7 @@ https://github.com/HaiGH-Space/morphe-patches
 | <img src="https://play-lh.googleusercontent.com/N6FzWKwrry0q0mUo_OPpMvxYzbXjsf6a4jygKXBPp41NFgXYL1KWRfuS6-IeJgHgOJfwJhwPOJPwjEzM8uxgfA=s96-rw" width="24" height="24" alt="com.chineseskill" style="vertical-align: middle;"> [**ChineseSkill**](PATCHES.md#chineseskill-comchineseskill) | 2 |
 | <img src="https://play-lh.googleusercontent.com/WCRi55UJjK2TZRBCwAgRfeUghpBuFpl60hAdYRtKW5GEGy6l4roN0uivzBVtocFOY3GOjkNhICTZsVDfdVrl=s96-rw" width="24" height="24" alt="co.thefab.tm" style="vertical-align: middle;"> [**Clarify: Focus &amp; Task Manager**](PATCHES.md#clarify-focus-task-manager-cothefabtm) | 1 |
 | <img src="https://play-lh.googleusercontent.com/a7oF0UIO8dRK0emBCQRvqkZd-ZdtJ7OCFoLsZbqJjzcZ3ZlV_5e4KxWReNVB24PTINW03rK8kHAJv_o27bHR5g=s96-rw" width="24" height="24" alt="com.bitsens.daytracker" style="vertical-align: middle;"> [**Day Counter**](PATCHES.md#day-counter-combitsensdaytracker) | 2 |
+| <img src="https://play-lh.googleusercontent.com/PuxWTxvYt1f1mby0yLxFWyHfmxRrRxUrXPaLwQzoTQVlAKU9yTD0rTc_BwShssGamwRkpOzjrUqbVU2iykPB=s96-rw" width="24" height="24" alt="com.duocards.app" style="vertical-align: middle;"> [**DuoCards**](PATCHES.md#duocards-comduocardsapp) | 2 |
 | <img src="https://play-lh.googleusercontent.com/Q-wEiKezZQEspFNNrWfKjcEgAqdWy_b98_tXTAZaXGgm9y1HZ1zi-JSZXA7Tmur9MjcM0xoIA0BdXEN0Bt54=s96-rw" width="24" height="24" alt="com.duolingo" style="vertical-align: middle;"> [**Duolingo**](PATCHES.md#duolingo-comduolingo) | 2 |
 | <img src="https://play-lh.googleusercontent.com/TwDRIekqMRBFSZef-olqyuq-u4HjhsGs99VjQDw_-fKaM_V-72zfPHV_z7dmUsxAOFOHnQJXsCLhs1jQjoFXeg=s96-rw" width="24" height="24" alt="com.wonder" style="vertical-align: middle;"> [**Elevate - Brain Training**](PATCHES.md#elevate---brain-training-comwonder) | 1 |
 | <img src="https://play-lh.googleusercontent.com/8V5bgOrPvwkDlOaTqH9nuz4J0HWjvIyMCBq8aPP9ow9dfDHRqF-HlQmgW3IZnwXJa3_p-LofZnwQKIcxBw33=s96-rw" width="24" height="24" alt="app.expressiveisland" style="vertical-align: middle;"> [**Expressive Island**](PATCHES.md#expressive-island-appexpressiveisland) | 1 |
