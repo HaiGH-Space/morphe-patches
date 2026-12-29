@@ -40,10 +40,10 @@ https://github.com/HaiGH-Space/morphe-patches
 ## 📦 Supported Apps
 
 <!-- PATCHES_START -->
-**37 apps · 58 patches** (`v1.21.0`) — [Full patch details & options →](PATCHES.md)
+**38 apps · 59 patches** (`v1.22.0-dev.1`) — [Full patch details & options →](PATCHES.md)
 
 <details>
-<summary>View all supported apps (37)</summary>
+<summary>View all supported apps (38)</summary>
 
 | App | Patches |
 | :--- | :---: |
@@ -81,6 +81,7 @@ https://github.com/HaiGH-Space/morphe-patches
 | <img src="https://play-lh.googleusercontent.com/harkQsLsZBrXUHlbbq7ZMVbWffu_wlx6KiK3wWMd_TI9n9PW95P4lh3UrcPLT4MHEOSpga4IsScuHFS2C6Mv=s96-rw" width="24" height="24" alt="com.tap_to_translate.snap_translate" style="vertical-align: middle;"> [**Tap Translate Screen - EZ Screen Translator**](PATCHES.md#tap-translate-screen---ez-screen-translator-comtap-to-translatesnap-translate) | 1 |
 | <img src="https://play-lh.googleusercontent.com/MlCVeUos4xPBG6rBy4mcTJt4BuQ2ddTE9GVCbZJ6bq5-NlcHatujDaHOcaVkpDfK5CzJEkYnjE-4tuLK3biQ2g=s96-rw" width="24" height="24" alt="com.tiimo.androidappreactnative" style="vertical-align: middle;"> [**Tiimo**](PATCHES.md#tiimo-comtiimoandroidappreactnative) | 2 |
 | <img src="https://play-lh.googleusercontent.com/MXa_SjB_z2mVWNDByY4RdKi0B2wf1RF4Hmdt4nHG6GQF6tSYEW3aK5ORcH3ioFoTYh_b1gV2wnlH6n8LCv4VRQ=s96-rw" width="24" height="24" alt="com.inverseai.video_converter" style="vertical-align: middle;"> [**Video Converter**](PATCHES.md#video-converter-cominverseaivideo-converter) | 2 |
+| <img src="https://play-lh.googleusercontent.com/0Dz2MhWQWTJ-NLghs4BxGD-C_5PBtPhkUovA16sOaIKHuJRhMwvfJIsevnxAC74zZFGdzN3ZkVJ-N_fsIU633A=s96-rw" width="24" height="24" alt="com.vpn.lat" style="vertical-align: middle;"> [**VPN.lat**](PATCHES.md#vpnlat-comvpnlat) | 1 |
 | <img src="https://play-lh.googleusercontent.com/wp-oweR68X-C0E0nH3un6RUh51Cv1UP5qeEpBzIXdW4KAkpJnUDVIKvtreWwNw3rqXZMlBkzUNZ-j6WScG3OpA=s96-rw" width="24" height="24" alt="com.wikiloc.wikilocandroid" style="vertical-align: middle;"> [**Wikiloc - Trails of the World**](PATCHES.md#wikiloc---trails-of-the-world-comwikilocwikilocandroid) | 2 |
 | <img src="https://play-lh.googleusercontent.com/HQBjNjRdqgC6Q1rMuJk4at4u1gV3_r_zYDwMKuFbG8nbBi9VGWsoBhgyD0O8-A-LQ4zjO296VxiPf1fgzdRbJA=s96-rw" width="24" height="24" alt="co.windyapp.android" style="vertical-align: middle;"> [**Windy.app - Enhanced forecast**](PATCHES.md#windyapp---enhanced-forecast-cowindyappandroid) | 1 |
 | <img src="https://play-lh.googleusercontent.com/vljCNuTpkSWuUx4jxZjI3x4ACZgekxp5VHwQequQ-J30bAPKgHACqMtz8dyKom_DFXFj8jQ3kGTWsS4n7yXe=s96-rw" width="24" height="24" alt="com.habits.todolist.plan.wish" style="vertical-align: middle;"> [**Wish - Habit &amp; Todo**](PATCHES.md#wish---habit-todo-comhabitstodolistplanwish) | 1 |

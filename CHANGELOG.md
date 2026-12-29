@@ -1,3 +1,9 @@
+## [1.22.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.21.0...v1.22.0-dev.1) (2026-12-28)
+
+### ✨ New Features
+
+* **VPN.lat:** Add remove ads ([f16b8cb](https://github.com/HaiGH-Space/morphe-patches/commit/f16b8cbfaf4f663523f5df3758772de387e90373))
+
 ## [1.21.0](https://github.com/HaiGH-Space/morphe-patches/compare/v1.20.1...v1.21.0) (2026-12-28)
 
 ### ✨ New Features
