@@ -3,7 +3,7 @@
 [![Web Dashboard](https://img.shields.io/badge/Web_Dashboard-Live-brightgreen?style=for-the-badge&logo=github)](https://haigh-space.github.io/morphe-patches/)
 
 > **Live Dashboard:** [https://haigh-space.github.io/morphe-patches/](https://haigh-space.github.io/morphe-patches/)  
-> **Last Updated:** `2026-12-30 16:28:57 UTC`  
+> **Last Updated:** `2026-12-30 22:21:22 UTC`  
 > **Data Source:** `morphe-patches.software` | **Full CSV:** [`report.csv`](./report.csv)
 
 Automated scanner for analyzing Morphe open requests to detect **Flutter**, **React Native**, and **PairIP** protection levels in Android APKs.
@@ -12,14 +12,14 @@ Automated scanner for analyzing Morphe open requests to detect **Flutter**, **Re
 
 | Category | Count | Description / Notes |
 | :--- | :---: | :--- |
-| **Total Scanned Apps** | **3042** | Filtered by `doneAt == null` & `category == null` |
-| ✅ **Pure Clean (No PairIP)** | **1209** | Free of Flutter & PairIP |
-| 🟡 **Clean (PairIP Low)** | **673** | Basic `com.pairip` LicenseCheck references |
-| 🟠 **Clean (PairIP Medium)** | **184** | Other `com.pairip` references (No `KeyStoreManager` / `VMRunner` / `libpairipcore.so`) |
+| **Total Scanned Apps** | **3029** | Filtered by `doneAt == null` & `category == null` |
+| ✅ **Pure Clean (No PairIP)** | **1208** | Free of Flutter & PairIP |
+| 🟡 **Clean (PairIP Low)** | **672** | Basic `com.pairip` LicenseCheck references |
+| 🟠 **Clean (PairIP Medium)** | **183** | Other `com.pairip` references (No `KeyStoreManager` / `VMRunner` / `libpairipcore.so`) |
 | ⚛️ **React Native** | **342** | Contains `index.android.bundle` / `libreactnativejni.so` / `libhermes.so` |
 | 🐦 **Skipped (Flutter)** | **639** | Contains `libflutter.so` / `flutter_assets` |
-| 🛡️ **Skipped (PairIP High)** | **28** | Contains `KeyStoreManager` (Play Keystore VM) / `VMRunner` / `libpairipcore.so` |
-| ❓ **Not Found** | **383** | Not available on automated APKPure / Aptoide endpoints |
+| 🛡️ **Skipped (PairIP High)** | **29** | Contains `KeyStoreManager` (Play Keystore VM) / `VMRunner` / `libpairipcore.so` |
+| ❓ **Not Found** | **373** | Not available on automated APKPure / Aptoide endpoints |
 
 ---
 👉 **Explore the full interactive dashboard, search apps, and view history trends at [haigh-space.github.io/morphe-patches](https://haigh-space.github.io/morphe-patches/)**
