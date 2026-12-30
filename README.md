@@ -108,6 +108,17 @@ cd morphe-patches
 
 <img src=".github/assets/divider.svg" width="100%" alt="" />
 
+## 📜 Credits
+
+- [hxreborn/morphe-patches](https://github.com/hxreborn/morphe-patches) (GPLv3) — PairIP license check and shared MicroG/GmsCore support patches & extensions.
+- [hoo-dles/morphe-patches](https://codeberg.org/hoodles/morphe-patches) (GPLv3) — VMRunner fingerprints used in the PairIP license check patch.
+- [MorpheApp/morphe-patches](https://github.com/MorpheApp/morphe-patches) (GPLv3) — Base GmsCore support code.
+- [madkarma-patches](https://git.reseam.app/reseam-community/madkarma-patches) (`AGPL-3.0-or-later`, Copyright © 2026 MadKarma `<me@madkarma.top>`) — PairIP VM integrity bypass patch and native extension (`LICENSES/AGPL-3.0-or-later.txt`).
+
+See [NOTICE](NOTICE) for full license and attribution notices.
+
+<img src=".github/assets/divider.svg" width="100%" alt="" />
+
 <div align="center">
   <sub>
     <a href="https://github.com/HaiGH-Space/morphe-patches/releases">Releases</a> ·
