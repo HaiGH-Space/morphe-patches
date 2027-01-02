@@ -1,3 +1,9 @@
+## [1.24.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.24.0-dev.1...v1.24.0-dev.2) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* **MicroG:** avoid R8-stripped kotlin-stdlib calls and narrow availability fingerprints ([05e3ae4](https://github.com/HaiGH-Space/morphe-patches/commit/05e3ae4ef3c73cb21d132e7e66c29c747c5b9b90))
+
 ## [1.24.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.23.1...v1.24.0-dev.1) (2027-01-01)
 
 ### ✨ New Features
