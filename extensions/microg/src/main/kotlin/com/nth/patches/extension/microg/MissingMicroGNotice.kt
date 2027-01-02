@@ -26,8 +26,10 @@ internal class MissingMicroGNotice : Application.ActivityLifecycleCallbacks {
             return
         }
         val style = MicroGDialogStyle(activity)
+        @Suppress("PLATFORM_CLASS_MAPPED_TO_KOTLIN")
+        val label = (MicroG.label() as java.lang.String).replace(' ', '\u00A0')
         val shown = AlertDialog.Builder(activity, style.theme())
-            .setTitle("This app needs ${MicroG.label().replace(' ', '\u00A0')}")
+            .setTitle("This app needs $label")
             .setMessage(MicroG.missingNotice())
             .setPositiveButton("Download") { _, _ ->
                 answered = true

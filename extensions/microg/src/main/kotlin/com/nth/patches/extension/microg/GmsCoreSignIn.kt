@@ -456,7 +456,12 @@ object GmsCoreSignIn {
         val matcher = MARKED_FIELD.matcher(constructor.newInstance(*markers).toString())
         while (matcher.find()) {
             val fieldName = matcher.group(1) ?: continue
-            val index = matcher.group(2)?.toIntOrNull() ?: continue
+            val rawIndex = matcher.group(2) ?: continue
+            val index = try {
+                Integer.parseInt(rawIndex)
+            } catch (_: NumberFormatException) {
+                continue
+            }
             arguments[index] = fields[fieldName]
         }
         return constructor.newInstance(*arguments)
@@ -511,11 +516,15 @@ object GmsCoreSignIn {
         if (has(key) && !isNull(key)) optString(key) else null
 
     private fun decodeClaims(idToken: String): JSONObject = try {
-        val parts = idToken.split('.')
-        if (parts.size < 2) {
+        val firstDot = idToken.indexOf('.')
+        val secondDot = if (firstDot >= 0) idToken.indexOf('.', firstDot + 1) else -1
+        if (firstDot < 0 || secondDot <= firstDot) {
             JSONObject()
         } else {
-            val payload = Base64.decode(parts[1], Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP)
+            val payload = Base64.decode(
+                idToken.substring(firstDot + 1, secondDot),
+                Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP,
+            )
             JSONObject(String(payload, StandardCharsets.UTF_8))
         }
     } catch (_: Throwable) {

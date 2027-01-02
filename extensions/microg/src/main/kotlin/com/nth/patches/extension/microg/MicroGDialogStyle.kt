@@ -21,7 +21,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
-import kotlin.math.roundToInt
 
 internal class MicroGDialogStyle(private val context: Context) {
     private val dark: Boolean =
@@ -41,7 +40,7 @@ internal class MicroGDialogStyle(private val context: Context) {
             window.setBackgroundDrawable(surface)
             val metrics = context.resources.displayMetrics
             window.setLayout(
-                minOf(metrics.widthPixels - 2 * dp(SCREEN_MARGIN_DP), dp(MAX_WIDTH_DP)),
+                Math.min(metrics.widthPixels - 2 * dp(SCREEN_MARGIN_DP), dp(MAX_WIDTH_DP)),
                 ViewGroup.LayoutParams.WRAP_CONTENT,
             )
         }
@@ -124,11 +123,13 @@ internal class MicroGDialogStyle(private val context: Context) {
         context.getColor(if (dark) darkId else lightId)
 
     private fun dp(value: Float): Int =
-        TypedValue.applyDimension(
-            TypedValue.COMPLEX_UNIT_DIP,
-            value,
-            context.resources.displayMetrics,
-        ).roundToInt()
+        Math.round(
+            TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP,
+                value,
+                context.resources.displayMetrics,
+            ),
+        )
 
     private companion object {
         const val CORNER_DP = 28f
