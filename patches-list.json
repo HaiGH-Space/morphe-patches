@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.24.0",
+  "version": "1.25.0-dev.1",
   "patches": [
     {
       "name": "Ad & Tracker Removal",
@@ -561,6 +561,18 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "8.99.0.210",
+              "versionCodes": {
+                "ARM64_V8A": 7159,
+                "ARMEABI_V7A": 7159,
+                "X86_64": 7159,
+                "X86": 7159
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "8.98.0.207",
               "versionCodes": {
                 "ARM64_V8A": 7158,
@@ -1115,6 +1127,62 @@
       "options": []
     },
     {
+      "name": "Unlock Icons",
+      "description": "Unlocks all paid category icon packs in the Icon Store for free download and selection.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.bookmark.money",
+          "name": "Money Lover",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#4CAF50",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.99.0.210",
+              "versionCodes": {
+                "ARM64_V8A": 7159,
+                "ARMEABI_V7A": 7159,
+                "X86_64": 7159,
+                "X86": 7159
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "8.98.0.207",
+              "versionCodes": {
+                "ARM64_V8A": 7158,
+                "ARMEABI_V7A": 7158,
+                "X86_64": 7158,
+                "X86": 7158
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "8.79.0.174",
+              "versionCodes": {
+                "ARM64_V8A": 7149,
+                "ARMEABI_V7A": 7149,
+                "X86_64": 7149,
+                "X86": 7149
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Unlock Locus Map Gold",
       "description": "Unlocks Locus Map Gold features without requiring an active subscription. Note: Google Sign-In is unavailable, but you can still sign in using email.",
       "default": true,
@@ -1443,6 +1511,18 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.99.0.210",
+              "versionCodes": {
+                "ARM64_V8A": 7159,
+                "ARMEABI_V7A": 7159,
+                "X86_64": 7159,
+                "X86": 7159
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "8.98.0.207",
               "versionCodes": {

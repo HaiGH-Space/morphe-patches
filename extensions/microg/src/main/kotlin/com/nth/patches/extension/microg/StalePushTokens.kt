@@ -35,7 +35,7 @@ internal class StalePushTokens(private val context: Context) {
         val store = context.getSharedPreferences(MicroG.pushTokenStore(), Context.MODE_PRIVATE)
         val editor = store.edit()
         for (key in store.all.keys) {
-            if (key.contains(TOKEN_KEY_MARKER)) {
+            if (key.indexOf(TOKEN_KEY_MARKER) >= 0) {
                 Log.i(TAG, "Dropping a push token that this install of ${MicroG.label()} may not have issued")
                 editor.remove(key)
             }
