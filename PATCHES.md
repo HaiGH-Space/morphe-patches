@@ -1,6 +1,6 @@
 # 🧩 Patches Reference
 
-> Automatically generated for **v1.24.0-dev.2** from `patches-list.json`. Do not edit by hand.
+> Automatically generated for **v1.25.0-dev.1** from `patches-list.json`. Do not edit by hand.
 
 ## Universal Patches <img src=".github/assets/universal-icon.svg" width="28" height="28" alt="universal" style="vertical-align: middle;">
 
@@ -314,7 +314,7 @@ Patches that apply to any package.
 
 ## Money Lover (`com.bookmark.money`) <img src="https://play-lh.googleusercontent.com/W76rhj8gFl_qkHXq8PVGTqIXzOyprtL1xg5yZ2qm-Jf2JdPDDnk3wQxVfY8ZNBR972uxS32OaZOnghiT9FcZh34=s96-rw" width="28" height="28" alt="com.bookmark.money" style="vertical-align: middle;">
 
-**Supported Versions**: `8.98.0.207`, `8.79.0.174`
+**Supported Versions**: `8.99.0.210`, `8.98.0.207`, `8.79.0.174`
 
 ### Patches
 
@@ -323,6 +323,11 @@ Patches that apply to any package.
 
 - **Default**: `True`
 - **Options**: <code>microGVersion</code> (MicroG version) *(required)*
+
+#### Unlock Icons
+*Unlocks all paid category icon packs in the Icon Store for free download and selection.*
+
+- **Default**: `True`
 
 #### Unlock Premium
 *Unlocks local Premium features (unlimited wallets &amp; budgets, CSV/Excel export, no ads). Online bank sync (Linked Wallet) requires server-side API.*

@@ -1,3 +1,17 @@
+## [1.25.0-dev.1](https://github.com/HaiGH-Space/morphe-patches/compare/v1.24.0...v1.25.0-dev.1) (2027-01-02)
+
+### ✨ New Features
+
+* **Money Lover:** Unlock category icon packs ([54864a5](https://github.com/HaiGH-Space/morphe-patches/commit/54864a54dc38def83536dc6c8a5ee9880c63d63d))
+
+### 🐛 Bug Fixes
+
+* **MicroG:** avoid R8-stripped kotlin-stdlib calls and narrow availability fingerprints ([05e3ae4](https://github.com/HaiGH-Space/morphe-patches/commit/05e3ae4ef3c73cb21d132e7e66c29c747c5b9b90))
+
+### 🚀 Updated App Support
+
+* **Money Lover:** Support version 8.99.0.210 ([2b63662](https://github.com/HaiGH-Space/morphe-patches/commit/2b63662981113610e680ecc987460ca23192fb56))
+
 ## [1.24.0-dev.2](https://github.com/HaiGH-Space/morphe-patches/compare/v1.24.0-dev.1...v1.24.0-dev.2) (2027-01-02)
 
 ### 🐛 Bug Fixes

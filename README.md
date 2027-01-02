@@ -40,7 +40,7 @@ https://github.com/HaiGH-Space/morphe-patches
 ## 📦 Supported Apps
 
 <!-- PATCHES_START -->
-**42 apps · 66 patches** (`v1.24.0-dev.2`) — [Full patch details & options →](PATCHES.md)
+**42 apps · 67 patches** (`v1.25.0-dev.1`) — [Full patch details & options →](PATCHES.md)
 
 <details>
 <summary>View all supported apps (42)</summary>
@@ -69,7 +69,7 @@ https://github.com/HaiGH-Space/morphe-patches
 | <img src="https://play-lh.googleusercontent.com/WNG0BIPJ32bJHPPY6nmol4IfjxZ3Eu3MMr-P8uv0z7isy97wpNsDT1JCgU1Zn5hJYB0lTYzUEqRR0Cn5nhp5=s96-rw" width="24" height="24" alt="com.lb.lwp_plus" style="vertical-align: middle;"> [**LWP+**](PATCHES.md#lwp-comlblwp-plus) | 1 |
 | <img src="https://play-lh.googleusercontent.com/5hxv4Qjfr3i_vZW3Ex9Slvv56U7IgksXjnMFnprTMAJ_BFu_zCUKzUUPlsMuRqRsVItqXlye9Kt1K1QG1Rhmvw=s96-rw" width="24" height="24" alt="com.mapswithme.maps.pro" style="vertical-align: middle;"> [**MAPS.ME**](PATCHES.md#mapsme-commapswithmemapspro) | 2 |
 | <img src="https://play-lh.googleusercontent.com/tai75Z_AKAlpEacz5dTM_JwsROMTQEFBb5vA_QExlyZollSCz5BIJkDvIPw4tW2PqpzE1z-pWMtXY6KtvGVY=s96-rw" width="24" height="24" alt="app.mealbird" style="vertical-align: middle;"> [**Mealbird**](PATCHES.md#mealbird-appmealbird) | 1 |
-| <img src="https://play-lh.googleusercontent.com/W76rhj8gFl_qkHXq8PVGTqIXzOyprtL1xg5yZ2qm-Jf2JdPDDnk3wQxVfY8ZNBR972uxS32OaZOnghiT9FcZh34=s96-rw" width="24" height="24" alt="com.bookmark.money" style="vertical-align: middle;"> [**Money Lover**](PATCHES.md#money-lover-combookmarkmoney) | 2 |
+| <img src="https://play-lh.googleusercontent.com/W76rhj8gFl_qkHXq8PVGTqIXzOyprtL1xg5yZ2qm-Jf2JdPDDnk3wQxVfY8ZNBR972uxS32OaZOnghiT9FcZh34=s96-rw" width="24" height="24" alt="com.bookmark.money" style="vertical-align: middle;"> [**Money Lover**](PATCHES.md#money-lover-combookmarkmoney) | 3 |
 | <img src="https://play-lh.googleusercontent.com/EurNPPjzcsQB20SWlNBUFUi3L6l-5MHNcAQSorO1VxGB6dRnjkf3Gv23U7l5JyqqhY_nhOTx71xEuFyOY_K6kw=s96-rw" width="24" height="24" alt="com.smp.musicspeed" style="vertical-align: middle;"> [**Music Speed Changer**](PATCHES.md#music-speed-changer-comsmpmusicspeed) | 1 |
 | <img src="https://play-lh.googleusercontent.com/JlMECY2mkbb_OHc8BJhK4jkkGEcAuvRTKcO7DG3lIAfCBpucicYnPdMkHIQnhD3TbMFBstVuXPOjU74X56gxcg=s96-rw" width="24" height="24" alt="com.sparkine.muvizedge" style="vertical-align: middle;"> [**Muviz Edge**](PATCHES.md#muviz-edge-comsparkinemuvizedge) | 1 |
 | <img src="https://play-lh.googleusercontent.com/ICu0sx5FFQHp03c1DS8L48ULnXDUDDyqSWwi62VktysMO4ZFwVaGSqFKjZ9Iv-1Mu1plJVSB2CvIrdygkKtRFg=s96-rw" width="24" height="24" alt="bitpit.launcher" style="vertical-align: middle;"> [**Niagara Launcher**](PATCHES.md#niagara-launcher-bitpitlauncher) | 1 |
