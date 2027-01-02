@@ -12,6 +12,10 @@ object MoneyLoverConstants {
         appIconColor = 0x4CAF50,
         targets = listOf(
             AppTarget(
+                version = "8.99.0.210",
+                versionCode = 7159
+            ),
+            AppTarget(
                 version = "8.98.0.207",
                 versionCode = 7158
             ),
